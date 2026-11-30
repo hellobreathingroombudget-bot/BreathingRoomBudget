@@ -16,7 +16,7 @@ Month 1 (Nov): foundation and audience building. The free "Your First $1,000" ki
 Rough mix: 70% value and relatable, 30% direct kit push.
 
 ## Cadence and format
-One Instagram carousel per day at 5:00 AM Mountain, 1080x1440, 7 slides (cover, intro, 3 steps, save/share line, CTA). Batches run Monday to Sunday, built each Sunday.
+One Instagram carousel per day at 7:00 PM Mountain, 1080x1440, 7 slides (cover, intro, 3 steps, save/share line, CTA). Batches run Monday to Sunday, built each Sunday.
 
 ## Look
 Cream #FAF6EE, terracotta #E0815F, sage #8A9A6E, charcoal-green #2A3232 text, bold serif headlines, handle @breathingroom.budget.

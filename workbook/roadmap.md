@@ -17,6 +17,7 @@ Rough mix: 70% value and relatable, 30% direct kit push.
 
 ## Cadence and format
 One Instagram carousel per day at 7:00 PM Mountain, 1080x1440, 7 slides (cover, intro, 3 steps, save/share line, CTA). Batches run Monday to Sunday, built each Sunday.
+Plus 3 Reels a week, Mon/Wed/Fri at 3:00 PM Mountain (Bob, Nov 29): 15 to 20 s, 1080x1920, made free with reels/engine (see reels/README.md). Each shows the system working (planner page, timer, totals) with a hook in the first second and the free kit as the CTA.
 
 ## Look
 Cream #FAF6EE, terracotta #E0815F, sage #8A9A6E, charcoal-green #2A3232 text, bold serif headlines, handle @breathingroom.budget.
@@ -32,3 +33,4 @@ Month 1: build the habit of posting, get first kit signups. Month 2: steady kit 
 
 ## Change log
 - Nov 29: roadmap rewritten in repo.
+- Nov 30: added 3 Reels/week (Mon/Wed/Fri 3:00 PM MT).

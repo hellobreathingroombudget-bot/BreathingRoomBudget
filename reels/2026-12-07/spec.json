@@ -1,0 +1,106 @@
+{
+  "title": "Gift list: names left, numbers right",
+  "coverAt": 1.8,
+  "stills": [
+    1.8,
+    6.4,
+    8.6,
+    11.0,
+    13.6,
+    17.5
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.8,
+      "size": 108,
+      "stagger": 0.06,
+      "lines": [
+        "Your gift list",
+        "has no *total.*",
+        "That's the problem."
+      ],
+      "sub": "Watch what happens when you add one."
+    },
+    {
+      "type": "ledger",
+      "dur": 10.0,
+      "mode": "total",
+      "cap": 500,
+      "title": "Holiday gifts \u00b7 our number: $500",
+      "counterLabel": "Total so far",
+      "rowStart": 0.7,
+      "rowGap": 0.62,
+      "adjustAt": 6.6,
+      "rows": [
+        {
+          "label": "Kid 1",
+          "amount": 150,
+          "adjust": 130
+        },
+        {
+          "label": "Kid 2",
+          "amount": 150,
+          "adjust": 130
+        },
+        {
+          "label": "Mom",
+          "amount": 90,
+          "adjust": 75
+        },
+        {
+          "label": "Dad",
+          "amount": 70,
+          "adjust": 60
+        },
+        {
+          "label": "Grandma",
+          "amount": 60,
+          "adjust": 45
+        },
+        {
+          "label": "Teacher gifts",
+          "amount": 40,
+          "adjust": 35
+        },
+        {
+          "label": "Secret Santa",
+          "amount": 25
+        }
+      ],
+      "notes": [
+        {
+          "at": 5.2,
+          "label": "Over our number<br>by $85",
+          "html": ""
+        },
+        {
+          "at": 6.6,
+          "label": "Changing the<br>numbers\u2026",
+          "html": ""
+        },
+        {
+          "at": 8.2,
+          "label": "Right on<br>our number",
+          "html": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 2.8,
+      "size": 104,
+      "stagger": 0.07,
+      "lines": [
+        "Change the *numbers,*",
+        "not the guilt."
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 3.6,
+      "line": "Set your number first.",
+      "what": "A simple plan that puts the total first, so December doesn't pick it for you."
+    }
+  ]
+}

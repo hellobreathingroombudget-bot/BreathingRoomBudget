@@ -1,0 +1,224 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Serif"; src: url("fonts/DMSerifDisplay-Regular.ttf"); }
+@font-face { font-family: "Sans"; src: url("fonts/DMSans.ttf"); font-weight: 100 900; }
+:root {
+  --cream: #FAF6EE; --card: #FFFDF8; --terra: #E0815F; --terra-dk: #C9643F;
+  --sage: #8A9A6E; --sage-dk: #4F6248; --ink: #2A3232; --muted: #6B7268;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cream); }
+body { font-family: "Sans", sans-serif; color: var(--ink); position: relative; }
+#grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: multiply; pointer-events: none; z-index: 50; }
+.blob { position: absolute; border-radius: 50%; z-index: 1; }
+#b1 { width: 900px; height: 900px; background: var(--sage-dk); left: -520px; top: -560px; }
+#b2 { width: 1000px; height: 1000px; background: var(--terra); right: -560px; bottom: -520px; }
+#b3 { width: 260px; height: 260px; background: var(--sage); right: -90px; top: 330px; opacity: .55; }
+.scene { position: absolute; inset: 0; z-index: 5; opacity: 0; }
+.handle { position: absolute; left: 90px; top: 1470px; font-size: 34px; color: var(--muted); z-index: 6; letter-spacing: .5px; }
+
+/* text scenes */
+.text-wrap { position: absolute; left: 90px; right: 110px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 260px; }
+.line { font-family: "Serif"; color: var(--ink); line-height: 1.04; letter-spacing: -1px; }
+.line .w { display: inline-block; }
+.accent { color: var(--terra-dk); }
+.sage { color: var(--sage-dk); }
+.kicker { font-family: "Sans"; font-weight: 700; font-size: 34px; letter-spacing: 5px; text-transform: uppercase; color: var(--sage-dk); margin-bottom: 34px; }
+.sub { font-family: "Sans"; font-weight: 500; font-size: 44px; color: var(--muted); margin-top: 40px; line-height: 1.3; }
+
+/* ledger */
+.card { position: absolute; left: 80px; right: 120px; top: 250px; background: var(--card); border-radius: 36px; box-shadow: 0 24px 60px rgba(42,50,50,.13), 0 2px 0 rgba(42,50,50,.04); padding: 54px 60px 46px; }
+.card-title { font-weight: 700; font-size: 30px; letter-spacing: 5px; text-transform: uppercase; color: var(--sage-dk); }
+.top-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 22px; padding-bottom: 26px; border-bottom: 4px solid var(--ink); }
+.top-row .lbl { font-family: "Serif"; font-size: 66px; }
+.top-row .amt { font-family: "Serif"; font-size: 78px; color: var(--sage-dk); }
+.rows { margin-top: 10px; }
+.row { display: flex; justify-content: space-between; align-items: baseline; padding: 15px 0; border-bottom: 2px dashed rgba(42,50,50,.16); font-size: 44px; }
+.row .lbl { font-weight: 500; }
+.row .amt { font-weight: 700; font-variant-numeric: tabular-nums; position: relative; }
+.row .old { position: absolute; right: calc(100% + 16px); top: 6px; font-size: 34px; white-space: nowrap; color: var(--muted); text-decoration: line-through; font-weight: 500; }
+.counter { margin-top: 30px; border-radius: 26px; padding: 28px 34px; display: flex; justify-content: space-between; align-items: center; background: #F6E3D8; }
+.counter .lbl { font-weight: 700; font-size: 34px; line-height: 1.2; max-width: 420px; }
+.counter .val { font-family: "Serif"; font-size: 96px; font-variant-numeric: tabular-nums; }
+.note { position: absolute; left: 80px; right: 120px; text-align: left; font-family: "Serif"; font-size: 70px; line-height: 1.05; }
+
+/* steps */
+.timer { position: absolute; left: 90px; top: 300px; width: 300px; height: 300px; }
+.timer svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.timer .t { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: "Serif"; font-size: 84px; }
+.steps-title { position: absolute; left: 440px; right: 110px; top: 330px; font-family: "Serif"; font-size: 64px; line-height: 1.04; }
+.steps { position: absolute; left: 80px; right: 120px; top: 680px; }
+.step { display: flex; align-items: center; gap: 34px; background: var(--card); border-radius: 30px; padding: 34px 38px; margin-bottom: 30px; box-shadow: 0 16px 40px rgba(42,50,50,.10); }
+.step .box { flex: 0 0 76px; height: 76px; border-radius: 20px; border: 5px solid var(--sage-dk); display: flex; align-items: center; justify-content: center; }
+.step .box svg { width: 50px; height: 50px; }
+.step .txt { font-size: 46px; font-weight: 600; line-height: 1.2; }
+.step .txt small { display: block; font-size: 34px; font-weight: 500; color: var(--muted); margin-top: 6px; }
+
+/* cta */
+.cta-wrap { position: absolute; left: 90px; right: 110px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 300px; }
+.cta-kit { margin-top: 46px; background: var(--card); border-radius: 36px; padding: 46px 50px; box-shadow: 0 24px 60px rgba(42,50,50,.13); border-left: 18px solid var(--terra); }
+.cta-kit .free { font-weight: 700; font-size: 32px; letter-spacing: 5px; color: var(--terra-dk); }
+.cta-kit .name { font-family: "Serif"; font-size: 84px; line-height: 1.02; margin-top: 10px; }
+.cta-kit .what { font-size: 38px; color: var(--muted); margin-top: 16px; line-height: 1.3; }
+.pill { display: inline-block; margin-top: 44px; background: var(--ink); color: var(--cream); font-weight: 700; font-size: 44px; padding: 26px 50px; border-radius: 999px; align-self: flex-start; }
+</style>
+</head>
+<body>
+<canvas id="grain" width="540" height="960"></canvas>
+<div class="blob" id="b1"></div>
+<div class="blob" id="b2"></div>
+<div class="blob" id="b3"></div>
+<div id="stage"></div>
+<script>
+const $ = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; };
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eo = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const eio = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const money = (v) => '$' + Math.round(v).toLocaleString('en-US');
+const CHECK = '<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#4F6248" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>';
+
+// grain
+(() => { const c = document.getElementById('grain'), x = c.getContext('2d'), im = x.createImageData(540, 960);
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < im.data.length; i += 4) { const v = 80 + r() * 175; im.data[i] = im.data[i+1] = im.data[i+2] = v; im.data[i+3] = 255; }
+  x.putImageData(im, 0, 0); c.style.width = '1080px'; c.style.height = '1920px'; })();
+
+// "word *accent* ~sage~" -> spans
+function words(line) {
+  return line.split(/(\*[^*]+\*|~[^~]+~)/).filter(Boolean).map(seg => {
+    let cls = 'w';
+    if (/^\*.*\*$/.test(seg)) { cls += ' accent'; seg = seg.slice(1, -1); }
+    else if (/^~.*~$/.test(seg)) { cls += ' sage'; seg = seg.slice(1, -1); }
+    return seg.split(/(\s+)/).filter(Boolean).map(w => /^\s+$/.test(w) ? ' ' : `<span class="${cls}">${w}</span>`).join('');
+  }).join('');
+}
+
+const builders = {
+  text(sc) {
+    const el = $(`<div class="scene"><div class="text-wrap">
+      ${sc.kicker ? `<div class="kicker">${sc.kicker}</div>` : ''}
+      ${sc.lines.map(l => `<div class="line" style="font-size:${sc.size || 112}px">${words(l)}</div>`).join('')}
+      ${sc.sub ? `<div class="sub">${sc.sub}</div>` : ''}</div><div class="handle">@breathingroom.budget</div></div>`);
+    const ws = [...el.querySelectorAll('.w')], kick = el.querySelector('.kicker'), sub = el.querySelector('.sub');
+    const gap = sc.stagger ?? 0.07, after = sc.lineDelay || 0;
+    // delay per word, with an extra pause between lines
+    let k = 0; const delays = [];
+    el.querySelectorAll('.line').forEach((ln, li) => ln.querySelectorAll('.w').forEach(() => delays.push(0.15 + k++ * gap + li * after)));
+    return { el, update(t) {
+      ws.forEach((w, i) => { const p = eo((t - delays[i]) / 0.35); w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 34}px)`; });
+      if (kick) kick.style.opacity = eo(t / 0.3);
+      if (sub) { const p = eo((t - (sc.subAt ?? (delays.at(-1) + 0.4))) / 0.4); sub.style.opacity = p; sub.style.transform = `translateY(${(1 - p) * 20}px)`; }
+    } };
+  },
+
+  ledger(sc) {
+    const el = $(`<div class="scene"><div class="card">
+      <div class="card-title">${sc.title}</div>
+      ${sc.top ? `<div class="top-row"><span class="lbl">${sc.top.label}</span><span class="amt">${money(sc.top.amount)}</span></div>` : '<div class="top-row" style="padding-bottom:6px"></div>'}
+      <div class="rows">${sc.rows.map(r => `<div class="row"><span class="lbl">${r.label}</span><span class="amt"><span class="old"></span><span class="cur">$0</span></span></div>`).join('')}</div>
+      <div class="counter"><span class="lbl">${sc.counterLabel}</span><span class="val">$0</span></div>
+    </div><div class="note"></div></div>`);
+    const card = el.querySelector('.card'), rowsEl = [...el.querySelectorAll('.row')], counter = el.querySelector('.counter'),
+          val = counter.querySelector('.val'), clbl = counter.querySelector('.lbl'), note = el.querySelector('.note'), top = el.querySelector('.top-row');
+    const start = sc.rowStart ?? 1.0, gap = sc.rowGap ?? 0.8;
+    return { el, update(t) {
+      const cp = eo(t / 0.5); card.style.opacity = cp; card.style.transform = `translateY(${(1 - cp) * 60}px)`;
+      top.style.opacity = eo((t - .3) / .4);
+      let sum = 0;
+      sc.rows.forEach((r, i) => {
+        const t0 = start + i * gap, p = eo((t - t0) / 0.4), fill = eio((t - t0 - .1) / 0.55);
+        let a = r.amount * fill;
+        const old = rowsEl[i].querySelector('.old');
+        if (r.adjust != null && sc.adjustAt != null) {
+          const q = eio((t - sc.adjustAt - i * 0.12) / 0.6);
+          a = r.amount * fill + (r.adjust - r.amount) * q;
+          old.textContent = q > 0 ? money(r.amount) : ''; old.style.opacity = q;
+        }
+        sum += a;
+        rowsEl[i].style.opacity = p; rowsEl[i].style.transform = `translateX(${(1 - p) * -50}px)`;
+        rowsEl[i].querySelector('.cur').textContent = money(a);
+      });
+      const counterOn = eo((t - start + .4) / .4); counter.style.opacity = counterOn;
+      let v, good = false, over = false;
+      if (sc.mode === 'remaining') { v = sc.top.amount - sum; good = Math.round(v) === 0 && t > start + sc.rows.length * gap; }
+      else { v = sum; over = sc.cap && Math.round(sum) > sc.cap; good = sc.cap && !over && sc.adjustAt != null && t > sc.adjustAt + 0.6; }
+      val.textContent = money(v);
+      counter.style.background = good ? '#E3E9D8' : over ? '#F6D9CC' : '#F6E3D8';
+      val.style.color = good ? 'var(--sage-dk)' : over ? 'var(--terra-dk)' : 'var(--ink)';
+      // notes keyed by time: [{at, html}]
+      let cur = null; (sc.notes || []).forEach(n => { if (t >= n.at) cur = n; });
+      if (cur) {
+        if (note.dataset.k !== String(cur.at)) { note.innerHTML = cur.html; note.dataset.k = cur.at; }
+        const p = eo((t - cur.at) / 0.4); note.style.opacity = p; note.style.transform = `translateY(${(1 - p) * 24}px)`;
+        note.style.top = (card.offsetTop + card.offsetHeight + 60) + 'px';
+      } else note.style.opacity = 0;
+      if (cur && cur.label) clbl.innerHTML = cur.label; else clbl.innerHTML = sc.counterLabel;
+    } };
+  },
+
+  steps(sc) {
+    const el = $(`<div class="scene">
+      <div class="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(42,50,50,.12)" stroke-width="7"/>
+        <circle class="arc" cx="50" cy="50" r="44" fill="none" stroke="#E0815F" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/></svg><div class="t">10:00</div></div>
+      <div class="steps-title">${sc.title}</div>
+      <div class="steps">${sc.steps.map(s => `<div class="step"><div class="box">${CHECK}</div><div class="txt">${s.text}${s.small ? `<small>${s.small}</small>` : ''}</div></div>`).join('')}</div>
+      <div class="note"></div></div>`);
+    const arc = el.querySelector('.arc'), tt = el.querySelector('.t'), st = [...el.querySelectorAll('.step')], ttl = el.querySelector('.steps-title'),
+          timer = el.querySelector('.timer'), note = el.querySelector('.note');
+    const start = sc.stepStart ?? 0.8, gap = sc.stepGap ?? 1.8, end = start + sc.steps.length * gap;
+    return { el, update(t) {
+      const a = eo(t / .4); timer.style.opacity = a; ttl.style.opacity = eo((t - .15) / .4);
+      const frac = clamp((t - start) / (end - start)), secs = Math.round((sc.from || 600) * (1 - frac));
+      tt.textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+      arc.style.strokeDashoffset = -frac; arc.setAttribute('stroke-dasharray', `${1 - frac} 1`);
+      st.forEach((s, i) => {
+        const t0 = start + i * gap, p = eo((t - t0) / .4); s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * 40}px)`;
+        const c = eio((t - t0 - gap + .45) / .4); const path = s.querySelector('path');
+        path.style.strokeDasharray = '1 1'; path.style.strokeDashoffset = 1 - c;
+        s.querySelector('.box').style.background = c > .5 ? '#E3E9D8' : 'transparent';
+      });
+      if (sc.note) { note.innerHTML = sc.note; const p = eo((t - end - .1) / .4); note.style.opacity = p;
+        note.style.top = (st.at(-1).offsetTop + 680 + st.at(-1).offsetHeight + 40) + 'px'; note.style.fontSize = '60px'; }
+    } };
+  },
+
+  cta(sc) {
+    const el = $(`<div class="scene"><div class="cta-wrap">
+      <div class="line" style="font-size:${sc.size || 96}px">${words(sc.line)}</div>
+      <div class="cta-kit"><div class="free">FREE</div><div class="name">Your First $1,000 kit</div><div class="what">${sc.what || 'The simple plan we just used, ready for your numbers.'}</div></div>
+      <div class="pill">Link in bio &rarr;</div></div><div class="handle">@breathingroom.budget</div></div>`);
+    const ws = [...el.querySelectorAll('.w')], kit = el.querySelector('.cta-kit'), pill = el.querySelector('.pill');
+    return { el, update(t) {
+      ws.forEach((w, i) => { const p = eo((t - .1 - i * .06) / .35); w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 30}px)`; });
+      const k = eo((t - .5) / .45); kit.style.opacity = k; kit.style.transform = `translateY(${(1 - k) * 50}px)`;
+      const p = eo((t - 1.0) / .4); pill.style.opacity = p; pill.style.transform = `scale(${.9 + .1 * p})`;
+    } };
+  },
+};
+
+let scenes = [], TOTAL = 0;
+window.setup = (spec) => {
+  const stage = document.getElementById('stage'); let at = 0;
+  scenes = spec.scenes.map(sc => { const s = builders[sc.type](sc); s.start = at; s.dur = sc.dur; at += sc.dur; stage.appendChild(s.el); return s; });
+  TOTAL = at; return TOTAL;
+};
+window.renderAt = (t) => {
+  const F = 0.28;
+  scenes.forEach((s, i) => {
+    const lt = t - s.start, last = i === scenes.length - 1;
+    let o = 0;
+    if (lt >= -0.0001 && lt < s.dur + (last ? 1 : 0)) o = Math.min(clamp(i === 0 ? 1 : lt / F), last ? 1 : clamp((s.dur - lt) / F));
+    s.el.style.opacity = o; s.el.style.display = o > 0 ? 'block' : 'none';
+    if (o > 0) s.update(lt);
+  });
+  const k = t / Math.max(TOTAL, 1);
+  document.getElementById('b1').style.transform = `translate(${Math.sin(k * 3) * 30}px, ${k * 40}px)`;
+  document.getElementById('b2').style.transform = `translate(${-k * 50}px, ${Math.cos(k * 3) * 30}px)`;
+  document.getElementById('b3').style.transform = `translateY(${Math.sin(k * 5) * 40}px)`;
+};
+</script>
+</body>
+</html>

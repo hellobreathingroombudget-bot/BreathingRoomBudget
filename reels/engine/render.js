@@ -1,0 +1,60 @@
+// Render a Reel spec (JSON) to a 1080x1920 MP4 with a soft generated music bed.
+// Usage: node reels/engine/render.js <spec.json> <out.mp4> [--stills dir]
+// Free: uses the preinstalled Chromium (Playwright) + ffmpeg. No credits.
+const { chromium } = require('playwright');
+const { spawn, execFileSync } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+
+const [specPath, outPath] = process.argv.slice(2);
+const stillsIdx = process.argv.indexOf('--stills');
+const stillsDir = stillsIdx > 0 ? process.argv[stillsIdx + 1] : null;
+const FPS = 30;
+
+function musicBed(seconds, file) {
+  // Two soft maj7/min7 pads crossfading every 8s, low-passed, with gentle echo. Generated, so no licensing.
+  const chord = (fs_) => fs_.map(f => `sin(2*PI*${f}*t)+0.35*sin(2*PI*${f * 2}*t)`).join('+');
+  const a = chord([130.81, 261.63, 329.63, 392.0, 493.88]); // Cmaj7
+  const b = chord([110.0, 220.0, 261.63, 329.63, 392.0]);   // Am7
+  const expr = `0.045*((${a})*cos(PI*t/8)*cos(PI*t/8)+(${b})*sin(PI*t/8)*sin(PI*t/8))*(0.85+0.15*sin(2*PI*0.25*t))`;
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', `aevalsrc=exprs=${expr}:s=44100:d=${seconds}`,
+    '-af', `lowpass=f=1400,aecho=0.8:0.7:120|260:0.25|0.15,afade=t=in:d=1.2,afade=t=out:st=${Math.max(0, seconds - 1.8)}:d=1.8,volume=1.4`,
+    '-ac', '2', '-c:a', 'aac', '-b:a', '160k', file]);
+}
+
+(async () => {
+  const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  await page.goto('file://' + path.join(__dirname, 'reel.html'));
+  await page.evaluate(() => document.fonts.ready);
+  const total = await page.evaluate((s) => window.setup(s), spec);
+  await page.evaluate(() => document.fonts.ready);
+  const frames = Math.round(total * FPS);
+
+  const audio = outPath.replace(/\.mp4$/, '.m4a');
+  musicBed(total, audio);
+
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+    '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',
+    '-profile:v', 'high', '-r', String(FPS), '-c:a', 'copy', '-shortest', '-movflags', '+faststart', outPath], { stdio: ['pipe', 'inherit', 'inherit'] });
+
+  if (stillsDir) fs.mkdirSync(stillsDir, { recursive: true });
+  const stillAt = new Set((spec.stills || []).map(s => Math.round(s * FPS)));
+  for (let f = 0; f < frames; f++) {
+    await page.evaluate((t) => window.renderAt(t), f / FPS);
+    const buf = await page.screenshot({ type: 'jpeg', quality: 93 });
+    if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+    if (stillsDir && stillAt.has(f)) fs.writeFileSync(path.join(stillsDir, `still-${String(f).padStart(4, '0')}.jpg`), buf);
+  }
+  // cover image for Buffer/IG thumbnail
+  if (spec.coverAt != null) {
+    await page.evaluate((t) => window.renderAt(t), spec.coverAt);
+    await page.screenshot({ path: outPath.replace(/\.mp4$/, '-cover.jpg'), type: 'jpeg', quality: 92 });
+  }
+  ff.stdin.end();
+  await new Promise(r => ff.on('close', r));
+  fs.unlinkSync(audio);
+  await browser.close();
+  console.log(`${outPath}: ${total.toFixed(1)}s, ${frames} frames`);
+})();

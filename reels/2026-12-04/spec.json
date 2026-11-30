@@ -1,0 +1,22 @@
+{
+  "title": "The 10-minute Sunday reset",
+  "coverAt": 1.8,
+  "stills": [1.8, 4.5, 9.4, 12.4, 15.5],
+  "scenes": [
+    { "type": "text", "dur": 2.8, "size": 108, "stagger": 0.06,
+      "lines": ["The *28th-of-the-month*", "panic has a cure.", "It takes 10 minutes."],
+      "sub": "Here's the whole thing." },
+    { "type": "steps", "dur": 7.4, "from": 600, "stepStart": 0.7, "stepGap": 1.9,
+      "title": "The Sunday reset",
+      "steps": [
+        { "text": "What cleared this week?", "small": "Glance at the account. Note anything odd." },
+        { "text": "What's due in the next 7 days?", "small": "Bills, school stuff, gifts, plans." },
+        { "text": "Move one number.", "small": "Just one. That's the whole fix." }
+      ],
+      "note": "Then close the planner." },
+    { "type": "text", "dur": 2.6, "size": 104, "stagger": 0.07,
+      "lines": ["Boring on purpose.", "That's ~why it works.~"] },
+    { "type": "cta", "dur": 3.6, "line": "Start this Sunday.",
+      "what": "A simple plan plus a weekly check-in you'll actually keep." }
+  ]
+}

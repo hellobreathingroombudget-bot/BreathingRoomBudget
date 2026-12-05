@@ -350,6 +350,18 @@
 
   #band-tracker-root .handle:hover { text-decoration: underline; }
 
+  #band-tracker-root .msg-link {
+    flex-shrink: 0;
+    border: 1px solid var(--red-dark);
+    color: var(--red);
+    padding: 3px 8px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  #band-tracker-root .msg-link:hover { border-color: var(--red); color: var(--paper); }
+
   #band-tracker-root .bio-btn {
     flex-shrink: 0;
     background: transparent;
@@ -938,6 +950,7 @@
           <div class="row-main">
             <span class="band-name">${escapeHtml(sub.name) || 'Unnamed band'}</span>
             ${igUrl ? `<a class="handle" href="${igUrl}" target="_blank" rel="noopener">${escapeHtml(sub.handle)}</a>` : ''}
+            ${sub.handle ? `<a class="msg-link" href="https://ig.me/m/${encodeURIComponent(sub.handle.replace('@', ''))}" target="_blank" rel="noopener" title="Open an Instagram message to this band">Message</a>` : ''}
             ${dateText ? `<span class="sub-date">${dateText}</span>` : ''}
             <button class="copy-btn" data-action="sub-copy" data-sub="${escapeHtml(sub.id)}">Copy</button>
             <button class="bio-btn ${isOpen ? 'open' : ''} has-content" data-action="bio-toggle" data-id="${escapeHtml(key)}">Info <span class="arrow">▾</span></button>
@@ -1033,6 +1046,7 @@
             <button class="stamp-btn ${band.featured ? 'on' : ''}" data-action="toggle" title="${band.featured ? 'Featured' : 'Mark as featured'}">✓</button>
             <span class="band-name">${escapeHtml(band.name) || 'Unnamed band'}</span>
             ${igUrl ? `<a class="handle" href="${igUrl}" target="_blank" rel="noopener">${escapeHtml(band.handle)}</a>` : ''}
+            ${band.handle ? `<a class="msg-link" href="https://ig.me/m/${encodeURIComponent(band.handle.replace('@', ''))}" target="_blank" rel="noopener" title="Open an Instagram message to this band">Message</a>` : ''}
             <button class="copy-btn" data-action="copy" data-id="${band.id}" title="Copy name, Instagram and bio">Copy</button>
             <button class="bio-btn ${isOpen ? 'open' : ''} ${hasContent ? 'has-content' : ''}" data-action="bio-toggle" data-id="${band.id}">Bio <span class="arrow">▾</span></button>
           </div>

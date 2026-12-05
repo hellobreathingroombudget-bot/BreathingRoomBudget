@@ -2,671 +2,450 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0c0d">
 <title>Band Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
-
-  html, body { margin: 0; padding: 0; background: #0a0a0a; }
-
   :root {
-    --bg: #0a0a0a;
-    --panel: #131313;
-    --panel-raised: #1a1a1a;
-    --border: #2c2c2c;
-    --border-hot: #4a4a4a;
-    --paper: #ece7dc;
-    --muted: #837c6f;
-    --red: #355e3b;
-    --red-dark: #1c331f;
-    --yellow: #f0c419;
-    --done: #2f5fd4;
-    --done-dark: #16255c;
+    --bg: #0c0c0d;
+    --bg-2: #131315;
+    --card: #17171a;
+    --card-2: #1e1e22;
+    --line: #2a2a2f;
+    --line-hot: #45454d;
+    --paper: #f1ece1;
+    --text: #e9e5dc;
+    --muted: #9a958b;
+    --dim: #6c6860;
+    --hazard: #f5d90a;
+    --hazard-ink: #121212;
+    --go: #46a35a;
+    --go-dark: #1d3a23;
+    --feat: #4a7dff;
+    --feat-dark: #16234d;
+    --fast: #ff8a1f;
+    --stop: #ff5a52;
+    --radius: 6px;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
   }
 
   * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body { -webkit-text-size-adjust: 100%; }
 
   #band-tracker-root {
-    background: var(--bg);
-    background-image:
-      radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size: 4px 4px;
-    color: var(--paper);
-    font-family: 'JetBrains Mono', monospace;
     min-height: 100vh;
-    padding: 0 0 80px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.45;
+    background-color: var(--bg);
+    /* concrete grain */
+    background-image:
+      radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1.2px),
+      radial-gradient(rgba(0,0,0,0.5) 1px, transparent 1.2px);
+    background-size: 5px 5px, 7px 7px;
+    background-position: 0 0, 2px 3px;
+    padding-bottom: 120px;
   }
 
-  #band-tracker-root .wrap {
-    max-width: 660px;
-    margin: 0 auto;
-    padding: 0 18px;
-  }
+  /* :where() keeps these resets weak so the component colors below always win */
+  :where(#band-tracker-root) :where(button, input, select, textarea) { font: inherit; color: inherit; }
+  :where(#band-tracker-root) button { cursor: pointer; }
+  #band-tracker-root :focus-visible { outline: 2px solid var(--hazard); outline-offset: 2px; }
+  :where(#band-tracker-root) a { color: inherit; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  #band-tracker-root .hazard-strip {
-    height: 8px;
-    width: 100%;
-    background: repeating-linear-gradient(
-      -45deg,
-      var(--yellow),
-      var(--yellow) 12px,
-      #111 12px,
-      #111 24px
-    );
-    margin-bottom: 26px;
-  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
 
-  #band-tracker-root .masthead {
-    padding: 26px 18px 22px;
-    max-width: 660px;
-    margin: 0 auto;
-  }
+  /* ---------- Top bar ---------- */
+  .hazard { height: 6px; background: repeating-linear-gradient(-45deg, var(--hazard) 0 10px, #111 10px 20px); }
 
-  #band-tracker-root h1 {
-    font-family: 'Anton', sans-serif;
-    font-weight: 400;
-    font-size: 46px;
-    line-height: 0.9;
-    letter-spacing: 0.5px;
-    margin: 0 0 8px;
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(12,12,13,0.94);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .wrap { padding-top: 12px; padding-bottom: 10px; }
+  .brand-row { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    font-family: var(--display); font-weight: 400; text-transform: uppercase;
+    font-size: 34px; line-height: 0.95; letter-spacing: 0.5px; margin: 0;
     color: var(--paper);
-    text-transform: uppercase;
-    text-shadow: 3px 3px 0 var(--red-dark);
+    text-shadow: 3px 3px 0 #000, 4px 4px 0 var(--go-dark);
   }
-
-  #band-tracker-root .tagline {
-    color: var(--muted);
-    font-size: 12px;
-    margin: 0 0 16px;
-    letter-spacing: 0.3px;
+  .logo small {
+    display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 2px;
+    color: var(--muted); text-shadow: none; margin-top: 4px; font-weight: 500;
   }
+  .brand-row .spacer { flex: 1; }
 
-  #band-tracker-root .counts {
-    display: flex;
-    gap: 20px;
-    font-size: 12px;
-    color: var(--muted);
+  .sync {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase;
+    color: var(--muted); padding: 6px 10px; border: 1px solid var(--line); border-radius: 99px;
+    background: var(--bg-2); white-space: nowrap;
   }
+  .sync::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+  .sync.synced::before { background: var(--go); box-shadow: 0 0 8px var(--go); }
+  .sync.syncing::before { background: var(--hazard); animation: pulse 0.9s infinite alternate; }
+  .sync.offline { color: var(--stop); border-color: #5a2522; }
+  .sync.offline::before { background: var(--stop); }
+  @keyframes pulse { from { opacity: 0.3; } to { opacity: 1; } }
 
-  #band-tracker-root .counts b {
-    color: var(--red);
-    font-weight: 700;
+  .btn-add {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--hazard); color: var(--hazard-ink); border: 2px solid #000;
+    font-family: var(--display); font-size: 18px; letter-spacing: 0.8px; text-transform: uppercase;
+    padding: 9px 16px; min-height: 44px; border-radius: 3px;
+    box-shadow: 4px 4px 0 #000; transition: transform 0.08s, box-shadow 0.08s;
   }
+  .btn-add:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #000; }
+  .btn-add:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 #000; }
+  .btn-add .plus { font-size: 22px; line-height: 1; margin-top: -2px; }
 
-  #band-tracker-root .add-panel {
-    background: var(--panel);
-    border: 1px dashed var(--border-hot);
-    padding: 16px;
-    margin-bottom: 26px;
-    position: relative;
-  }
-
-  #band-tracker-root .add-panel::before {
-    content: 'NEW ENTRY';
-    position: absolute;
-    top: -9px;
-    left: 14px;
-    background: var(--bg);
-    color: var(--red);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    padding: 0 8px;
-  }
-
-  #band-tracker-root .add-panel .row {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-
-  #band-tracker-root .add-panel .row:last-of-type { margin-bottom: 12px; }
-
-  #band-tracker-root label.field-label {
-    display: block;
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: var(--muted);
-    margin-bottom: 5px;
-  }
-
-  #band-tracker-root input[type=text],
-  #band-tracker-root textarea,
-  #band-tracker-root select {
-    width: 100%;
-    background: #060606;
-    border: 1px solid var(--border);
-    color: var(--paper);
-    padding: 10px 11px;
-    font-size: 13px;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  #band-tracker-root select {
-    appearance: none;
-    -webkit-appearance: none;
-    background-image: linear-gradient(45deg, transparent 50%, var(--red) 50%), linear-gradient(135deg, var(--red) 50%, transparent 50%);
-    background-position: calc(100% - 16px) center, calc(100% - 11px) center;
-    background-size: 5px 5px, 5px 5px;
-    background-repeat: no-repeat;
-    cursor: pointer;
-  }
-
-  #band-tracker-root select:invalid,
-  #band-tracker-root select option[value=""] {
-    color: var(--muted);
-  }
-
-  #band-tracker-root textarea {
-    resize: vertical;
-    min-height: 60px;
-    line-height: 1.5;
-  }
-
-  #band-tracker-root input[type=text]:focus,
-  #band-tracker-root textarea:focus,
-  #band-tracker-root select:focus {
-    outline: none;
-    border-color: var(--red);
-  }
-
-  #band-tracker-root .field { flex: 1; }
-
-  #band-tracker-root .add-btn {
-    background: var(--red);
-    color: #0a0a0a;
-    border: none;
-    padding: 11px 22px;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    font-family: 'Anton', sans-serif;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    transform: skewX(-8deg);
-  }
-
-  #band-tracker-root .add-btn span {
-    display: inline-block;
-    transform: skewX(8deg);
-  }
-
-  #band-tracker-root .add-btn:hover { background: #ff2e42; }
-  #band-tracker-root .add-btn:disabled { background: var(--red-dark); cursor: not-allowed; }
-
-  #band-tracker-root .tabs {
-    display: flex;
-    gap: 2px;
-    margin-bottom: 16px;
-  }
-
-  #band-tracker-root .tab-btn {
-    flex: 1;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: 'Anton', sans-serif;
-    font-size: 16px;
-    letter-spacing: 0.5px;
-    padding: 11px 14px;
-    cursor: pointer;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-  }
-
-  #band-tracker-root .tab-btn:hover { color: var(--paper); border-color: var(--border-hot); }
-
-  #band-tracker-root .tab-btn.active {
-    color: var(--paper);
-    background: var(--panel-raised);
-    border-color: var(--red);
-    border-bottom: 3px solid var(--red);
-  }
-
-  #band-tracker-root .tab-btn[data-tab="finished"].active {
-    border-color: var(--done);
-    border-bottom-color: var(--done);
-  }
-
-  #band-tracker-root .tab-count {
-    background: #060606;
-    border: 1px solid var(--border);
-    padding: 1px 8px;
-    font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--muted);
-  }
-
-  #band-tracker-root .tab-btn.active .tab-count {
-    color: var(--red);
-    border-color: var(--red-dark);
-  }
-
-  #band-tracker-root .tab-btn[data-tab="finished"].active .tab-count {
-    color: var(--done);
-    border-color: var(--done-dark);
-  }
-
-  #band-tracker-root .filter-bar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-
-  #band-tracker-root .filter-label {
-    margin-bottom: 0;
+  /* ---------- Tabs ---------- */
+  .tabs { display: flex; gap: 6px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 8px 14px; border-radius: 3px;
+    background: var(--bg-2); border: 1px solid var(--line); color: var(--muted);
+    font-family: var(--display); text-transform: uppercase; font-size: 17px; letter-spacing: 0.6px;
     white-space: nowrap;
   }
-
-  #band-tracker-root .filter-bar select {
-    width: auto;
-    min-width: 150px;
-    padding: 7px 28px 7px 10px;
-    font-size: 12px;
+  .tab:hover { color: var(--paper); border-color: var(--line-hot); }
+  .tab[aria-selected="true"] { color: #000; background: var(--paper); border-color: var(--paper); box-shadow: 3px 3px 0 var(--go); }
+  .tab[data-tab="finished"][aria-selected="true"] { box-shadow: 3px 3px 0 var(--feat); }
+  .tab[data-tab="subs"][aria-selected="true"] { box-shadow: 3px 3px 0 var(--hazard); }
+  .tab .n {
+    font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0;
+    min-width: 24px; padding: 2px 7px; border-radius: 99px; background: #000; color: var(--paper);
+  }
+  .tab[aria-selected="true"] .n { background: #000; color: var(--hazard); }
+  .tab .short { display: none; }
+  @media (max-width: 520px) {
+    .tabs { gap: 5px; }
+    .tab { flex: 1 1 0; min-width: 0; font-size: 15px; padding: 8px 6px; gap: 6px; }
+    .tab .n { min-width: 0; padding: 2px 6px; font-size: 11px; }
+    .tab .long { display: none; }
+    .tab .short { display: inline; }
+    .logo { font-size: 28px; }
+    .sync .label { display: none; }
+    .sync.offline .label { display: inline; }
+    .sync { padding: 6px 8px; }
   }
 
-  #band-tracker-root .filter-bar select.hidden {
-    display: none;
+  /* ---------- Add panel ---------- */
+  .add-panel {
+    margin: 18px 0 6px; padding: 18px 16px 16px; position: relative;
+    background: var(--card); border: 2px solid #000; border-radius: var(--radius);
+    box-shadow: 6px 6px 0 #000;
   }
-
-  #band-tracker-root .empty {
-    text-align: center;
-    color: var(--muted);
-    padding: 50px 20px;
-    border: 1px dashed var(--border);
-    font-size: 13px;
+  .add-panel[hidden] { display: none; }
+  .tape {
+    position: absolute; top: -12px; left: 14px; transform: rotate(-2deg);
+    background: var(--hazard); color: var(--hazard-ink);
+    font-family: var(--mono); font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 3px 10px; box-shadow: 2px 2px 0 #000;
   }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid .full { grid-column: 1 / -1; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
 
-  #band-tracker-root .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--border-hot);
-    margin-bottom: 6px;
-    transition: border-color 0.15s ease;
+  .lbl {
+    display: block; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
   }
-
-  #band-tracker-root .card.featured {
-    border-left-color: var(--done);
+  .inp {
+    width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 4px;
+    background: #0a0a0b; border: 1px solid var(--line-hot); color: var(--paper);
+    font-size: 16px; /* stops iPhone zoom */
   }
-
-  #band-tracker-root .row-main {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 12px;
+  .inp::placeholder { color: var(--dim); }
+  .inp:focus { outline: none; border-color: var(--hazard); box-shadow: 0 0 0 3px rgba(245,217,10,0.15); }
+  textarea.inp { min-height: 84px; resize: vertical; line-height: 1.5; }
+  select.inp {
+    appearance: none; -webkit-appearance: none; padding-right: 36px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--hazard) 50%), linear-gradient(135deg, var(--hazard) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 5px 5px; background-repeat: no-repeat;
   }
+  .add-actions { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .hint { font-size: 12px; color: var(--muted); }
 
-  #band-tracker-root .stamp-btn {
-    flex-shrink: 0;
-    width: 26px;
-    height: 26px;
-    border-radius: 0;
-    border: 2px solid var(--border-hot);
-    background: transparent;
-    color: transparent;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    font-weight: 700;
-    transition: all 0.1s ease;
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 40px; padding: 8px 14px; border-radius: 3px;
+    background: var(--card-2); border: 1px solid var(--line-hot); color: var(--paper);
+    font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+    text-decoration: none; white-space: nowrap; transition: background 0.1s, border-color 0.1s, transform 0.05s;
   }
+  .btn:hover { border-color: var(--paper); background: #26262b; }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn.primary { background: var(--go); border-color: #000; color: #050505; box-shadow: 3px 3px 0 #000; }
+  .btn.primary:hover { background: #57b76b; }
+  .btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+  .btn.ghost:hover { color: var(--paper); border-color: var(--line-hot); }
+  .btn.danger { background: transparent; color: var(--stop); border-color: #5a2522; }
+  .btn.danger:hover { background: #2a1210; border-color: var(--stop); }
+  .btn.copied { background: var(--go); color: #000; border-color: var(--go); }
+  .btn.ig { border-color: #5b3a6e; }
+  .btn.ig:hover { border-color: #c27cf0; background: #241a2b; }
+  .btn .ico { width: 15px; height: 15px; flex: none; }
 
-  #band-tracker-root .stamp-btn:hover {
-    border-color: var(--red);
+  /* ---------- Toolbar ---------- */
+  .toolbar { display: flex; gap: 8px; margin: 18px 0 14px; flex-wrap: wrap; }
+  .toolbar .search { flex: 1 1 220px; position: relative; }
+  .toolbar .search .inp { padding-left: 38px; }
+  .toolbar .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--dim); }
+  .toolbar select.inp { flex: 0 1 170px; width: auto; font-size: 14px; }
+  .toolbar[hidden] { display: none; }
+  .result-note { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.5px; margin: -4px 0 10px; text-transform: uppercase; }
+
+  /* ---------- Band cards ---------- */
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    margin-bottom: 10px; position: relative; overflow: hidden;
+    transition: border-color 0.12s;
   }
+  .card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--line-hot); }
+  .card.featured::before { background: var(--feat); }
+  .card.sub::before { background: var(--hazard); }
+  .card.sub.fast_track::before { background: var(--fast); }
+  .card.sub.approved::before { background: var(--go); }
+  .card.sub.passed::before { background: var(--dim); }
+  .card:hover { border-color: var(--line-hot); }
 
-  #band-tracker-root .stamp-btn.on {
-    background: var(--done);
-    border-color: var(--done);
-    color: #060606;
+  .card-top { display: flex; gap: 12px; align-items: flex-start; padding: 14px 14px 10px 18px; }
+  .card-head { flex: 1; min-width: 0; }
+  .band-name {
+    font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.4px;
+    font-size: 23px; line-height: 1.05; color: var(--paper); margin: 0; word-break: break-word;
   }
-
-  #band-tracker-root .band-name {
-    font-family: 'Oswald', sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.2px;
-    text-transform: none;
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .handle-link { display: inline-block; font-family: var(--mono); font-size: 13px; color: #c9a5ff; text-decoration: none; margin-top: 3px; word-break: break-all; }
+  .handle-link:hover { text-decoration: underline; }
+  .no-handle { font-family: var(--mono); font-size: 12px; color: var(--dim); margin-top: 3px; display: inline-block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 3px; background: #0a0a0b; border: 1px solid var(--line-hot); color: var(--text);
   }
+  .chip.genre { border-color: #3d5a2f; color: #a9db8f; }
+  .chip.missing { color: var(--dim); border-style: dashed; }
+  .chip.feat { background: var(--feat); border-color: var(--feat); color: #fff; }
+  .chip.in-log { background: var(--go-dark); border-color: var(--go); color: #b8f0c4; }
+  .chip.status { background: var(--hazard); color: #000; border-color: #000; }
+  .chip.status.fast_track { background: var(--fast); }
+  .chip.status.approved { background: var(--go); }
+  .chip.status.passed { background: #3a3a40; color: var(--paper); border-color: var(--line-hot); }
 
-  #band-tracker-root .handle {
-    color: var(--red);
-    font-size: 11px;
-    text-decoration: none;
-    flex-shrink: 0;
+  .feat-toggle {
+    flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    width: 74px; min-height: 58px; border-radius: 4px;
+    background: transparent; border: 2px dashed var(--line-hot); color: var(--muted);
+    font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+    transition: all 0.1s;
   }
+  .feat-toggle .mark { font-size: 20px; line-height: 1; font-family: var(--sans); }
+  .feat-toggle:hover { border-color: var(--feat); color: var(--paper); }
+  .feat-toggle[aria-pressed="true"] { background: var(--feat); border: 2px solid #000; color: #fff; box-shadow: 3px 3px 0 #000; transform: rotate(-3deg); }
 
-  #band-tracker-root .handle:hover { text-decoration: underline; }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 14px 18px; }
+  .card-actions .grow { flex: 1; }
+  .details-btn .chev { display: inline-block; transition: transform 0.15s; }
+  .details-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .details-btn.has-bio::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--go); margin-left: 2px; }
 
-  #band-tracker-root .msg-link {
-    flex-shrink: 0;
-    border: 1px solid var(--red-dark);
-    color: var(--red);
-    padding: 3px 8px;
-    font-size: 10px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    text-decoration: none;
+  .details { border-top: 1px dashed var(--line-hot); background: #111113; padding: 16px 14px 14px 18px; }
+  .details[hidden] { display: none; }
+  .details .grid { gap: 12px; }
+  .details-foot { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .details-foot .meta { font-family: var(--mono); font-size: 11px; color: var(--muted); flex: 1; letter-spacing: 0.3px; }
+  .saved-flash { font-family: var(--mono); font-size: 11px; color: var(--go); opacity: 0; transition: opacity 0.2s; }
+  .saved-flash.on { opacity: 1; }
+
+  /* ---------- Submissions ---------- */
+  .subs-head { display: flex; align-items: center; gap: 8px; margin: 18px 0 14px; flex-wrap: wrap; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  .seg button {
+    min-height: 40px; padding: 6px 12px; border-radius: 99px;
+    background: var(--bg-2); border: 1px solid var(--line-hot); color: var(--muted);
+    font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
   }
-  #band-tracker-root .msg-link:hover { border-color: var(--red); color: var(--paper); }
-
-  #band-tracker-root .bio-btn {
-    flex-shrink: 0;
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 4px 10px;
-    font-size: 10px;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    font-family: 'JetBrains Mono', monospace;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    text-transform: uppercase;
+  .seg button b { color: var(--paper); margin-left: 4px; }
+  .seg button[aria-pressed="true"] { background: var(--paper); color: #000; border-color: var(--paper); }
+  .seg button[aria-pressed="true"] b { color: #000; }
+  .sub-info { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; padding: 0 14px 12px 18px; margin: 0; font-size: 14px; }
+  .sub-info dt { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .sub-info dd { margin: 0; word-break: break-word; }
+  .sub-info .none { color: var(--dim); font-style: italic; }
+  .listen { display: flex; flex-wrap: wrap; gap: 6px; }
+  .listen a {
+    font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 5px 9px; border-radius: 3px; border: 1px solid var(--line-hot); text-decoration: none; color: var(--paper);
   }
+  .listen a:hover { border-color: var(--hazard); color: var(--hazard); }
+  .sub-note-wrap { padding: 0 14px 12px 18px; }
+  .sub-note-wrap textarea.inp { min-height: 60px; font-size: 15px; }
+  .decide { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px 14px 18px; border-top: 1px dashed var(--line-hot); background: #111113; }
+  .decide .btn { flex: 1 1 auto; min-height: 44px; }
+  .btn.approve { background: var(--go); color: #000; border-color: #000; box-shadow: 3px 3px 0 #000; }
+  .btn.approve:hover { background: #57b76b; }
+  .btn.fast { background: var(--fast); color: #000; border-color: #000; box-shadow: 3px 3px 0 #000; }
+  .btn.fast:hover { background: #ff9d45; }
+  .btn.pass { color: var(--stop); border-color: #5a2522; background: transparent; }
+  .btn.pass:hover { background: #2a1210; border-color: var(--stop); }
 
-  #band-tracker-root .bio-btn:hover { border-color: var(--red); color: var(--paper); }
-  #band-tracker-root .bio-btn.has-content { color: var(--red); border-color: var(--red-dark); }
-  #band-tracker-root .bio-btn .arrow { transition: transform 0.15s ease; font-size: 9px; }
-  #band-tracker-root .bio-btn.open .arrow { transform: rotate(180deg); }
-
-  #band-tracker-root .bio-panel {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.2s ease;
+  /* ---------- Empty / notices ---------- */
+  .empty {
+    text-align: center; padding: 44px 20px; border: 2px dashed var(--line-hot); border-radius: var(--radius);
+    color: var(--muted); font-size: 15px;
   }
+  .empty strong { display: block; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 26px; letter-spacing: 0.5px; color: var(--paper); margin-bottom: 6px; }
+  .empty .btn { margin-top: 14px; }
+  .notice { padding: 12px 14px; border-radius: 4px; border: 1px solid #5a2522; background: #1d0f0e; color: #ffc9c5; font-size: 14px; margin-bottom: 12px; }
 
-  #band-tracker-root .bio-panel.open {
-    max-height: 320px;
+  /* ---------- Footer ---------- */
+  .foot { margin-top: 36px; padding-top: 18px; border-top: 1px dashed var(--line-hot); }
+  .foot h2 { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  .foot .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .foot p { font-size: 12px; color: var(--dim); margin: 10px 0 0; }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 50;
+    transform: translate(-50%, 24px); opacity: 0; pointer-events: none;
+    display: flex; align-items: center; gap: 14px; max-width: calc(100% - 32px);
+    background: var(--paper); color: #0a0a0a; border: 2px solid #000; border-radius: 4px; box-shadow: 5px 5px 0 #000;
+    padding: 10px 12px 10px 16px; font-weight: 600; font-size: 14px; transition: transform 0.2s, opacity 0.2s;
   }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  .toast.bad { background: var(--stop); color: #fff; }
+  .toast button { background: #000; color: var(--hazard); border: 0; border-radius: 3px; padding: 8px 12px; min-height: 36px; font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; }
+  .toast button[hidden] { display: none; }
 
-  #band-tracker-root .bio-panel-inner {
-    padding: 0 12px 14px 50px;
-    border-top: 1px solid var(--border);
-    margin: 0 12px 0 50px;
-    padding-left: 0;
-    padding-top: 12px;
-  }
-
-  #band-tracker-root .meta-row {
-    display: flex;
-    gap: 8px;
-    margin: 0 0 8px;
-    flex-wrap: wrap;
-    font-size: 11px;
-  }
-
-  #band-tracker-root .meta-tag {
-    background: #060606;
-    border: 1px solid var(--border);
-    padding: 3px 8px;
-    color: var(--muted);
-    cursor: text;
-  }
-
-  #band-tracker-root .meta-tag.empty { color: #4a463d; font-style: italic; }
-
-  #band-tracker-root .bio {
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--muted);
-    cursor: text;
-    min-height: 18px;
-  }
-
-  #band-tracker-root .bio.empty { font-style: italic; color: #4a463d; }
-
-  #band-tracker-root [contenteditable]:focus {
-    outline: 1px solid var(--red);
-    outline-offset: 2px;
-    color: var(--paper);
-  }
-
-  #band-tracker-root .card-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 10px;
-  }
-
-  #band-tracker-root .del-btn {
-    background: none;
-    border: none;
-    color: #5a564c;
-    font-size: 11px;
-    cursor: pointer;
-    padding: 0;
-    font-family: 'JetBrains Mono', monospace;
-    letter-spacing: 0.3px;
-  }
-
-  #band-tracker-root .del-btn:hover { color: var(--red); }
-
-  #band-tracker-root .featured-date {
-    font-size: 10px;
-    color: #5a564c;
-  }
-  #band-tracker-root .export-bar {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
-  }
-
-  #band-tracker-root .export-btn {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 5px 10px;
-    cursor: pointer;
-    letter-spacing: 0.3px;
-  }
-
-  #band-tracker-root .export-btn:hover { border-color: var(--red); color: var(--paper); }
-
-  #band-tracker-root .sync-status {
-    font-size: 11px;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    margin-left: auto;
-  }
-
-  #band-tracker-root .sync-status::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--muted);
-    display: inline-block;
-  }
-
-  #band-tracker-root .sync-status.synced::before { background: var(--done); }
-  #band-tracker-root .sync-status.syncing::before { background: var(--yellow); }
-  #band-tracker-root .sync-status.offline::before { background: var(--red); }
-
-  /* Copy button */
-  #band-tracker-root .copy-btn {
-    flex-shrink: 0;
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 4px 10px;
-    font-size: 10px;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    font-family: 'JetBrains Mono', monospace;
-    text-transform: uppercase;
-  }
-  #band-tracker-root .copy-btn:hover { border-color: var(--red); color: var(--paper); }
-  #band-tracker-root .copy-btn.copied { border-color: var(--done); color: var(--done); }
-
-  /* Submission Saturdays */
-  #band-tracker-root .tab-btn[data-tab="subs"].active { border-color: var(--yellow); border-bottom-color: var(--yellow); }
-  #band-tracker-root .tab-btn[data-tab="subs"].active .tab-count { color: var(--yellow); border-color: #5c4a08; }
-  #band-tracker-root .filter-bar.hidden { display: none; }
-  #band-tracker-root .subs-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
-  #band-tracker-root .subs-head .export-btn { margin-left: auto; flex-shrink: 0; }
-  #band-tracker-root .sub-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  #band-tracker-root .sub-chip { background: var(--panel); border: 1px solid var(--border); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 5px 9px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; }
-  #band-tracker-root .sub-chip b { color: var(--paper); margin-left: 3px; }
-  #band-tracker-root .sub-chip.on { background: var(--paper); color: #0a0a0a; border-color: var(--paper); }
-  #band-tracker-root .sub-chip.on b { color: #0a0a0a; }
-  #band-tracker-root .card.sub { border-left-color: var(--yellow); }
-  #band-tracker-root .card.sub.approved, #band-tracker-root .card.sub.in-log { border-left-color: var(--done); }
-  #band-tracker-root .card.sub.passed { opacity: 0.7; }
-  #band-tracker-root .sub-date { font-size: 10px; color: #5a564c; flex-shrink: 0; }
-  #band-tracker-root .sub-fields { margin: 0 0 8px; display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; font-size: 12px; }
-  #band-tracker-root .sub-fields dt { color: #5a564c; text-transform: uppercase; letter-spacing: 0.5px; font-size: 10px; padding-top: 2px; }
-  #band-tracker-root .sub-fields dd { margin: 0; color: var(--paper); overflow-wrap: anywhere; }
-  #band-tracker-root .muted-i { color: #5a564c; font-style: italic; }
-  #band-tracker-root .listen { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  #band-tracker-root .listen a { font-size: 11px; font-weight: 700; color: #0a0a0a; background: var(--paper); text-decoration: none; padding: 4px 8px; }
-  #band-tracker-root textarea.sub-note { min-height: 38px; font-size: 12px; margin-bottom: 10px; }
-  #band-tracker-root .sub-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-  #band-tracker-root .sub-act { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; border: 0; padding: 8px 12px; cursor: pointer; flex: 1 1 auto; }
-  #band-tracker-root .sub-act:disabled { opacity: 0.5; cursor: default; }
-  #band-tracker-root .sub-act.approve { background: var(--red); color: var(--paper); }
-  #band-tracker-root .sub-act.fast { background: var(--yellow); color: #0a0a0a; }
-  #band-tracker-root .sub-act.pass { background: transparent; color: var(--paper); border: 1px solid var(--border-hot); }
-  #band-tracker-root .sub-act.undo { background: transparent; color: var(--muted); border: 1px dashed var(--border-hot); flex: 0 1 auto; }
-  #band-tracker-root .in-log-tag { font-size: 11px; color: var(--done); margin-bottom: 8px; }
-  #band-tracker-root .bio-panel.open.tall { max-height: 900px; }
-  #band-tracker-root .bl-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px); background: var(--paper); color: #0a0a0a; font-weight: 700; font-size: 12px; padding: 10px 14px; max-width: calc(100% - 32px); opacity: 0; transition: 0.2s; pointer-events: none; z-index: 10; }
-  #band-tracker-root .bl-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  #band-tracker-root .bl-toast.bad { background: #c23b32; color: #fff; }
-
-  @media (max-width: 480px) {
-    #band-tracker-root .row-main { flex-wrap: wrap; }
-    #band-tracker-root .band-name { flex-basis: calc(100% - 40px); }
-    #band-tracker-root .handle { margin-left: 38px; }
-    #band-tracker-root .tab-btn { font-size: 13px; padding: 10px 6px; gap: 6px; }
-    #band-tracker-root .bio-panel-inner { margin-left: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
 <body>
 
 <div id="band-tracker-root">
-  <div class="hazard-strip"></div>
-  <div class="masthead">
-    <h1>Band Log</h1>
-    <p class="tagline">// every band featured on amped up dad, one reel at a time</p>
-    <div class="counts" id="counts">Loading…</div>
-    <div class="export-bar">
-      <button class="export-btn" id="refresh-btn">Refresh from cloud</button>
-      <button class="export-btn" id="export-btn">Export backup</button>
-      <button class="export-btn" id="import-btn">Import backup</button>
-      <input type="file" id="import-file" accept="application/json" style="display:none;" />
-      <span class="sync-status" id="sync-status"></span>
-    </div>
-  </div>
+  <div class="hazard" aria-hidden="true"></div>
 
-  <div class="wrap">
-    <div class="add-panel">
-      <div class="row">
-        <div class="field">
-          <label class="field-label">BAND NAME</label>
-          <input type="text" id="input-name" placeholder="e.g. Drain" />
-        </div>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand-row">
+        <h1 class="logo">Band Log<small id="counts">Loading…</small></h1>
+        <span class="spacer"></span>
+        <span class="sync syncing" id="sync-status" role="status"><span class="label">Loading</span></span>
+        <button class="btn-add" id="open-add" aria-expanded="false" aria-controls="add-panel"><span class="plus" aria-hidden="true">+</span> Add</button>
       </div>
-      <div class="row">
-        <div class="field">
-          <label class="field-label">INSTAGRAM</label>
-          <input type="text" id="input-handle" placeholder="@handle" />
-        </div>
-        <div class="field">
-          <label class="field-label">GENRE</label>
-          <select id="input-genre">
-            <option value="">Select genre…</option>
-            <option value="Punk">Punk</option>
-            <option value="Pop Punk">Pop Punk</option>
-            <option value="Metalcore">Metalcore</option>
-            <option value="Hardcore">Hardcore</option>
-            <option value="Post-Hardcore">Post-Hardcore</option>
-            <option value="Hard Rock">Hard Rock</option>
-            <option value="Midwest Emo">Midwest Emo</option>
-            <option value="Emo">Emo</option>
-            <option value="Ambient Metal">Ambient Metal</option>
-            <option value="Prog">Prog</option>
-            <option value="Skate Punk">Skate Punk</option>
-            <option value="Ska">Ska</option>
-          </select>
-        </div>
-      </div>
-      <div class="row">
-        <div class="field">
-          <label class="field-label">BIO</label>
-          <textarea id="input-bio" placeholder="Where they're from, genre, quick backstory..."></textarea>
-        </div>
-      </div>
-      <div class="row">
-        <button class="add-btn" id="add-btn"><span>Add Band</span></button>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Band lists">
+        <button class="tab" role="tab" data-tab="todo" aria-selected="true">To Do <span class="n" id="todo-count">0</span></button>
+        <button class="tab" role="tab" data-tab="finished" aria-selected="false">Finished <span class="n" id="finished-count">0</span></button>
+        <button class="tab" role="tab" data-tab="subs" aria-selected="false"><span class="long">Submission Saturdays</span><span class="short">Subs</span> <span class="n" id="subs-count">–</span></button>
       </div>
     </div>
+  </header>
 
-    <div class="tabs" id="tabs">
-      <button class="tab-btn" data-tab="todo">To Do <span class="tab-count" id="todo-count">0</span></button>
-      <button class="tab-btn" data-tab="finished">Finished <span class="tab-count" id="finished-count">0</span></button>
-      <button class="tab-btn" data-tab="subs">Submission Saturdays <span class="tab-count" id="subs-count">–</span></button>
-    </div>
+  <main class="wrap">
+    <section class="add-panel" id="add-panel" hidden aria-label="Add a band">
+      <span class="tape">New band</span>
+      <div class="grid">
+        <div class="full">
+          <label class="lbl" for="input-name">Band name</label>
+          <input class="inp" type="text" id="input-name" placeholder="e.g. Slackerr" autocomplete="off">
+        </div>
+        <div>
+          <label class="lbl" for="input-handle">Instagram</label>
+          <input class="inp" type="text" id="input-handle" placeholder="@handle or profile link" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <div>
+          <label class="lbl" for="input-genre">Genre</label>
+          <select class="inp" id="input-genre"></select>
+        </div>
+        <div class="full">
+          <label class="lbl" for="input-origin">Hometown</label>
+          <input class="inp" type="text" id="input-origin" placeholder="City, ST" autocomplete="off">
+        </div>
+        <div class="full">
+          <label class="lbl" for="input-bio">Bio</label>
+          <textarea class="inp" id="input-bio" placeholder="What they sound like, new release, anything worth remembering"></textarea>
+        </div>
+      </div>
+      <div class="add-actions">
+        <button class="btn primary" id="add-btn">Add to To Do</button>
+        <button class="btn ghost" id="cancel-add">Close</button>
+        <span class="hint">Only a name or a handle is needed. Claude fills in blanks overnight.</span>
+      </div>
+    </section>
 
-    <div class="filter-bar" id="filter-bar">
-      <label class="field-label filter-label">FILTER</label>
-      <select id="filter-mode">
-        <option value="date">Date Added</option>
-        <option value="alpha">Alphabetical</option>
-        <option value="genre">Genre</option>
+    <div class="toolbar" id="toolbar">
+      <label class="search">
+        <span class="sr-only">Search bands</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="inp" type="search" id="search" placeholder="Search name, handle, town, bio" autocomplete="off">
+      </label>
+      <select class="inp" id="filter-mode" aria-label="Sort">
+        <option value="date">Newest first</option>
+        <option value="alpha">A to Z</option>
+        <option value="genre">By genre</option>
       </select>
-      <select id="filter-genre" class="hidden">
-        <option value="">All Genres</option>
-        <option value="Punk">Punk</option>
-        <option value="Pop Punk">Pop Punk</option>
-        <option value="Metalcore">Metalcore</option>
-        <option value="Hardcore">Hardcore</option>
-        <option value="Post-Hardcore">Post-Hardcore</option>
-        <option value="Hard Rock">Hard Rock</option>
-        <option value="Midwest Emo">Midwest Emo</option>
-        <option value="Emo">Emo</option>
-        <option value="Ambient Metal">Ambient Metal</option>
-        <option value="Prog">Prog</option>
-        <option value="Skate Punk">Skate Punk</option>
-        <option value="Ska">Ska</option>
-      </select>
+      <select class="inp" id="filter-genre" aria-label="Genre"></select>
     </div>
+    <div class="result-note" id="result-note" hidden></div>
 
-    <div id="list"></div>
-  </div>
+    <div id="list" aria-live="polite"></div>
+
+    <footer class="foot">
+      <h2>Backup and sync</h2>
+      <div class="row">
+        <button class="btn" id="refresh-btn">Refresh</button>
+        <button class="btn" id="export-btn">Download backup</button>
+        <button class="btn" id="import-btn">Restore from file</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+      <p>Every change saves to your site on its own. The site also keeps automatic snapshots under Tools &gt; Band Log.</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg"></span><button id="toast-btn" hidden>Undo</button></div>
 </div>
 
 <script>window.BAND_LOG = {{BAND_LOG_CONFIG}};</script>
 <script>
 (function () {
-  const root = document.getElementById('band-tracker-root');
-  const listEl = document.getElementById('list');
-  const countsEl = document.getElementById('counts');
-  const nameInput = document.getElementById('input-name');
-  const handleInput = document.getElementById('input-handle');
-  const genreInput = document.getElementById('input-genre');
-  const bioInput = document.getElementById('input-bio');
-  const addBtn = document.getElementById('add-btn');
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+  const listEl = $('list');
+  const countsEl = $('counts');
+  const nameInput = $('input-name');
+  const handleInput = $('input-handle');
+  const genreInput = $('input-genre');
+  const originInput = $('input-origin');
+  const bioInput = $('input-bio');
+  const addPanel = $('add-panel');
+  const openAddBtn = $('open-add');
+  const searchInput = $('search');
+  const filterModeSelect = $('filter-mode');
+  const filterGenreSelect = $('filter-genre');
 
   const STORAGE_KEY = 'band-log:bands';
+  const UNSAVED_KEY = 'band-log:unsaved';
+  const TAB_KEY = 'band-log:tab';
   const CFG = window.BAND_LOG || {};
   const SYNC_URL = CFG.restUrl;
   let wpNonce = CFG.nonce;
@@ -674,7 +453,11 @@
   let activeTab = 'todo';
   let filterMode = 'date';
   let filterGenre = '';
+  let query = '';
+  let loadedOnce = false;
   const openIds = new Set();
+
+  const GENRES = ['Punk', 'Pop Punk', 'Metalcore', 'Hardcore', 'Post-Hardcore', 'Hard Rock', 'Midwest Emo', 'Emo', 'Ambient Metal', 'Prog', 'Skate Punk', 'Ska'];
 
   // Submission Saturdays: bands sent in through the site's Submit a Band form.
   // Reads and updates them through the Submission Board plugin (/submissions/),
@@ -689,28 +472,83 @@
 
   const SEED_NAMES = ["Daryl saves lives","Still in love","Low key genius","Barbarians of California","Shoreline","Pipebomb","Kilakosa","Too many zooz","Up till 9","Midfield","Last hounds","Never rest","Hoist the colors","Hole opener","Hey-smith Japan","Fathom","Karendioxx","War on Betty","Slowjoy","Alterboy","Second harbor","Cheap perfume","Snarls","The jack knives","Under clouds and surveillance","Authors of fate","Goldsteps","Like roses","Brave days","Millington","Fury in few","After Nations","Fir sun","The Iron Roses","July crowd","Major League","Rose colored world","Sacred rose","Dead tired","Hummus vacuum","Dezire","Satiate","The dream team","Love lost","We are coach party","Chilio","Another one down","Exitdream","Dark dead things","Artificial Astronaut","Good terms","Corsair","Wishful Thinking","Super sometimes","Flake","Naked Burn","Take","Caliway","Action adventure","Black sound","Trxvis","Urethane","Dead pioneers","Pet needs","We hate Rowan","Tomorrow Untold","Eighty","Ray hawthorn","Mistline","Always grounded","Showing teeth","Timelines","Hyber","Mirabelle","Sierra pilot","Resentless","Skull tomb","Cobranoid","Blindoath","Stay out","Story rewind","Only love","Games we play","Thousand Oaks","Murder burgers","Tokyo rose","Stained with silver","Doug","True divine","Gone stereo","Quicksand","Fit to burn","Eternal boy","Summer wars","Definer","Loved up","Driveways","Rhododendron","Out in front","Punchedorange","Noiseheads","Dearest noise","Dive night","Brooklyn comic","Chasing victory","Doublexp","Relate","Zuko","Daisy chain","Restroyer","Circus trees","Bummer camp","Unless","Chat rooms","Planet chasers","In angles","Hyper vision","Turn two","Sleep club","All hype","Moving boxes","Leisure hour","Wolves of Glendale","Neon wire","Reflect refine","Fall weather","Fall fifty feet","Offset visions"];
 
+  /* ---------------- small helpers ---------------- */
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
+
   function uid() {
     return 'b_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
   }
 
+  // Same cleanup the plugin does: accepts @handle, handle, or a profile link.
   function normalizeHandle(h) {
-    h = (h || '').trim();
+    h = String(h || '').trim();
     if (!h) return '';
-    h = h.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/$/, '');
-    if (!h.startsWith('@')) h = '@' + h;
-    return h;
+    h = h.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '').replace(/^@+/, '');
+    h = h.replace(/[^A-Za-z0-9._]/g, '');
+    return h ? '@' + h : '';
+  }
+  const bare = h => normalizeHandle(h).slice(1);
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  const txt = v => (v == null ? '' : String(v)).trim();
+  const byName = (a, b) => txt(a.name).localeCompare(txt(b.name), undefined, { sensitivity: 'base' });
+
+  function genreOptions(selected, firstLabel) {
+    const opts = ['<option value="">' + esc(firstLabel) + '</option>'];
+    const list = GENRES.slice();
+    if (selected && list.indexOf(selected) === -1) list.push(selected); // keep a custom genre visible
+    list.forEach(g => opts.push('<option value="' + esc(g) + '"' + (g === selected ? ' selected' : '') + '>' + esc(g) + '</option>'));
+    return opts.join('');
   }
 
-  function setSyncStatus(state) {
-    const el = document.getElementById('sync-status');
-    if (!el) return;
-    el.classList.remove('synced', 'syncing', 'offline');
-    el.classList.add(state);
-    el.textContent = state === 'synced' ? 'Synced' : state === 'syncing' ? 'Syncing…' : 'Offline — showing cached copy';
+  const ICON = {
+    copy: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>',
+    msg: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+    ig: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>'
+  };
+
+  /* ---------------- status + toast ---------------- */
+
+  function setSyncStatus(state, label) {
+    const el = $('sync-status');
+    el.className = 'sync ' + state;
+    const text = label || (state === 'synced' ? 'Saved' : state === 'syncing' ? 'Saving' : 'Offline');
+    el.innerHTML = '<span class="label">' + esc(text) + '</span>';
+    el.title = state === 'offline' ? 'Can\'t reach your site. Changes are kept on this device and saved when it\'s back.' : text;
   }
+
+  let toastTimer = null;
+  let toastAction = null;
+  function showToast(msg, opts) {
+    opts = opts || {};
+    const t = $('toast');
+    $('toast-msg').textContent = msg;
+    const b = $('toast-btn');
+    toastAction = opts.action || null;
+    b.hidden = !toastAction;
+    b.textContent = opts.actionLabel || 'Undo';
+    t.className = 'toast show' + (opts.bad ? ' bad' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.className = 'toast'; toastAction = null; }, opts.action ? 6000 : 2800);
+  }
+  $('toast-btn').addEventListener('click', () => {
+    const fn = toastAction;
+    toastAction = null;
+    $('toast').className = 'toast';
+    if (fn) fn();
+  });
+
+  /* ---------------- talking to the site ---------------- */
 
   // Talks to the Band Log API as the logged-in WordPress user. If the login
-  // token has expired (open tab overnight), it fetches a fresh one and retries once.
+  // token has expired (tab left open overnight), it gets a fresh one and retries once.
   async function refreshNonce() {
     const res = await fetch(CFG.ajaxUrl + '?action=band_log_nonce', { credentials: 'same-origin', cache: 'no-store' });
     if (!res.ok) throw new Error('nonce refresh failed: ' + res.status);
@@ -736,10 +574,56 @@
     return res;
   }
 
-  async function load() {
+  // Saves run one at a time, in order, so a slow save can never land after a newer one.
+  let saveChain = Promise.resolve();
+  let savesInFlight = 0;
+  function save(replaceAll) {
+    lsSet(STORAGE_KEY, JSON.stringify(bands));
+    savesInFlight++;
+    const p = saveChain.then(() => doSave(replaceAll)).finally(() => { savesInFlight--; });
+    saveChain = p.catch(() => {});
+    return p;
+  }
+
+  async function doSave(replaceAll) {
     setSyncStatus('syncing');
+    try {
+      const res = await api('POST', bands, replaceAll ? { 'X-Band-Log-Replace': '1' } : null);
+      if (res.status === 409) {
+        const j = await res.json().catch(() => ({}));
+        lsDel(UNSAVED_KEY);
+        setSyncStatus('offline', 'Not saved');
+        alert(j.message || 'Your site kept your saved list because this change looked like it would wipe it. Tap Refresh to get your list back.');
+        return false;
+      }
+      if (!res.ok) throw new Error('save failed: ' + res.status);
+      lsDel(UNSAVED_KEY);
+      setSyncStatus('synced');
+      return true;
+    } catch (e) {
+      console.error('Cloud save failed', e);
+      lsSet(UNSAVED_KEY, '1');
+      setSyncStatus('offline');
+      return false;
+    }
+  }
+
+  async function load() {
+    if (savesInFlight) await saveChain;
+    setSyncStatus('syncing', 'Loading');
     let loadedFromCloud = false;
     let freshStore = false;
+
+    // Edits made while the site couldn't be reached go up first, so they aren't lost.
+    if (lsGet(UNSAVED_KEY) === '1') {
+      try { bands = JSON.parse(lsGet(STORAGE_KEY) || '[]'); } catch (e) { bands = []; }
+      if (Array.isArray(bands) && bands.length) {
+        const ok = await save();
+        if (!ok && lsGet(UNSAVED_KEY) === '1') { loadedOnce = true; render(); return; }
+      } else {
+        lsDel(UNSAVED_KEY);
+      }
+    }
 
     try {
       const res = await api('GET');
@@ -747,60 +631,38 @@
       const data = await res.json();
       const cloudBands = Array.isArray(data) ? data : (Array.isArray(data.bands) ? data.bands : []);
       freshStore = !Array.isArray(data) && data.fresh === true;
-      bands = cloudBands;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(bands));
+      bands = cloudBands.filter(b => b && typeof b === 'object');
+      lsSet(STORAGE_KEY, JSON.stringify(bands));
       setSyncStatus('synced');
       loadedFromCloud = true;
     } catch (e) {
-      console.error('Cloud load failed, using local cache', e);
+      console.error('Cloud load failed, using the copy on this device', e);
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = lsGet(STORAGE_KEY);
         bands = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(bands)) bands = [];
       } catch (e2) {
         bands = [];
       }
       setSyncStatus('offline');
     }
 
-    // Starter list only on a brand-new, empty store. Never when the cloud can't be
+    // Starter list only on a brand-new, empty store. Never when the site can't be
     // reached, so a hiccup can never overwrite your real list with the starter names.
     if (bands.length === 0 && loadedFromCloud && freshStore) {
       const now = Date.now();
       bands = SEED_NAMES.map((name, i) => ({
-        id: uid(),
-        name: name,
-        handle: '',
-        origin: '',
-        genre: '',
-        bio: '',
-        featured: false,
-        featuredAt: null,
-        addedAt: now - (SEED_NAMES.length - i)
+        id: uid(), name: name, handle: '', origin: '', genre: '', bio: '',
+        featured: false, featuredAt: null, addedAt: now - (SEED_NAMES.length - i)
       }));
       await save();
     }
 
+    loadedOnce = true;
     render();
   }
 
-  async function save(replaceAll) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(bands));
-    setSyncStatus('syncing');
-    try {
-      const res = await api('POST', bands, replaceAll ? { 'X-Band-Log-Replace': '1' } : null);
-      if (res.status === 409) {
-        const j = await res.json().catch(() => ({}));
-        alert(j.message || 'The server kept your saved list because this change looked like it would wipe it. Use Refresh from cloud.');
-        setSyncStatus('offline');
-        return;
-      }
-      if (!res.ok) throw new Error('save failed: ' + res.status);
-      setSyncStatus('synced');
-    } catch (e) {
-      console.error('Cloud save failed', e);
-      setSyncStatus('offline');
-    }
-  }
+  /* ---------------- copy ---------------- */
 
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -821,27 +683,138 @@
   }
 
   function bandCopyText(name, handle, bio) {
-    return [name, handle, bio].map(x => (x || '').trim()).filter(Boolean).join('\n');
+    return [name, handle, bio].map(txt).filter(Boolean).join('\n');
   }
 
   function flashCopied(btn, ok) {
-    const label = btn.dataset.label || btn.textContent;
+    const label = btn.dataset.label || btn.innerHTML;
     btn.dataset.label = label;
-    btn.textContent = ok ? 'Copied' : 'Copy failed';
+    btn.innerHTML = ICON.copy + (ok ? 'Copied' : 'Copy failed');
     btn.classList.toggle('copied', ok);
     clearTimeout(btn._t);
-    btn._t = setTimeout(() => { btn.textContent = label; btn.classList.remove('copied'); }, 1400);
+    btn._t = setTimeout(() => { btn.innerHTML = label; btn.classList.remove('copied'); }, 1400);
   }
 
-  // Form field names vary, so find each value by matching the field key.
-  function showToast(msg, bad) {
-    let t = document.getElementById('bl-toast');
-    if (!t) { t = document.createElement('div'); t.id = 'bl-toast'; t.className = 'bl-toast'; t.setAttribute('role', 'status'); root.appendChild(t); }
-    t.textContent = msg;
-    t.className = 'bl-toast show' + (bad ? ' bad' : '');
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => { t.className = 'bl-toast'; }, 2800);
+  /* ---------------- rendering: bands ---------------- */
+
+  function updateCounts() {
+    const featuredCount = bands.filter(b => b.featured).length;
+    const todoCount = bands.length - featuredCount;
+    countsEl.textContent = loadedOnce ? bands.length + ' bands / ' + featuredCount + ' featured' : 'Loading…';
+    $('todo-count').textContent = todoCount;
+    $('finished-count').textContent = featuredCount;
+    $('subs-count').textContent = subs ? subs.filter(s => s.status === 'new' || s.status === 'fast_track').length : '–';
   }
+
+  function headHtml(band) {
+    const h = normalizeHandle(band.handle);
+    const chips = [];
+    if (band.featured) chips.push('<span class="chip feat">Featured' + (band.featuredAt ? ' ' + esc(new Date(band.featuredAt).toLocaleDateString()) : '') + '</span>');
+    chips.push(txt(band.genre) ? '<span class="chip genre">' + esc(band.genre) + '</span>' : '<span class="chip missing">No genre</span>');
+    chips.push(txt(band.origin) ? '<span class="chip">' + esc(band.origin) + '</span>' : '<span class="chip missing">No hometown</span>');
+    return '<h3 class="band-name">' + (esc(txt(band.name) || h) || 'Unnamed band') + '</h3>' +
+      (h ? '<a class="handle-link" href="https://instagram.com/' + encodeURIComponent(h.slice(1)) + '" target="_blank" rel="noopener">' + esc(h) + '</a>'
+         : '<span class="no-handle">No Instagram yet</span>') +
+      '<div class="chips">' + chips.join('') + '</div>';
+  }
+
+  function actionsHtml(band) {
+    const h = bare(band.handle);
+    const open = openIds.has(band.id);
+    return '<button class="btn" data-action="copy" title="Copy name, Instagram and bio">' + ICON.copy + 'Copy</button>' +
+      (h ? '<a class="btn ig" href="https://ig.me/m/' + encodeURIComponent(h) + '" target="_blank" rel="noopener" title="Open your Instagram chat with this band">' + ICON.msg + 'Message</a>' : '') +
+      '<span class="grow"></span>' +
+      '<button class="btn ghost details-btn' + (txt(band.bio) ? ' has-bio' : '') + '" data-action="details" aria-expanded="' + open + '">' + (open ? 'Close' : 'Edit and bio') + ' <span class="chev" aria-hidden="true">▾</span></button>';
+  }
+
+  function detailsHtml(band) {
+    const id = esc(band.id);
+    const added = band.addedAt ? 'Added ' + new Date(band.addedAt).toLocaleDateString() : '';
+    return '<div class="grid">' +
+      '<div><label class="lbl" for="f-name-' + id + '">Band name</label><input class="inp" id="f-name-' + id + '" data-field="name" value="' + esc(band.name) + '" autocomplete="off"></div>' +
+      '<div><label class="lbl" for="f-handle-' + id + '">Instagram</label><input class="inp" id="f-handle-' + id + '" data-field="handle" value="' + esc(band.handle) + '" placeholder="@handle" autocomplete="off" autocapitalize="off" spellcheck="false"></div>' +
+      '<div><label class="lbl" for="f-origin-' + id + '">Hometown</label><input class="inp" id="f-origin-' + id + '" data-field="origin" value="' + esc(band.origin) + '" placeholder="City, ST" autocomplete="off"></div>' +
+      '<div><label class="lbl" for="f-genre-' + id + '">Genre</label><select class="inp" id="f-genre-' + id + '" data-field="genre">' + genreOptions(txt(band.genre), 'Pick a genre') + '</select></div>' +
+      '<div class="full"><label class="lbl" for="f-bio-' + id + '">Bio</label><textarea class="inp" id="f-bio-' + id + '" data-field="bio" placeholder="No bio yet. Claude fills blanks overnight, or write your own.">' + esc(band.bio) + '</textarea></div>' +
+      '</div>' +
+      '<div class="details-foot"><span class="meta">' + esc(added) + '</span><span class="saved-flash">Saved</span>' +
+      '<button class="btn danger" data-action="delete">Remove band</button></div>';
+  }
+
+  function cardHtml(band) {
+    const open = openIds.has(band.id);
+    return '<article class="card' + (band.featured ? ' featured' : '') + '" data-id="' + esc(band.id) + '">' +
+      '<div class="card-top"><div class="card-head">' + headHtml(band) + '</div>' +
+      '<button class="feat-toggle" data-action="toggle" aria-pressed="' + !!band.featured + '" title="' + (band.featured ? 'Featured. Tap to move back to To Do' : 'Mark as featured once the Reel is up') + '">' +
+      '<span class="mark" aria-hidden="true">' + (band.featured ? '✓' : '○') + '</span>' + (band.featured ? 'Featured' : 'Mark featured') + '</button></div>' +
+      '<div class="card-actions">' + actionsHtml(band) + '</div>' +
+      '<div class="details"' + (open ? '' : ' hidden') + '>' + (open ? detailsHtml(band) : '') + '</div>' +
+      '</article>';
+  }
+
+  function matches(band) {
+    if (!query) return true;
+    const hay = [band.name, band.handle, band.origin, band.genre, band.bio].map(txt).join(' ').toLowerCase();
+    return query.split(/\s+/).every(w => hay.indexOf(w) !== -1);
+  }
+
+  function emptyHtml(title, line, button) {
+    return '<div class="empty"><strong>' + esc(title) + '</strong>' + esc(line) + (button || '') + '</div>';
+  }
+
+  function render() {
+    updateCounts();
+    document.querySelectorAll('.tab').forEach(btn => btn.setAttribute('aria-selected', String(btn.dataset.tab === activeTab)));
+    $('toolbar').hidden = activeTab === 'subs';
+    filterGenreSelect.hidden = filterMode !== 'genre';
+    const note = $('result-note');
+    note.hidden = true;
+
+    if (activeTab === 'subs') { renderSubs(); return; }
+    if (!loadedOnce) { listEl.innerHTML = emptyHtml('Loading', 'Getting your bands from the site.'); return; }
+
+    const inTab = bands.filter(b => activeTab === 'finished' ? b.featured : !b.featured);
+    if (bands.length === 0) {
+      listEl.innerHTML = emptyHtml('No bands yet', 'Add your first one and it shows up here.', '<br><button class="btn primary" data-action="open-add">Add a band</button>');
+      return;
+    }
+    if (inTab.length === 0) {
+      listEl.innerHTML = activeTab === 'finished'
+        ? emptyHtml('Nothing featured yet', 'Tap "Mark featured" on a band in To Do once its Reel is up.')
+        : emptyHtml('All caught up', 'Every band in your log has been featured.');
+      return;
+    }
+
+    let sorted = inTab.filter(matches);
+    if (filterMode === 'alpha') {
+      sorted.sort(byName);
+    } else if (filterMode === 'genre') {
+      if (filterGenre) sorted = sorted.filter(b => txt(b.genre) === filterGenre).sort(byName);
+      else sorted.sort((a, b) => (txt(a.genre) || '￿').localeCompare(txt(b.genre) || '￿') || byName(a, b));
+    } else if (activeTab === 'finished') {
+      sorted.sort((a, b) => (+b.featuredAt || +b.addedAt || 0) - (+a.featuredAt || +a.addedAt || 0));
+    } else {
+      sorted.sort((a, b) => (+b.addedAt || 0) - (+a.addedAt || 0));
+    }
+
+    if (query || (filterMode === 'genre' && filterGenre)) {
+      note.hidden = false;
+      note.textContent = sorted.length + ' of ' + inTab.length + ' shown';
+    }
+    if (sorted.length === 0) {
+      listEl.innerHTML = emptyHtml('No match', 'Nothing in this list matches. Try another search or genre.', '<br><button class="btn" data-action="clear-filters">Clear search</button>');
+      return;
+    }
+    listEl.innerHTML = sorted.map(cardHtml).join('');
+  }
+
+  function rerenderCard(card, band) {
+    card.querySelector('.card-head').innerHTML = headHtml(band);
+    card.querySelector('.card-actions').innerHTML = actionsHtml(band);
+    updateCounts();
+  }
+
+  /* ---------------- rendering: submissions ---------------- */
 
   function subBio(sub) {
     const parts = [];
@@ -851,14 +824,14 @@
   }
 
   function listenLinks(sub) {
-    const song = (sub.song || '').trim();
+    const song = txt(sub.song);
     if (/^https:\/\/[^\s"'<>]+$/i.test(song)) {
-      return '<a href="' + escapeHtml(song) + '" target="_blank" rel="noopener">Listen</a>';
+      return '<a href="' + esc(song) + '" target="_blank" rel="noopener">Listen</a>';
     }
-    const q = encodeURIComponent(((sub.band || '') + ' ' + song).trim());
+    const q = encodeURIComponent((txt(sub.band) + ' ' + song).trim());
     return '<a href="https://open.spotify.com/search/' + q + '" target="_blank" rel="noopener">Spotify</a>' +
       '<a href="https://www.youtube.com/results?search_query=' + q + '" target="_blank" rel="noopener">YouTube</a>' +
-      '<a href="https://bandcamp.com/search?q=' + encodeURIComponent(sub.band || '') + '" target="_blank" rel="noopener">Bandcamp</a>';
+      '<a href="https://bandcamp.com/search?q=' + encodeURIComponent(txt(sub.band)) + '" target="_blank" rel="noopener">Bandcamp</a>';
   }
 
   async function loadSubs() {
@@ -868,7 +841,8 @@
       render();
       return;
     }
-    subsLoading = true; subsError = ''; render();
+    subsLoading = true; subsError = '';
+    if (activeTab === 'subs') render();
     try {
       const res = await api('GET', null, null, SUBS_LIST_URL);
       if (!res.ok) throw new Error('Couldn\'t load submissions (' + res.status + '). Tap Refresh to try again.');
@@ -876,11 +850,11 @@
       subs = (j.items || []).map(it => Object.assign({}, it, { id: String(it.id) }));
     } catch (e) {
       console.error('Submissions load failed', e);
-      subsError = e.message || 'Couldn\'t load submissions.';
+      subsError = (e && e.message && e.message.indexOf('Couldn') === 0) ? e.message : 'Couldn\'t load submissions. Tap Refresh to try again.';
       if (!subs) subs = [];
     }
     subsLoading = false;
-    render();
+    if (activeTab === 'subs') render(); else updateCounts();
   }
 
   async function updateSub(id, body) {
@@ -892,241 +866,163 @@
     return j;
   }
 
+  function subCardHtml(sub) {
+    const h = normalizeHandle(sub.handle);
+    const d = sub.date ? new Date(sub.date) : null;
+    const dateText = d && !isNaN(d) ? d.toLocaleDateString() : '';
+    const statusLabel = (SUB_STATUSES.find(s => s[0] === sub.status) || ['', sub.status])[1];
+    const btn = (cls, status, label) => '<button class="btn ' + cls + '" data-action="sub-status" data-status="' + status + '">' + label + '</button>';
+    let decide;
+    if (sub.status === 'new') decide = btn('approve', 'approved', 'Approve') + btn('fast', 'fast_track', 'Fast Track') + btn('pass', 'passed', 'Pass');
+    else if (sub.status === 'fast_track') decide = btn('approve', 'approved', 'Done, approve') + btn('', 'new', 'Back to New');
+    else if (sub.status === 'approved') decide = btn('', 'new', 'Back to New');
+    else decide = btn('approve', 'approved', 'Approve after all') + btn('', 'new', 'Back to New');
+
+    return '<article class="card sub ' + esc(sub.status) + '" data-sub="' + esc(sub.id) + '">' +
+      '<div class="card-top"><div class="card-head">' +
+        '<h3 class="band-name">' + (esc(txt(sub.band)) || 'Unnamed band') + '</h3>' +
+        (h ? '<a class="handle-link" href="https://instagram.com/' + encodeURIComponent(h.slice(1)) + '" target="_blank" rel="noopener">' + esc(h) + '</a>' : '<span class="no-handle">No Instagram given</span>') +
+        '<div class="chips"><span class="chip status ' + esc(sub.status) + '">' + esc(statusLabel) + '</span>' +
+          (dateText ? '<span class="chip">Sent ' + esc(dateText) + '</span>' : '') +
+          (sub.logged ? '<span class="chip in-log">In Band Log</span>' : '') + '</div>' +
+      '</div></div>' +
+      '<dl class="sub-info">' +
+        '<dt>From</dt><dd>' + (txt(sub.from) ? esc(sub.from) : '<span class="none">Not given</span>') + '</dd>' +
+        '<dt>Song</dt><dd>' + (txt(sub.song) ? esc(sub.song) : '<span class="none">Not given</span>') + '</dd>' +
+        '<dt>Listen</dt><dd><div class="listen">' + listenLinks(sub) + '</div></dd>' +
+      '</dl>' +
+      '<div class="card-actions">' +
+        '<button class="btn" data-action="sub-copy" title="Copy name, Instagram and details">' + ICON.copy + 'Copy</button>' +
+        (h ? '<a class="btn ig" href="https://ig.me/m/' + encodeURIComponent(h.slice(1)) + '" target="_blank" rel="noopener" title="Open your Instagram chat with this band">' + ICON.msg + 'Message</a>' : '') +
+      '</div>' +
+      '<div class="sub-note-wrap"><label class="lbl" for="note-' + esc(sub.id) + '">Your notes</label>' +
+        '<textarea class="inp" id="note-' + esc(sub.id) + '" data-action="sub-note" placeholder="Only you see this. Saves on its own.">' + esc(sub.note) + '</textarea></div>' +
+      '<div class="decide">' + decide + '</div>' +
+      '</article>';
+  }
+
   function renderSubs() {
     const counts = { new: 0, fast_track: 0, approved: 0, passed: 0 };
     (subs || []).forEach(s => { counts[s.status] = (counts[s.status] || 0) + 1; });
-    const chips = SUB_STATUSES.map(([k, label]) =>
-      `<button class="sub-chip ${subsView === k ? 'on' : ''}" data-action="subs-view" data-view="${k}">${label} <b>${counts[k] || 0}</b></button>`).join('');
-    const head = '<div class="subs-head"><div class="sub-chips">' + chips + '</div><button class="export-btn" data-action="subs-refresh">Refresh</button></div>';
+    const seg = SUB_STATUSES.map(([k, label]) =>
+      '<button data-action="subs-view" data-view="' + k + '" aria-pressed="' + (subsView === k) + '">' + label + ' <b>' + (counts[k] || 0) + '</b></button>').join('');
+    const head = '<div class="subs-head"><div class="seg" role="group" aria-label="Submission status">' + seg + '</div>' +
+      '<button class="btn" data-action="subs-refresh">Refresh</button></div>';
 
-    if (subsLoading && !subs) { listEl.innerHTML = head + '<div class="empty">Loading submissions…</div>'; return; }
-    if (subsError && (!subs || !subs.length)) { listEl.innerHTML = head + '<div class="empty">' + escapeHtml(subsError) + '</div>'; return; }
-    const shown = (subs || []).filter(s => s.status === subsView);
+    if (!subs || (subsLoading && !subs.length)) { listEl.innerHTML = head + emptyHtml('Loading', 'Getting submissions from the site.'); return; }
+    if (subsError && !subs.length) { listEl.innerHTML = head + '<div class="notice">' + esc(subsError) + '</div>'; return; }
+    const shown = subs.filter(s => s.status === subsView).sort((a, b) => (+b.date || 0) - (+a.date || 0));
+    const warn = subsError ? '<div class="notice">' + esc(subsError) + '</div>' : '';
     if (!shown.length) {
-      const msg = { new: 'No new submissions. You\'re caught up.', fast_track: 'No Fast Track bands waiting.', approved: 'Nothing approved yet.', passed: 'Nothing passed yet.' }[subsView];
-      listEl.innerHTML = head + '<div class="empty">' + msg + '</div>';
+      const msg = {
+        new: ['All caught up', 'No new submissions right now.'],
+        fast_track: ['Nothing on Fast Track', 'Bands you Fast Track wait here.'],
+        approved: ['Nothing approved yet', 'Approved bands also go straight into your To Do list.'],
+        passed: ['Nothing passed', 'Bands you pass on land here, in case you change your mind.']
+      }[subsView];
+      listEl.innerHTML = head + warn + emptyHtml(msg[0], msg[1]);
       return;
     }
-
-    const btn = (cls, status, label) => `<button class="sub-act ${cls}" data-action="sub-status" data-status="${status}">${label}</button>`;
-    const actionsFor = s => {
-      if (s.status === 'new') return btn('approve', 'approved', 'Approve') + btn('fast', 'fast_track', 'Fast Track') + btn('pass', 'passed', 'Pass');
-      if (s.status === 'fast_track') return btn('approve', 'approved', 'Done, approve') + btn('undo', 'new', 'Back to new');
-      if (s.status === 'approved') return btn('undo', 'new', 'Back to new');
-      return btn('approve', 'approved', 'Approve after all') + btn('undo', 'new', 'Back to new');
-    };
-
-    listEl.innerHTML = head + (subsError ? '<div class="empty">' + escapeHtml(subsError) + '</div>' : '') + shown.map(sub => {
-      const key = 'sub:' + sub.id;
-      const isOpen = openIds.has(key);
-      const handle = normalizeHandle(sub.handle);
-      const bare = handle.replace('@', '');
-      const d = sub.date ? new Date(sub.date) : null;
-      const dateText = d && !isNaN(d) ? d.toLocaleDateString() : '';
-      return `
-        <div class="card sub ${escapeHtml(sub.status)} ${sub.logged ? 'in-log' : ''}" data-sub="${escapeHtml(sub.id)}">
-          <div class="row-main">
-            <span class="band-name">${escapeHtml(sub.band) || 'Unnamed band'}</span>
-            ${handle ? `<a class="handle" href="https://instagram.com/${encodeURIComponent(bare)}" target="_blank" rel="noopener">${escapeHtml(handle)}</a>` : ''}
-            ${handle ? `<a class="msg-link" href="https://ig.me/m/${encodeURIComponent(bare)}" target="_blank" rel="noopener" title="Open an Instagram message to this band">Message</a>` : ''}
-            ${dateText ? `<span class="sub-date">${dateText}</span>` : ''}
-            <button class="copy-btn" data-action="sub-copy" title="Copy name, Instagram and details">Copy</button>
-            <button class="bio-btn ${isOpen ? 'open' : ''} has-content" data-action="bio-toggle" data-id="${escapeHtml(key)}">Info <span class="arrow">▾</span></button>
-          </div>
-          <div class="bio-panel tall ${isOpen ? 'open' : ''}">
-            <div class="bio-panel-inner">
-              ${sub.logged ? '<div class="in-log-tag">In your Band Log</div>' : ''}
-              <dl class="sub-fields">
-                <dt>From</dt><dd>${sub.from ? escapeHtml(sub.from) : '<span class="muted-i">Not given</span>'}</dd>
-                <dt>Song</dt><dd>${sub.song ? escapeHtml(sub.song) : '<span class="muted-i">Not given</span>'}</dd>
-              </dl>
-              <div class="listen">${listenLinks(sub)}</div>
-              <textarea class="sub-note" data-action="sub-note" placeholder="Notes (saves on its own)">${escapeHtml(sub.note)}</textarea>
-              <div class="sub-actions">${actionsFor(sub)}</div>
-            </div>
-          </div>
-        </div>`;
-    }).join('');
+    listEl.innerHTML = head + warn + shown.map(subCardHtml).join('');
   }
 
-  function escapeHtml(str) {
-    const d = document.createElement('div');
-    d.textContent = str || '';
-    return d.innerHTML;
-  }
+  /* ---------------- actions ---------------- */
 
-  function render() {
-    const featuredCount = bands.filter(b => b.featured).length;
-    const todoCount = bands.length - featuredCount;
-    countsEl.innerHTML = '<span><b>' + bands.length + '</b> total</span><span><b>' + featuredCount + '</b> featured</span>';
-
-    document.getElementById('todo-count').textContent = todoCount;
-    document.getElementById('finished-count').textContent = featuredCount;
-    document.getElementById('subs-count').textContent = subs ? subs.filter(s => s.status === 'new' || s.status === 'fast_track').length : '–';
-    document.getElementById('filter-bar').classList.toggle('hidden', activeTab === 'subs');
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === activeTab);
-    });
-
-    if (activeTab === 'subs') {
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === activeTab));
-      renderSubs();
-      return;
+  function openAdd(open) {
+    addPanel.hidden = !open;
+    openAddBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      if (activeTab === 'subs') { activeTab = 'todo'; lsSet(TAB_KEY, activeTab); render(); }
+      nameInput.focus();
     }
-
-    const filtered = bands.filter(b => activeTab === 'finished' ? b.featured : !b.featured);
-
-    if (bands.length === 0) {
-      listEl.innerHTML = '<div class="empty">No bands yet. Add one above to start your log.</div>';
-      return;
-    }
-
-    if (filtered.length === 0) {
-      listEl.innerHTML = activeTab === 'finished'
-        ? '<div class="empty">No bands featured yet. Check one off from the To Do tab once you post it.</div>'
-        : '<div class="empty">Everything is featured. Nice work.</div>';
-      return;
-    }
-
-    const sorted = [...filtered];
-
-    if (filterMode === 'alpha') {
-      sorted.sort((a, b) => a.name.localeCompare(b.name));
-    } else if (filterMode === 'genre') {
-      if (filterGenre) {
-        sorted.sort((a, b) => a.name.localeCompare(b.name));
-        for (let i = sorted.length - 1; i >= 0; i--) {
-          if (sorted[i].genre !== filterGenre) sorted.splice(i, 1);
-        }
-      } else {
-        sorted.sort((a, b) => (a.genre || 'zzz').localeCompare(b.genre || 'zzz') || a.name.localeCompare(b.name));
-      }
-    } else {
-      sorted.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
-    }
-
-    if (sorted.length === 0) {
-      listEl.innerHTML = '<div class="empty">No bands match this filter.</div>';
-      return;
-    }
-
-    listEl.innerHTML = sorted.map(band => {
-      const igUrl = band.handle ? 'https://instagram.com/' + band.handle.replace('@', '') : '';
-      const originText = band.origin && band.origin.trim() ? escapeHtml(band.origin) : 'origin unknown';
-      const genreText = band.genre && band.genre.trim() ? escapeHtml(band.genre) : 'genre unknown';
-      const bioText = band.bio && band.bio.trim() ? escapeHtml(band.bio) : 'No bio yet — ask Claude to research this band, or add your own notes.';
-      const bioEmpty = !(band.bio && band.bio.trim());
-      const originEmpty = !(band.origin && band.origin.trim());
-      const genreEmpty = !(band.genre && band.genre.trim());
-      const hasContent = !bioEmpty || !originEmpty || !genreEmpty;
-      const isOpen = openIds.has(band.id);
-
-      return `
-        <div class="card ${band.featured ? 'featured' : ''}" data-id="${band.id}">
-          <div class="row-main">
-            <button class="stamp-btn ${band.featured ? 'on' : ''}" data-action="toggle" title="${band.featured ? 'Featured' : 'Mark as featured'}">✓</button>
-            <span class="band-name">${escapeHtml(band.name) || 'Unnamed band'}</span>
-            ${igUrl ? `<a class="handle" href="${igUrl}" target="_blank" rel="noopener">${escapeHtml(band.handle)}</a>` : ''}
-            ${band.handle ? `<a class="msg-link" href="https://ig.me/m/${encodeURIComponent(band.handle.replace('@', ''))}" target="_blank" rel="noopener" title="Open an Instagram message to this band">Message</a>` : ''}
-            <button class="copy-btn" data-action="copy" data-id="${band.id}" title="Copy name, Instagram and bio">Copy</button>
-            <button class="bio-btn ${isOpen ? 'open' : ''} ${hasContent ? 'has-content' : ''}" data-action="bio-toggle" data-id="${band.id}">Bio <span class="arrow">▾</span></button>
-          </div>
-          <div class="bio-panel ${isOpen ? 'open' : ''}">
-            <div class="bio-panel-inner">
-              <div class="meta-row">
-                <span class="meta-tag ${originEmpty ? 'empty' : ''}" contenteditable="true" data-field="origin" data-id="${band.id}">${originText}</span>
-                <span class="meta-tag ${genreEmpty ? 'empty' : ''}" contenteditable="true" data-field="genre" data-id="${band.id}">${genreText}</span>
-              </div>
-              <div class="bio ${bioEmpty ? 'empty' : ''}" contenteditable="true" data-field="bio" data-id="${band.id}">${bioText}</div>
-              <div class="card-actions">
-                ${band.featured && band.featuredAt ? `<span class="featured-date">Featured ${new Date(band.featuredAt).toLocaleDateString()}</span>` : ''}
-                <button class="del-btn" data-action="delete" data-id="${band.id}">Remove</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
   }
 
   async function addBand() {
-    const name = nameInput.value.trim();
+    const name = txt(nameInput.value);
     const handle = normalizeHandle(handleInput.value);
-    const genre = genreInput.value;
-    const bio = bioInput.value.trim();
-    if (!name && !handle) return;
+    if (!name && !handle) {
+      showToast('Add a band name or an Instagram handle first.', { bad: true });
+      nameInput.focus();
+      return;
+    }
+    const dupe = bands.find(b => (name && txt(b.name).toLowerCase() === name.toLowerCase()) ||
+      (handle && normalizeHandle(b.handle).toLowerCase() === handle.toLowerCase()));
+    if (dupe && !confirm('"' + (txt(dupe.name) || dupe.handle) + '" is already in your log' + (dupe.featured ? ' (featured)' : '') + '. Add it again anyway?')) return;
 
     bands.push({
       id: uid(),
       name: name || handle,
       handle: handle,
-      origin: '',
-      genre: genre,
-      bio: bio,
+      origin: txt(originInput.value),
+      genre: genreInput.value,
+      bio: txt(bioInput.value),
       featured: false,
       featuredAt: null,
       addedAt: Date.now()
     });
-
-    nameInput.value = '';
-    handleInput.value = '';
-    genreInput.value = '';
-    bioInput.value = '';
+    nameInput.value = ''; handleInput.value = ''; genreInput.value = ''; originInput.value = ''; bioInput.value = '';
+    if (activeTab !== 'todo') { activeTab = 'todo'; lsSet(TAB_KEY, activeTab); }
     render();
+    showToast((name || handle) + ' added to To Do.');
+    nameInput.focus();
     await save();
   }
 
-  document.getElementById('tabs').addEventListener('click', (e) => {
-    const tabBtn = e.target.closest('.tab-btn');
-    if (!tabBtn) return;
-    activeTab = tabBtn.dataset.tab;
+  function setTab(tab) {
+    activeTab = tab;
+    lsSet(TAB_KEY, tab);
     render();
-    if (activeTab === 'subs' && !subs && !subsLoading) loadSubs();
+    if (tab === 'subs' && !subs && !subsLoading) loadSubs();
+    window.scrollTo({ top: 0 });
+  }
+
+  $('tabs').addEventListener('click', e => {
+    const t = e.target.closest('.tab');
+    if (t) setTab(t.dataset.tab);
+  });
+  $('tabs').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const i = tabs.findIndex(t => t.dataset.tab === activeTab);
+    const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    setTab(next.dataset.tab);
+    next.focus();
   });
 
-  const filterModeSelect = document.getElementById('filter-mode');
-  const filterGenreSelect = document.getElementById('filter-genre');
+  genreInput.innerHTML = genreOptions('', 'Pick a genre');
+  filterGenreSelect.innerHTML = genreOptions('', 'All genres');
 
-  filterModeSelect.addEventListener('change', () => {
-    filterMode = filterModeSelect.value;
-    filterGenreSelect.classList.toggle('hidden', filterMode !== 'genre');
-    render();
-  });
+  filterModeSelect.addEventListener('change', () => { filterMode = filterModeSelect.value; render(); });
+  filterGenreSelect.addEventListener('change', () => { filterGenre = filterGenreSelect.value; render(); });
+  searchInput.addEventListener('input', () => { query = searchInput.value.trim().toLowerCase(); render(); });
 
-  filterGenreSelect.addEventListener('change', () => {
-    filterGenre = filterGenreSelect.value;
-    render();
-  });
+  openAddBtn.addEventListener('click', () => openAdd(addPanel.hidden));
+  $('cancel-add').addEventListener('click', () => openAdd(false));
+  $('add-btn').addEventListener('click', addBand);
+  [nameInput, handleInput, originInput].forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addBand(); } }));
+  addPanel.addEventListener('keydown', e => { if (e.key === 'Escape') openAdd(false); });
 
-  addBtn.addEventListener('click', addBand);
-  [nameInput, handleInput].forEach(inp => {
-    inp.addEventListener('keydown', e => {
-      if (e.key === 'Enter') addBand();
-    });
-  });
-
-  listEl.addEventListener('click', async (e) => {
-    const copyBtn = e.target.closest('[data-action="copy"]');
-    if (copyBtn) {
-      const band = bands.find(b => b.id === copyBtn.dataset.id);
-      if (band) {
-        try { await copyText(bandCopyText(band.name, band.handle, band.bio)); flashCopied(copyBtn, true); }
-        catch (err) { flashCopied(copyBtn, false); }
-      }
-      return;
+  listEl.addEventListener('click', async e => {
+    if (e.target.closest('[data-action="open-add"]')) { openAdd(true); return; }
+    if (e.target.closest('[data-action="clear-filters"]')) {
+      query = ''; searchInput.value = ''; filterGenre = ''; filterGenreSelect.value = ''; render(); return;
     }
+
+    // ----- submissions -----
     const subCard = e.target.closest('.card.sub');
     if (subCard) {
       const sub = (subs || []).find(s => s.id === subCard.dataset.sub);
+      if (!sub) return;
       const subCopy = e.target.closest('[data-action="sub-copy"]');
-      if (sub && subCopy) {
+      if (subCopy) {
         try { await copyText(bandCopyText(sub.band, normalizeHandle(sub.handle), subBio(sub))); flashCopied(subCopy, true); }
         catch (err) { flashCopied(subCopy, false); }
         return;
       }
       const statusBtn = e.target.closest('[data-action="sub-status"]');
-      if (sub && statusBtn) {
-        subCard.querySelectorAll('.sub-act').forEach(b => { b.disabled = true; });
+      if (statusBtn) {
+        const btns = subCard.querySelectorAll('[data-action="sub-status"]');
+        btns.forEach(b => { b.disabled = true; });
         try {
           const j = await updateSub(sub.id, { status: statusBtn.dataset.status });
           const label = { approved: 'Approved', fast_track: 'Moved to Fast Track', passed: 'Passed', new: 'Back in New' }[statusBtn.dataset.status];
@@ -1134,82 +1030,119 @@
           if (j.bandLog === 'added') extra = ' and added to your To Do list';
           else if (j.bandLog === 'already') extra = ' (already in your Band Log)';
           else if (j.bandLog === 'unavailable' || j.bandLog === 'failed') extra = ', but it couldn\'t be added to the Band Log';
-          showToast((sub.band || 'Band') + ': ' + label + extra + '.', j.bandLog === 'unavailable' || j.bandLog === 'failed');
+          showToast((txt(sub.band) || 'Band') + ': ' + label + extra + '.', { bad: j.bandLog === 'unavailable' || j.bandLog === 'failed' });
           if (j.bandLog === 'added') await load(); // pull the new band into To Do
           else render();
         } catch (err) {
-          showToast('Couldn\'t save that. Try again.', true);
-          subCard.querySelectorAll('.sub-act').forEach(b => { b.disabled = false; });
+          showToast('Couldn\'t save that. Try again.', { bad: true });
+          btns.forEach(b => { b.disabled = false; });
         }
         return;
       }
+      return;
     }
     const viewBtn = e.target.closest('[data-action="subs-view"]');
     if (viewBtn) { subsView = viewBtn.dataset.view; render(); return; }
     if (e.target.closest('[data-action="subs-refresh"]')) { loadSubs(); return; }
-    const toggleBtn = e.target.closest('[data-action="toggle"]');
-    if (toggleBtn) {
-      const card = toggleBtn.closest('.card');
-      const id = card.dataset.id;
-      const band = bands.find(b => b.id === id);
-      if (band) {
-        band.featured = !band.featured;
-        band.featuredAt = band.featured ? Date.now() : null;
-        render();
-        await save();
-      }
-      return;
-    }
-    const bioBtn = e.target.closest('[data-action="bio-toggle"]');
-    if (bioBtn) {
-      const id = bioBtn.dataset.id;
-      if (openIds.has(id)) openIds.delete(id);
-      else openIds.add(id);
-      render();
-      return;
-    }
-    const delBtn = e.target.closest('[data-action="delete"]');
-    if (delBtn) {
-      const id = delBtn.dataset.id;
-      const band = bands.find(b => b.id === id);
-      if (band && confirm('Remove "' + band.name + '" from the log?')) {
-        bands = bands.filter(b => b.id !== id);
-        render();
-        await save();
-      }
-    }
-  });
 
-  listEl.addEventListener('change', async (e) => {
-    if (!e.target.matches('[data-action="sub-note"]')) return;
-    const card = e.target.closest('.card.sub');
+    // ----- bands -----
+    const card = e.target.closest('.card[data-id]');
     if (!card) return;
-    try { await updateSub(card.dataset.sub, { note: e.target.value }); showToast('Note saved.'); }
-    catch (err) { showToast('Couldn\'t save the note.', true); }
+    const band = bands.find(b => b.id === card.dataset.id);
+    if (!band) return;
+
+    const copyBtn = e.target.closest('[data-action="copy"]');
+    if (copyBtn) {
+      try { await copyText(bandCopyText(band.name, normalizeHandle(band.handle), band.bio)); flashCopied(copyBtn, true); }
+      catch (err) { flashCopied(copyBtn, false); }
+      return;
+    }
+
+    if (e.target.closest('[data-action="toggle"]')) {
+      const was = { featured: band.featured, featuredAt: band.featuredAt };
+      band.featured = !band.featured;
+      band.featuredAt = band.featured ? Date.now() : null;
+      render();
+      showToast(txt(band.name) + (band.featured ? ' moved to Finished.' : ' moved back to To Do.'), {
+        action: async () => { band.featured = was.featured; band.featuredAt = was.featuredAt; render(); await save(); }
+      });
+      await save();
+      return;
+    }
+
+    if (e.target.closest('[data-action="details"]')) {
+      const details = card.querySelector('.details');
+      if (openIds.has(band.id)) {
+        openIds.delete(band.id);
+        details.hidden = true;
+        details.innerHTML = '';
+      } else {
+        openIds.add(band.id);
+        details.innerHTML = detailsHtml(band);
+        details.hidden = false;
+      }
+      card.querySelector('.card-actions').innerHTML = actionsHtml(band);
+      return;
+    }
+
+    if (e.target.closest('[data-action="delete"]')) {
+      if (!confirm('Remove "' + (txt(band.name) || 'this band') + '" from your log?')) return;
+      const idx = bands.indexOf(band);
+      bands = bands.filter(b => b !== band);
+      openIds.delete(band.id);
+      render();
+      showToast(txt(band.name) + ' removed.', {
+        action: async () => {
+          if (!bands.some(b => b.id === band.id)) bands.splice(Math.min(idx, bands.length), 0, band);
+          render();
+          await save();
+        }
+      });
+      await save();
+    }
   });
 
-  listEl.addEventListener('blur', async (e) => {
-    const target = e.target;
-    if (!target.matches('[contenteditable]')) return;
-    const id = target.dataset.id;
-    const field = target.dataset.field;
-    const band = bands.find(b => b.id === id);
+  // Detail fields save when you leave them (or pick a genre). Only that card updates,
+  // so the field you tab into keeps focus.
+  listEl.addEventListener('change', async e => {
+    const el = e.target;
+    if (el.matches('[data-action="sub-note"]')) {
+      const card = el.closest('.card.sub');
+      try { await updateSub(card.dataset.sub, { note: el.value }); showToast('Note saved.'); }
+      catch (err) { showToast('Couldn\'t save the note.', { bad: true }); }
+      return;
+    }
+    const field = el.dataset.field;
+    if (!field) return;
+    const card = el.closest('.card[data-id]');
+    const band = card && bands.find(b => b.id === card.dataset.id);
     if (!band) return;
-    let text = target.textContent.trim();
-    const placeholders = ['origin unknown', 'genre unknown', 'No bio yet — ask Claude to research this band, or add your own notes.'];
-    if (placeholders.includes(text)) text = '';
-    band[field] = text;
-    await save();
-    render();
-  }, true);
+    let value = field === 'handle' ? normalizeHandle(el.value) : txt(el.value);
+    if (field === 'name' && !value) { el.value = band.name || ''; showToast('A band needs a name.', { bad: true }); return; }
+    if (field === 'handle') el.value = value;
+    if ((band[field] || '') === value) return;
+    band[field] = value;
+    rerenderCard(card, band);
+    const ok = await save();
+    const flash = card.querySelector('.saved-flash');
+    if (flash && ok) { flash.classList.add('on'); clearTimeout(flash._t); flash._t = setTimeout(() => flash.classList.remove('on'), 1500); }
+  });
 
-  document.getElementById('refresh-btn').addEventListener('click', () => { load(); if (activeTab === 'subs') loadSubs(); });
+  // Don't swap the list out from under someone who is typing.
+  function isEditing() {
+    const a = document.activeElement;
+    return !!(a && listEl.contains(a) && a.matches('input, textarea, select'));
+  }
+
+  $('refresh-btn').addEventListener('click', () => { load(); if (SUBS_LIST_URL || activeTab === 'subs') loadSubs(); });
 
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') load();
+    if (document.visibilityState !== 'visible' || isEditing()) return;
+    load();
+    if (subs && SUBS_LIST_URL) loadSubs();
   });
 
-  document.getElementById('export-btn').addEventListener('click', () => {
+  $('export-btn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(bands, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1218,30 +1151,36 @@
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Backup downloaded.');
   });
 
-  const importFileInput = document.getElementById('import-file');
-  document.getElementById('import-btn').addEventListener('click', () => importFileInput.click());
-
-  importFileInput.addEventListener('change', async (e) => {
+  const importFileInput = $('import-file');
+  $('import-btn').addEventListener('click', () => importFileInput.click());
+  importFileInput.addEventListener('change', async e => {
     const file = e.target.files[0];
-    if (!file) return;
-    try {
-      const text = await file.text();
-      const imported = JSON.parse(text);
-      if (!Array.isArray(imported)) throw new Error('Not a valid backup file');
-      bands = imported;
-      await save(true);
-      render();
-      alert('Imported ' + imported.length + ' bands.');
-    } catch (err) {
-      alert('Could not read that file. Make sure it\'s a Band Log backup JSON.');
-    }
     importFileInput.value = '';
+    if (!file) return;
+    let imported;
+    try {
+      imported = JSON.parse(await file.text());
+      if (!Array.isArray(imported)) throw new Error('Not a valid backup file');
+      imported = imported.filter(b => b && typeof b === 'object');
+    } catch (err) {
+      alert('Couldn\'t read that file. Make sure it\'s a Band Log backup (.json).');
+      return;
+    }
+    if (!confirm('Replace your ' + bands.length + ' bands with the ' + imported.length + ' in this backup? Your site saves a snapshot of the current list first.')) return;
+    bands = imported;
+    render();
+    const ok = await save(true);
+    showToast(ok ? 'Restored ' + imported.length + ' bands.' : 'Restored on this device, but it couldn\'t save to your site yet.', { bad: !ok });
   });
 
-  load();
+  const savedTab = lsGet(TAB_KEY);
+  if (savedTab === 'todo' || savedTab === 'finished' || savedTab === 'subs') activeTab = savedTab;
+  render();
+  load().then(() => { if (SUBS_LIST_URL || activeTab === 'subs') loadSubs(); });
 })();
 </script>
 </body>

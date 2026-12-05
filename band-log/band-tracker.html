@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Band Log</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+  html, body { margin: 0; padding: 0; background: #0a0a0a; }
+
+  :root {
+    --bg: #0a0a0a;
+    --panel: #131313;
+    --panel-raised: #1a1a1a;
+    --border: #2c2c2c;
+    --border-hot: #4a4a4a;
+    --paper: #ece7dc;
+    --muted: #837c6f;
+    --red: #355e3b;
+    --red-dark: #1c331f;
+    --yellow: #f0c419;
+    --done: #2f5fd4;
+    --done-dark: #16255c;
+  }
+
+  * { box-sizing: border-box; }
+
+  #band-tracker-root {
+    background: var(--bg);
+    background-image:
+      radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 4px 4px;
+    color: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  #band-tracker-root .wrap {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  #band-tracker-root .hazard-strip {
+    height: 8px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--yellow),
+      var(--yellow) 12px,
+      #111 12px,
+      #111 24px
+    );
+    margin-bottom: 26px;
+  }
+
+  #band-tracker-root .masthead {
+    padding: 26px 18px 22px;
+    max-width: 660px;
+    margin: 0 auto;
+  }
+
+  #band-tracker-root h1 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 0.9;
+    letter-spacing: 0.5px;
+    margin: 0 0 8px;
+    color: var(--paper);
+    text-transform: uppercase;
+    text-shadow: 3px 3px 0 var(--red-dark);
+  }
+
+  #band-tracker-root .tagline {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 0 16px;
+    letter-spacing: 0.3px;
+  }
+
+  #band-tracker-root .counts {
+    display: flex;
+    gap: 20px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  #band-tracker-root .counts b {
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  #band-tracker-root .add-panel {
+    background: var(--panel);
+    border: 1px dashed var(--border-hot);
+    padding: 16px;
+    margin-bottom: 26px;
+    position: relative;
+  }
+
+  #band-tracker-root .add-panel::before {
+    content: 'NEW ENTRY';
+    position: absolute;
+    top: -9px;
+    left: 14px;
+    background: var(--bg);
+    color: var(--red);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 8px;
+  }
+
+  #band-tracker-root .add-panel .row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  #band-tracker-root .add-panel .row:last-of-type { margin-bottom: 12px; }
+
+  #band-tracker-root label.field-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  #band-tracker-root input[type=text],
+  #band-tracker-root textarea,
+  #band-tracker-root select {
+    width: 100%;
+    background: #060606;
+    border: 1px solid var(--border);
+    color: var(--paper);
+    padding: 10px 11px;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  #band-tracker-root select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--red) 50%), linear-gradient(135deg, var(--red) 50%, transparent 50%);
+    background-position: calc(100% - 16px) center, calc(100% - 11px) center;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+
+  #band-tracker-root select:invalid,
+  #band-tracker-root select option[value=""] {
+    color: var(--muted);
+  }
+
+  #band-tracker-root textarea {
+    resize: vertical;
+    min-height: 60px;
+    line-height: 1.5;
+  }
+
+  #band-tracker-root input[type=text]:focus,
+  #band-tracker-root textarea:focus,
+  #band-tracker-root select:focus {
+    outline: none;
+    border-color: var(--red);
+  }
+
+  #band-tracker-root .field { flex: 1; }
+
+  #band-tracker-root .add-btn {
+    background: var(--red);
+    color: #0a0a0a;
+    border: none;
+    padding: 11px 22px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transform: skewX(-8deg);
+  }
+
+  #band-tracker-root .add-btn span {
+    display: inline-block;
+    transform: skewX(8deg);
+  }
+
+  #band-tracker-root .add-btn:hover { background: #ff2e42; }
+  #band-tracker-root .add-btn:disabled { background: var(--red-dark); cursor: not-allowed; }
+
+  #band-tracker-root .tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 16px;
+  }
+
+  #band-tracker-root .tab-btn {
+    flex: 1;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Anton', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    padding: 11px 14px;
+    cursor: pointer;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+  }
+
+  #band-tracker-root .tab-btn:hover { color: var(--paper); border-color: var(--border-hot); }
+
+  #band-tracker-root .tab-btn.active {
+    color: var(--paper);
+    background: var(--panel-raised);
+    border-color: var(--red);
+    border-bottom: 3px solid var(--red);
+  }
+
+  #band-tracker-root .tab-btn[data-tab="finished"].active {
+    border-color: var(--done);
+    border-bottom-color: var(--done);
+  }
+
+  #band-tracker-root .tab-count {
+    background: #060606;
+    border: 1px solid var(--border);
+    padding: 1px 8px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--muted);
+  }
+
+  #band-tracker-root .tab-btn.active .tab-count {
+    color: var(--red);
+    border-color: var(--red-dark);
+  }
+
+  #band-tracker-root .tab-btn[data-tab="finished"].active .tab-count {
+    color: var(--done);
+    border-color: var(--done-dark);
+  }
+
+  #band-tracker-root .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  #band-tracker-root .filter-label {
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+
+  #band-tracker-root .filter-bar select {
+    width: auto;
+    min-width: 150px;
+    padding: 7px 28px 7px 10px;
+    font-size: 12px;
+  }
+
+  #band-tracker-root .filter-bar select.hidden {
+    display: none;
+  }
+
+  #band-tracker-root .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 50px 20px;
+    border: 1px dashed var(--border);
+    font-size: 13px;
+  }
+
+  #band-tracker-root .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border-hot);
+    margin-bottom: 6px;
+    transition: border-color 0.15s ease;
+  }
+
+  #band-tracker-root .card.featured {
+    border-left-color: var(--done);
+  }
+
+  #band-tracker-root .row-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+  }
+
+  #band-tracker-root .stamp-btn {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 0;
+    border: 2px solid var(--border-hot);
+    background: transparent;
+    color: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.1s ease;
+  }
+
+  #band-tracker-root .stamp-btn:hover {
+    border-color: var(--red);
+  }
+
+  #band-tracker-root .stamp-btn.on {
+    background: var(--done);
+    border-color: var(--done);
+    color: #060606;
+  }
+
+  #band-tracker-root .band-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    text-transform: none;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #band-tracker-root .handle {
+    color: var(--red);
+    font-size: 11px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  #band-tracker-root .handle:hover { text-decoration: underline; }
+
+  #band-tracker-root .bio-btn {
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 10px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-transform: uppercase;
+  }
+
+  #band-tracker-root .bio-btn:hover { border-color: var(--red); color: var(--paper); }
+  #band-tracker-root .bio-btn.has-content { color: var(--red); border-color: var(--red-dark); }
+  #band-tracker-root .bio-btn .arrow { transition: transform 0.15s ease; font-size: 9px; }
+  #band-tracker-root .bio-btn.open .arrow { transform: rotate(180deg); }
+
+  #band-tracker-root .bio-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease;
+  }
+
+  #band-tracker-root .bio-panel.open {
+    max-height: 320px;
+  }
+
+  #band-tracker-root .bio-panel-inner {
+    padding: 0 12px 14px 50px;
+    border-top: 1px solid var(--border);
+    margin: 0 12px 0 50px;
+    padding-left: 0;
+    padding-top: 12px;
+  }
+
+  #band-tracker-root .meta-row {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 8px;
+    flex-wrap: wrap;
+    font-size: 11px;
+  }
+
+  #band-tracker-root .meta-tag {
+    background: #060606;
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    color: var(--muted);
+    cursor: text;
+  }
+
+  #band-tracker-root .meta-tag.empty { color: #4a463d; font-style: italic; }
+
+  #band-tracker-root .bio {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+    cursor: text;
+    min-height: 18px;
+  }
+
+  #band-tracker-root .bio.empty { font-style: italic; color: #4a463d; }
+
+  #band-tracker-root [contenteditable]:focus {
+    outline: 1px solid var(--red);
+    outline-offset: 2px;
+    color: var(--paper);
+  }
+
+  #band-tracker-root .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  #band-tracker-root .del-btn {
+    background: none;
+    border: none;
+    color: #5a564c;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 0;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.3px;
+  }
+
+  #band-tracker-root .del-btn:hover { color: var(--red); }
+
+  #band-tracker-root .featured-date {
+    font-size: 10px;
+    color: #5a564c;
+  }
+  #band-tracker-root .export-bar {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  #band-tracker-root .export-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 5px 10px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+  }
+
+  #band-tracker-root .export-btn:hover { border-color: var(--red); color: var(--paper); }
+
+  #band-tracker-root .sync-status {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+  }
+
+  #band-tracker-root .sync-status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    display: inline-block;
+  }
+
+  #band-tracker-root .sync-status.synced::before { background: var(--done); }
+  #band-tracker-root .sync-status.syncing::before { background: var(--yellow); }
+  #band-tracker-root .sync-status.offline::before { background: var(--red); }
+
+  /* Copy button */
+  #band-tracker-root .copy-btn {
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 10px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+  }
+  #band-tracker-root .copy-btn:hover { border-color: var(--red); color: var(--paper); }
+  #band-tracker-root .copy-btn.copied { border-color: var(--done); color: var(--done); }
+
+  /* Submission Saturdays */
+  #band-tracker-root .tab-btn[data-tab="subs"].active {
+    border-color: var(--yellow);
+    border-bottom-color: var(--yellow);
+  }
+  #band-tracker-root .tab-btn[data-tab="subs"].active .tab-count {
+    color: var(--yellow);
+    border-color: #5c4a08;
+  }
+  #band-tracker-root .filter-bar.hidden { display: none; }
+  #band-tracker-root .subs-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  #band-tracker-root .subs-head .export-btn { margin-left: auto; }
+  #band-tracker-root .card.sub { border-left-color: var(--yellow); }
+  #band-tracker-root .card.sub.in-log { border-left-color: var(--done); opacity: 0.75; }
+  #band-tracker-root .sub-date { font-size: 10px; color: #5a564c; flex-shrink: 0; }
+  #band-tracker-root .sub-fields {
+    margin: 8px 0 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 10px;
+    font-size: 11px;
+  }
+  #band-tracker-root .sub-fields dt { color: #5a564c; text-transform: uppercase; letter-spacing: 0.5px; }
+  #band-tracker-root .sub-fields dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+  #band-tracker-root .sub-fields a { color: var(--red); }
+  #band-tracker-root .addlog-btn {
+    background: var(--red);
+    color: #0a0a0a;
+    border: none;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.3px;
+  }
+  #band-tracker-root .addlog-btn:hover { background: #4b8553; }
+  #band-tracker-root .in-log-tag { font-size: 11px; color: var(--done); }
+  #band-tracker-root .bio-panel.open.tall { max-height: 900px; }
+
+  @media (max-width: 480px) {
+    #band-tracker-root .row-main { flex-wrap: wrap; }
+    #band-tracker-root .band-name { flex-basis: calc(100% - 40px); }
+    #band-tracker-root .handle { margin-left: 38px; }
+    #band-tracker-root .tab-btn { font-size: 13px; padding: 10px 6px; gap: 6px; }
+    #band-tracker-root .bio-panel-inner { margin-left: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="band-tracker-root">
+  <div class="hazard-strip"></div>
+  <div class="masthead">
+    <h1>Band Log</h1>
+    <p class="tagline">// every band featured on amped up dad, one reel at a time</p>
+    <div class="counts" id="counts">Loading…</div>
+    <div class="export-bar">
+      <button class="export-btn" id="refresh-btn">Refresh from cloud</button>
+      <button class="export-btn" id="export-btn">Export backup</button>
+      <button class="export-btn" id="import-btn">Import backup</button>
+      <input type="file" id="import-file" accept="application/json" style="display:none;" />
+      <span class="sync-status" id="sync-status"></span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="add-panel">
+      <div class="row">
+        <div class="field">
+          <label class="field-label">BAND NAME</label>
+          <input type="text" id="input-name" placeholder="e.g. Drain" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="field-label">INSTAGRAM</label>
+          <input type="text" id="input-handle" placeholder="@handle" />
+        </div>
+        <div class="field">
+          <label class="field-label">GENRE</label>
+          <select id="input-genre">
+            <option value="">Select genre…</option>
+            <option value="Punk">Punk</option>
+            <option value="Pop Punk">Pop Punk</option>
+            <option value="Metalcore">Metalcore</option>
+            <option value="Hardcore">Hardcore</option>
+            <option value="Post-Hardcore">Post-Hardcore</option>
+            <option value="Hard Rock">Hard Rock</option>
+            <option value="Midwest Emo">Midwest Emo</option>
+            <option value="Emo">Emo</option>
+            <option value="Ambient Metal">Ambient Metal</option>
+            <option value="Prog">Prog</option>
+            <option value="Skate Punk">Skate Punk</option>
+            <option value="Ska">Ska</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="field-label">BIO</label>
+          <textarea id="input-bio" placeholder="Where they're from, genre, quick backstory..."></textarea>
+        </div>
+      </div>
+      <div class="row">
+        <button class="add-btn" id="add-btn"><span>Add Band</span></button>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab-btn" data-tab="todo">To Do <span class="tab-count" id="todo-count">0</span></button>
+      <button class="tab-btn" data-tab="finished">Finished <span class="tab-count" id="finished-count">0</span></button>
+      <button class="tab-btn" data-tab="subs">Submission Saturdays <span class="tab-count" id="subs-count">–</span></button>
+    </div>
+
+    <div class="filter-bar" id="filter-bar">
+      <label class="field-label filter-label">FILTER</label>
+      <select id="filter-mode">
+        <option value="date">Date Added</option>
+        <option value="alpha">Alphabetical</option>
+        <option value="genre">Genre</option>
+      </select>
+      <select id="filter-genre" class="hidden">
+        <option value="">All Genres</option>
+        <option value="Punk">Punk</option>
+        <option value="Pop Punk">Pop Punk</option>
+        <option value="Metalcore">Metalcore</option>
+        <option value="Hardcore">Hardcore</option>
+        <option value="Post-Hardcore">Post-Hardcore</option>
+        <option value="Hard Rock">Hard Rock</option>
+        <option value="Midwest Emo">Midwest Emo</option>
+        <option value="Emo">Emo</option>
+        <option value="Ambient Metal">Ambient Metal</option>
+        <option value="Prog">Prog</option>
+        <option value="Skate Punk">Skate Punk</option>
+        <option value="Ska">Ska</option>
+      </select>
+    </div>
+
+    <div id="list"></div>
+  </div>
+</div>
+
+<script>window.BAND_LOG = {{BAND_LOG_CONFIG}};</script>
+<script>
+(function () {
+  const root = document.getElementById('band-tracker-root');
+  const listEl = document.getElementById('list');
+  const countsEl = document.getElementById('counts');
+  const nameInput = document.getElementById('input-name');
+  const handleInput = document.getElementById('input-handle');
+  const genreInput = document.getElementById('input-genre');
+  const bioInput = document.getElementById('input-bio');
+  const addBtn = document.getElementById('add-btn');
+
+  const STORAGE_KEY = 'band-log:bands';
+  const CFG = window.BAND_LOG || {};
+  const SYNC_URL = CFG.restUrl;
+  let wpNonce = CFG.nonce;
+  let bands = [];
+  let activeTab = 'todo';
+  let filterMode = 'date';
+  let filterGenre = '';
+  const openIds = new Set();
+
+  // Submission Saturdays: entries from the site's "Submit a Band" form.
+  // Uses CFG.submissionsUrl if the plugin provides it, otherwise the
+  // band-log-subs/v1/list route from the Band Log Submissions add-on.
+  function deriveSubsUrl() {
+    if (CFG.submissionsUrl) return CFG.submissionsUrl;
+    if (!SYNC_URL) return '';
+    const route = 'band-log-subs/v1/list';
+    const rr = SYNC_URL.match(/^(.*[?&]rest_route=\/)/);
+    if (rr) return rr[1] + route;
+    const wj = SYNC_URL.match(/^(.*\/wp-json\/)/);
+    if (wj) return wj[1] + route;
+    return '';
+  }
+  const SUBS_URL = deriveSubsUrl();
+  let subs = null;        // null = not loaded yet
+  let subsError = '';
+  let subsLoading = false;
+
+  const SEED_NAMES = ["Daryl saves lives","Still in love","Low key genius","Barbarians of California","Shoreline","Pipebomb","Kilakosa","Too many zooz","Up till 9","Midfield","Last hounds","Never rest","Hoist the colors","Hole opener","Hey-smith Japan","Fathom","Karendioxx","War on Betty","Slowjoy","Alterboy","Second harbor","Cheap perfume","Snarls","The jack knives","Under clouds and surveillance","Authors of fate","Goldsteps","Like roses","Brave days","Millington","Fury in few","After Nations","Fir sun","The Iron Roses","July crowd","Major League","Rose colored world","Sacred rose","Dead tired","Hummus vacuum","Dezire","Satiate","The dream team","Love lost","We are coach party","Chilio","Another one down","Exitdream","Dark dead things","Artificial Astronaut","Good terms","Corsair","Wishful Thinking","Super sometimes","Flake","Naked Burn","Take","Caliway","Action adventure","Black sound","Trxvis","Urethane","Dead pioneers","Pet needs","We hate Rowan","Tomorrow Untold","Eighty","Ray hawthorn","Mistline","Always grounded","Showing teeth","Timelines","Hyber","Mirabelle","Sierra pilot","Resentless","Skull tomb","Cobranoid","Blindoath","Stay out","Story rewind","Only love","Games we play","Thousand Oaks","Murder burgers","Tokyo rose","Stained with silver","Doug","True divine","Gone stereo","Quicksand","Fit to burn","Eternal boy","Summer wars","Definer","Loved up","Driveways","Rhododendron","Out in front","Punchedorange","Noiseheads","Dearest noise","Dive night","Brooklyn comic","Chasing victory","Doublexp","Relate","Zuko","Daisy chain","Restroyer","Circus trees","Bummer camp","Unless","Chat rooms","Planet chasers","In angles","Hyper vision","Turn two","Sleep club","All hype","Moving boxes","Leisure hour","Wolves of Glendale","Neon wire","Reflect refine","Fall weather","Fall fifty feet","Offset visions"];
+
+  function uid() {
+    return 'b_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  }
+
+  function normalizeHandle(h) {
+    h = (h || '').trim();
+    if (!h) return '';
+    h = h.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/$/, '');
+    if (!h.startsWith('@')) h = '@' + h;
+    return h;
+  }
+
+  function setSyncStatus(state) {
+    const el = document.getElementById('sync-status');
+    if (!el) return;
+    el.classList.remove('synced', 'syncing', 'offline');
+    el.classList.add(state);
+    el.textContent = state === 'synced' ? 'Synced' : state === 'syncing' ? 'Syncing…' : 'Offline — showing cached copy';
+  }
+
+  // Talks to the Band Log API as the logged-in WordPress user. If the login
+  // token has expired (open tab overnight), it fetches a fresh one and retries once.
+  async function refreshNonce() {
+    const res = await fetch(CFG.ajaxUrl + '?action=band_log_nonce', { credentials: 'same-origin', cache: 'no-store' });
+    if (!res.ok) throw new Error('nonce refresh failed: ' + res.status);
+    const j = await res.json();
+    if (!j || !j.nonce) throw new Error('not logged in');
+    wpNonce = j.nonce;
+  }
+
+  async function api(method, body, extraHeaders, url) {
+    const base = url || SYNC_URL;
+    const go = () => fetch(base + (base.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now(), {
+      method: method,
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: Object.assign({ 'X-WP-Nonce': wpNonce }, body ? { 'Content-Type': 'application/json' } : {}, extraHeaders || {}),
+      body: body ? JSON.stringify(body) : undefined
+    });
+    let res = await go();
+    if (res.status === 401 || res.status === 403) {
+      await refreshNonce();
+      res = await go();
+    }
+    return res;
+  }
+
+  async function load() {
+    setSyncStatus('syncing');
+    let loadedFromCloud = false;
+    let freshStore = false;
+
+    try {
+      const res = await api('GET');
+      if (!res.ok) throw new Error('fetch failed: ' + res.status);
+      const data = await res.json();
+      const cloudBands = Array.isArray(data) ? data : (Array.isArray(data.bands) ? data.bands : []);
+      freshStore = !Array.isArray(data) && data.fresh === true;
+      bands = cloudBands;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bands));
+      setSyncStatus('synced');
+      loadedFromCloud = true;
+    } catch (e) {
+      console.error('Cloud load failed, using local cache', e);
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        bands = raw ? JSON.parse(raw) : [];
+      } catch (e2) {
+        bands = [];
+      }
+      setSyncStatus('offline');
+    }
+
+    // Starter list only on a brand-new, empty store. Never when the cloud can't be
+    // reached, so a hiccup can never overwrite your real list with the starter names.
+    if (bands.length === 0 && loadedFromCloud && freshStore) {
+      const now = Date.now();
+      bands = SEED_NAMES.map((name, i) => ({
+        id: uid(),
+        name: name,
+        handle: '',
+        origin: '',
+        genre: '',
+        bio: '',
+        featured: false,
+        featuredAt: null,
+        addedAt: now - (SEED_NAMES.length - i)
+      }));
+      await save();
+    }
+
+    render();
+  }
+
+  async function save(replaceAll) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(bands));
+    setSyncStatus('syncing');
+    try {
+      const res = await api('POST', bands, replaceAll ? { 'X-Band-Log-Replace': '1' } : null);
+      if (res.status === 409) {
+        const j = await res.json().catch(() => ({}));
+        alert(j.message || 'The server kept your saved list because this change looked like it would wipe it. Use Refresh from cloud.');
+        setSyncStatus('offline');
+        return;
+      }
+      if (!res.ok) throw new Error('save failed: ' + res.status);
+      setSyncStatus('synced');
+    } catch (e) {
+      console.error('Cloud save failed', e);
+      setSyncStatus('offline');
+    }
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(new Error('copy failed')); }
+      catch (err) { reject(err); }
+      finally { document.body.removeChild(ta); }
+    });
+  }
+
+  function bandCopyText(name, handle, bio) {
+    return [name, handle, bio].map(x => (x || '').trim()).filter(Boolean).join('\n');
+  }
+
+  function flashCopied(btn, ok) {
+    const label = btn.dataset.label || btn.textContent;
+    btn.dataset.label = label;
+    btn.textContent = ok ? 'Copied' : 'Copy failed';
+    btn.classList.toggle('copied', ok);
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.textContent = label; btn.classList.remove('copied'); }, 1400);
+  }
+
+  // Form field names vary, so find each value by matching the field key.
+  const SUB_PICK = {
+    name:   [/^(band[_ -]?)?name$/i, /band/i],
+    handle: [/insta|^ig[_ -]?|handle/i],
+    genre:  [/genre|style/i],
+    origin: [/city|location|origin|hometown|where|state|country/i],
+    bio:    [/bio|about|description|message|pitch|story|notes?/i],
+    email:  [/e-?mail/i]
+  };
+
+  function pickField(fields, key, used) {
+    const keys = Object.keys(fields);
+    for (const re of SUB_PICK[key]) {
+      const k = keys.find(k => !used.has(k) && re.test(k) && String(fields[k]).trim());
+      if (k) { used.add(k); return String(fields[k]).trim(); }
+    }
+    return '';
+  }
+
+  function normalizeSub(raw) {
+    const fields = Object.assign({}, raw.fields || {});
+    const used = new Set();
+    const out = {
+      id: String(raw.id),
+      date: raw.date || '',
+      name: pickField(fields, 'name', used) || (raw.title || '').trim(),
+      handle: normalizeHandle(pickField(fields, 'handle', used)),
+      genre: pickField(fields, 'genre', used),
+      origin: pickField(fields, 'origin', used),
+      bio: pickField(fields, 'bio', used) || (raw.content || '').trim(),
+      email: pickField(fields, 'email', used),
+      extra: []
+    };
+    Object.keys(fields).forEach(k => {
+      if (used.has(k)) return;
+      const v = String(fields[k] == null ? '' : fields[k]).trim();
+      if (v) out.extra.push([k.replace(/[_-]+/g, ' '), v]);
+    });
+    return out;
+  }
+
+  async function loadSubs() {
+    if (!SUBS_URL) { subsError = 'Submissions aren\'t connected yet. Install the Band Log Submissions add-on on the site.'; subs = []; render(); return; }
+    subsLoading = true; subsError = ''; render();
+    try {
+      const res = await api('GET', null, null, SUBS_URL);
+      const j = await res.json().catch(() => ({}));
+      if (res.status === 404 && !j.code) throw new Error('Submissions aren\'t connected yet. Install the Band Log Submissions add-on on the site.');
+      if (!res.ok) throw new Error(j.message || ('Couldn\'t load submissions (' + res.status + ').'));
+      const list = Array.isArray(j) ? j : (Array.isArray(j.submissions) ? j.submissions : []);
+      subs = list.map(normalizeSub).sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
+    } catch (e) {
+      console.error('Submissions load failed', e);
+      subsError = e.message || 'Couldn\'t load submissions.';
+      if (!subs) subs = [];
+    }
+    subsLoading = false;
+    render();
+  }
+
+  function subInLog(sub) {
+    const n = (sub.name || '').toLowerCase();
+    const h = (sub.handle || '').toLowerCase();
+    return bands.some(b => b.fromSubmission === sub.id ||
+      (n && (b.name || '').toLowerCase() === n) ||
+      (h && (b.handle || '').toLowerCase() === h));
+  }
+
+  function safeUrl(v) {
+    return /^https:\/\/[^\s"'<>]+$/i.test(v) ? v : '';
+  }
+
+  function renderSubs() {
+    const head = '<div class="subs-head"><span>Bands sent in through your site\'s Submit a Band form, newest first.</span><button class="export-btn" data-action="subs-refresh">Refresh</button></div>';
+    if (subsLoading && !subs) { listEl.innerHTML = head + '<div class="empty">Loading submissions…</div>'; return; }
+    if (subsError && (!subs || subs.length === 0)) { listEl.innerHTML = head + '<div class="empty">' + escapeHtml(subsError) + '</div>'; return; }
+    if (!subs || subs.length === 0) { listEl.innerHTML = head + '<div class="empty">No submissions yet.</div>'; return; }
+
+    listEl.innerHTML = head + (subsError ? '<div class="empty">' + escapeHtml(subsError) + ' Showing the last list loaded.</div>' : '') + subs.map(sub => {
+      const key = 'sub:' + sub.id;
+      const isOpen = openIds.has(key);
+      const inLog = subInLog(sub);
+      const igUrl = sub.handle ? 'https://instagram.com/' + encodeURIComponent(sub.handle.replace('@', '')) : '';
+      const d = sub.date ? new Date(sub.date) : null;
+      const dateText = d && !isNaN(d) ? d.toLocaleDateString() : '';
+      const rows = [];
+      if (sub.origin) rows.push(['From', escapeHtml(sub.origin)]);
+      if (sub.genre) rows.push(['Genre', escapeHtml(sub.genre)]);
+      if (sub.email) rows.push(['Email', escapeHtml(sub.email)]);
+      sub.extra.forEach(([k, v]) => {
+        const url = safeUrl(v);
+        rows.push([escapeHtml(k), url ? '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(v) + '</a>' : escapeHtml(v)]);
+      });
+      return `
+        <div class="card sub ${inLog ? 'in-log' : ''}" data-sub="${escapeHtml(sub.id)}">
+          <div class="row-main">
+            <span class="band-name">${escapeHtml(sub.name) || 'Unnamed band'}</span>
+            ${igUrl ? `<a class="handle" href="${igUrl}" target="_blank" rel="noopener">${escapeHtml(sub.handle)}</a>` : ''}
+            ${dateText ? `<span class="sub-date">${dateText}</span>` : ''}
+            <button class="copy-btn" data-action="sub-copy" data-sub="${escapeHtml(sub.id)}">Copy</button>
+            <button class="bio-btn ${isOpen ? 'open' : ''} has-content" data-action="bio-toggle" data-id="${escapeHtml(key)}">Info <span class="arrow">▾</span></button>
+          </div>
+          <div class="bio-panel tall ${isOpen ? 'open' : ''}">
+            <div class="bio-panel-inner">
+              <div class="bio ${sub.bio ? '' : 'empty'}">${sub.bio ? escapeHtml(sub.bio) : 'No bio sent.'}</div>
+              ${rows.length ? '<dl class="sub-fields">' + rows.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('') + '</dl>' : ''}
+              <div class="card-actions">
+                ${inLog ? '<span class="in-log-tag">In your Band Log</span>' : `<button class="addlog-btn" data-action="sub-add" data-sub="${escapeHtml(sub.id)}">Add to To Do</button>`}
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function escapeHtml(str) {
+    const d = document.createElement('div');
+    d.textContent = str || '';
+    return d.innerHTML;
+  }
+
+  function render() {
+    const featuredCount = bands.filter(b => b.featured).length;
+    const todoCount = bands.length - featuredCount;
+    countsEl.innerHTML = '<span><b>' + bands.length + '</b> total</span><span><b>' + featuredCount + '</b> featured</span>';
+
+    document.getElementById('todo-count').textContent = todoCount;
+    document.getElementById('finished-count').textContent = featuredCount;
+    document.getElementById('subs-count').textContent = subs ? subs.filter(s => !subInLog(s)).length : '–';
+    document.getElementById('filter-bar').classList.toggle('hidden', activeTab === 'subs');
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === activeTab);
+    });
+
+    if (activeTab === 'subs') {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === activeTab));
+      renderSubs();
+      return;
+    }
+
+    const filtered = bands.filter(b => activeTab === 'finished' ? b.featured : !b.featured);
+
+    if (bands.length === 0) {
+      listEl.innerHTML = '<div class="empty">No bands yet. Add one above to start your log.</div>';
+      return;
+    }
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = activeTab === 'finished'
+        ? '<div class="empty">No bands featured yet. Check one off from the To Do tab once you post it.</div>'
+        : '<div class="empty">Everything is featured. Nice work.</div>';
+      return;
+    }
+
+    const sorted = [...filtered];
+
+    if (filterMode === 'alpha') {
+      sorted.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (filterMode === 'genre') {
+      if (filterGenre) {
+        sorted.sort((a, b) => a.name.localeCompare(b.name));
+        for (let i = sorted.length - 1; i >= 0; i--) {
+          if (sorted[i].genre !== filterGenre) sorted.splice(i, 1);
+        }
+      } else {
+        sorted.sort((a, b) => (a.genre || 'zzz').localeCompare(b.genre || 'zzz') || a.name.localeCompare(b.name));
+      }
+    } else {
+      sorted.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+    }
+
+    if (sorted.length === 0) {
+      listEl.innerHTML = '<div class="empty">No bands match this filter.</div>';
+      return;
+    }
+
+    listEl.innerHTML = sorted.map(band => {
+      const igUrl = band.handle ? 'https://instagram.com/' + band.handle.replace('@', '') : '';
+      const originText = band.origin && band.origin.trim() ? escapeHtml(band.origin) : 'origin unknown';
+      const genreText = band.genre && band.genre.trim() ? escapeHtml(band.genre) : 'genre unknown';
+      const bioText = band.bio && band.bio.trim() ? escapeHtml(band.bio) : 'No bio yet — ask Claude to research this band, or add your own notes.';
+      const bioEmpty = !(band.bio && band.bio.trim());
+      const originEmpty = !(band.origin && band.origin.trim());
+      const genreEmpty = !(band.genre && band.genre.trim());
+      const hasContent = !bioEmpty || !originEmpty || !genreEmpty;
+      const isOpen = openIds.has(band.id);
+
+      return `
+        <div class="card ${band.featured ? 'featured' : ''}" data-id="${band.id}">
+          <div class="row-main">
+            <button class="stamp-btn ${band.featured ? 'on' : ''}" data-action="toggle" title="${band.featured ? 'Featured' : 'Mark as featured'}">✓</button>
+            <span class="band-name">${escapeHtml(band.name) || 'Unnamed band'}</span>
+            ${igUrl ? `<a class="handle" href="${igUrl}" target="_blank" rel="noopener">${escapeHtml(band.handle)}</a>` : ''}
+            <button class="copy-btn" data-action="copy" data-id="${band.id}" title="Copy name, Instagram and bio">Copy</button>
+            <button class="bio-btn ${isOpen ? 'open' : ''} ${hasContent ? 'has-content' : ''}" data-action="bio-toggle" data-id="${band.id}">Bio <span class="arrow">▾</span></button>
+          </div>
+          <div class="bio-panel ${isOpen ? 'open' : ''}">
+            <div class="bio-panel-inner">
+              <div class="meta-row">
+                <span class="meta-tag ${originEmpty ? 'empty' : ''}" contenteditable="true" data-field="origin" data-id="${band.id}">${originText}</span>
+                <span class="meta-tag ${genreEmpty ? 'empty' : ''}" contenteditable="true" data-field="genre" data-id="${band.id}">${genreText}</span>
+              </div>
+              <div class="bio ${bioEmpty ? 'empty' : ''}" contenteditable="true" data-field="bio" data-id="${band.id}">${bioText}</div>
+              <div class="card-actions">
+                ${band.featured && band.featuredAt ? `<span class="featured-date">Featured ${new Date(band.featuredAt).toLocaleDateString()}</span>` : ''}
+                <button class="del-btn" data-action="delete" data-id="${band.id}">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function addBand() {
+    const name = nameInput.value.trim();
+    const handle = normalizeHandle(handleInput.value);
+    const genre = genreInput.value;
+    const bio = bioInput.value.trim();
+    if (!name && !handle) return;
+
+    bands.push({
+      id: uid(),
+      name: name || handle,
+      handle: handle,
+      origin: '',
+      genre: genre,
+      bio: bio,
+      featured: false,
+      featuredAt: null,
+      addedAt: Date.now()
+    });
+
+    nameInput.value = '';
+    handleInput.value = '';
+    genreInput.value = '';
+    bioInput.value = '';
+    render();
+    await save();
+  }
+
+  document.getElementById('tabs').addEventListener('click', (e) => {
+    const tabBtn = e.target.closest('.tab-btn');
+    if (!tabBtn) return;
+    activeTab = tabBtn.dataset.tab;
+    render();
+    if (activeTab === 'subs' && !subs && !subsLoading) loadSubs();
+  });
+
+  const filterModeSelect = document.getElementById('filter-mode');
+  const filterGenreSelect = document.getElementById('filter-genre');
+
+  filterModeSelect.addEventListener('change', () => {
+    filterMode = filterModeSelect.value;
+    filterGenreSelect.classList.toggle('hidden', filterMode !== 'genre');
+    render();
+  });
+
+  filterGenreSelect.addEventListener('change', () => {
+    filterGenre = filterGenreSelect.value;
+    render();
+  });
+
+  addBtn.addEventListener('click', addBand);
+  [nameInput, handleInput].forEach(inp => {
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') addBand();
+    });
+  });
+
+  listEl.addEventListener('click', async (e) => {
+    const copyBtn = e.target.closest('[data-action="copy"]');
+    if (copyBtn) {
+      const band = bands.find(b => b.id === copyBtn.dataset.id);
+      if (band) {
+        try { await copyText(bandCopyText(band.name, band.handle, band.bio)); flashCopied(copyBtn, true); }
+        catch (err) { flashCopied(copyBtn, false); }
+      }
+      return;
+    }
+    const subCopyBtn = e.target.closest('[data-action="sub-copy"]');
+    if (subCopyBtn) {
+      const sub = (subs || []).find(s => s.id === subCopyBtn.dataset.sub);
+      if (sub) {
+        try { await copyText(bandCopyText(sub.name, sub.handle, sub.bio)); flashCopied(subCopyBtn, true); }
+        catch (err) { flashCopied(subCopyBtn, false); }
+      }
+      return;
+    }
+    const subAddBtn = e.target.closest('[data-action="sub-add"]');
+    if (subAddBtn) {
+      const sub = (subs || []).find(s => s.id === subAddBtn.dataset.sub);
+      if (sub && !subInLog(sub)) {
+        bands.push({
+          id: uid(),
+          name: sub.name || sub.handle || 'Unnamed band',
+          handle: sub.handle,
+          origin: sub.origin,
+          genre: sub.genre,
+          bio: sub.bio,
+          featured: false,
+          featuredAt: null,
+          addedAt: Date.now(),
+          fromSubmission: sub.id
+        });
+        render();
+        await save();
+      }
+      return;
+    }
+    if (e.target.closest('[data-action="subs-refresh"]')) { loadSubs(); return; }
+    const toggleBtn = e.target.closest('[data-action="toggle"]');
+    if (toggleBtn) {
+      const card = toggleBtn.closest('.card');
+      const id = card.dataset.id;
+      const band = bands.find(b => b.id === id);
+      if (band) {
+        band.featured = !band.featured;
+        band.featuredAt = band.featured ? Date.now() : null;
+        render();
+        await save();
+      }
+      return;
+    }
+    const bioBtn = e.target.closest('[data-action="bio-toggle"]');
+    if (bioBtn) {
+      const id = bioBtn.dataset.id;
+      if (openIds.has(id)) openIds.delete(id);
+      else openIds.add(id);
+      render();
+      return;
+    }
+    const delBtn = e.target.closest('[data-action="delete"]');
+    if (delBtn) {
+      const id = delBtn.dataset.id;
+      const band = bands.find(b => b.id === id);
+      if (band && confirm('Remove "' + band.name + '" from the log?')) {
+        bands = bands.filter(b => b.id !== id);
+        render();
+        await save();
+      }
+    }
+  });
+
+  listEl.addEventListener('blur', async (e) => {
+    const target = e.target;
+    if (!target.matches('[contenteditable]')) return;
+    const id = target.dataset.id;
+    const field = target.dataset.field;
+    const band = bands.find(b => b.id === id);
+    if (!band) return;
+    let text = target.textContent.trim();
+    const placeholders = ['origin unknown', 'genre unknown', 'No bio yet — ask Claude to research this band, or add your own notes.'];
+    if (placeholders.includes(text)) text = '';
+    band[field] = text;
+    await save();
+    render();
+  }, true);
+
+  document.getElementById('refresh-btn').addEventListener('click', () => { load(); if (activeTab === 'subs') loadSubs(); });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') load();
+  });
+
+  document.getElementById('export-btn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(bands, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'band-log-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  const importFileInput = document.getElementById('import-file');
+  document.getElementById('import-btn').addEventListener('click', () => importFileInput.click());
+
+  importFileInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const imported = JSON.parse(text);
+      if (!Array.isArray(imported)) throw new Error('Not a valid backup file');
+      bands = imported;
+      await save(true);
+      render();
+      alert('Imported ' + imported.length + ' bands.');
+    } catch (err) {
+      alert('Could not read that file. Make sure it\'s a Band Log backup JSON.');
+    }
+    importFileInput.value = '';
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

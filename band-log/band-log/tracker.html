@@ -407,7 +407,7 @@
     </div>
     <div class="result-note" id="result-note" hidden></div>
 
-    <div id="list" aria-live="polite"></div>
+    <div id="list" role="tabpanel" aria-label="Bands"></div>
 
     <footer class="foot">
       <h2>Backup and sync</h2>
@@ -444,7 +444,6 @@
   const filterGenreSelect = $('filter-genre');
 
   const STORAGE_KEY = 'band-log:bands';
-  const UNSAVED_KEY = 'band-log:unsaved';
   const TAB_KEY = 'band-log:tab';
   const CFG = window.BAND_LOG || {};
   const SYNC_URL = CFG.restUrl;
@@ -536,12 +535,13 @@
     b.textContent = opts.actionLabel || 'Undo';
     t.className = 'toast show' + (opts.bad ? ' bad' : '');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { t.className = 'toast'; toastAction = null; }, opts.action ? 6000 : 2800);
+    toastTimer = setTimeout(() => { t.className = 'toast'; toastAction = null; b.hidden = true; }, opts.action ? 6000 : 2800);
   }
   $('toast-btn').addEventListener('click', () => {
     const fn = toastAction;
     toastAction = null;
     $('toast').className = 'toast';
+    $('toast-btn').hidden = true;
     if (fn) fn();
   });
 
@@ -574,10 +574,58 @@
     return res;
   }
 
-  // Saves run one at a time, in order, so a slow save can never land after a newer one.
+  /* Saving.
+     Every change is also recorded as a small "op" (add/patch/delete). The site keeps a
+     revision number; each save says which revision it was based on. If another tab, the
+     Chrome extension or Claude changed the list in the meantime, the site answers 409
+     "stale", and the tracker fetches the latest list, re-applies its own ops and saves
+     again, so nobody's work gets dropped. Ops that couldn't be sent (offline) are kept
+     on this device and replayed onto the latest list next time. */
+  const OPS_KEY = 'band-log:pending-ops';
+  let baseRev = null;       // site revision the current list is based on (null = unknown/old plugin)
+  let editCounter = 0;      // bumps on every local change
   let saveChain = Promise.resolve();
   let savesInFlight = 0;
-  function save(replaceAll) {
+
+  function pendingOps() {
+    try { const o = JSON.parse(lsGet(OPS_KEY) || '[]'); return Array.isArray(o) ? o : []; } catch (e) { return []; }
+  }
+  function setPendingOps(ops) { if (ops.length) lsSet(OPS_KEY, JSON.stringify(ops)); else lsDel(OPS_KEY); }
+
+  function applyOps(list, ops) {
+    let out = list.slice();
+    ops.forEach(op => {
+      if (!op || !op.t) return;
+      if (op.t === 'upsert' && op.band && op.band.id) {
+        const i = out.findIndex(b => b.id === op.band.id);
+        if (i === -1) out.push(Object.assign({}, op.band)); else out[i] = Object.assign({}, out[i], op.band);
+      } else if (op.t === 'patch' && op.id) {
+        const i = out.findIndex(b => b.id === op.id);
+        if (i !== -1) out[i] = Object.assign({}, out[i], op.fields || {});
+      } else if (op.t === 'delete' && op.id) {
+        out = out.filter(b => b.id !== op.id);
+      }
+    });
+    return out;
+  }
+
+  function readRev(res) {
+    const r = res.headers.get('X-Band-Log-Rev');
+    return r && /^\d+$/.test(r) ? r : null;
+  }
+
+  async function fetchCloud() {
+    const res = await api('GET');
+    if (!res.ok) throw new Error('fetch failed: ' + res.status);
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : (Array.isArray(data.bands) ? data.bands : []);
+    return { list: list.filter(b => b && typeof b === 'object'), fresh: !Array.isArray(data) && data.fresh === true, rev: readRev(res) };
+  }
+
+  // op: describes the change (so it can be re-applied); replaceAll: deliberate import.
+  function save(op, replaceAll) {
+    editCounter++;
+    if (op) setPendingOps(pendingOps().concat([op]));
     lsSet(STORAGE_KEY, JSON.stringify(bands));
     savesInFlight++;
     const p = saveChain.then(() => doSave(replaceAll)).finally(() => { savesInFlight--; });
@@ -587,56 +635,85 @@
 
   async function doSave(replaceAll) {
     setSyncStatus('syncing');
-    try {
-      const res = await api('POST', bands, replaceAll ? { 'X-Band-Log-Replace': '1' } : null);
-      if (res.status === 409) {
-        const j = await res.json().catch(() => ({}));
-        lsDel(UNSAVED_KEY);
-        setSyncStatus('offline', 'Not saved');
-        alert(j.message || 'Your site kept your saved list because this change looked like it would wipe it. Tap Refresh to get your list back.');
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const sentOps = pendingOps().length;
+      try {
+        const headers = {};
+        if (replaceAll) headers['X-Band-Log-Replace'] = '1';
+        else if (baseRev) headers['X-Band-Log-Base-Rev'] = baseRev;
+        const res = await api('POST', bands, headers);
+        if (res.status === 409) {
+          const j = await res.json().catch(() => ({}));
+          if (j.error === 'stale' && attempt < 3) {
+            // Someone else saved first: take their list, put our changes on top, try again.
+            const cloud = await fetchCloud();
+            baseRev = cloud.rev;
+            bands = applyOps(cloud.list, pendingOps());
+            lsSet(STORAGE_KEY, JSON.stringify(bands));
+            if (!isEditing()) render(); else updateCounts();
+            continue;
+          }
+          setPendingOps([]);
+          setSyncStatus('offline', 'Not saved');
+          alert(j.message || 'Your site kept your saved list because this change looked like it would wipe it. Tap Refresh to get your list back.');
+          return false;
+        }
+        if (!res.ok) throw new Error('save failed: ' + res.status);
+        const rev = readRev(res);
+        if (rev) baseRev = rev;
+        setPendingOps(pendingOps().slice(sentOps));
+        setSyncStatus('synced');
+        return true;
+      } catch (e) {
+        console.error('Cloud save failed', e);
+        setSyncStatus('offline');
         return false;
       }
-      if (!res.ok) throw new Error('save failed: ' + res.status);
-      lsDel(UNSAVED_KEY);
-      setSyncStatus('synced');
-      return true;
-    } catch (e) {
-      console.error('Cloud save failed', e);
-      lsSet(UNSAVED_KEY, '1');
-      setSyncStatus('offline');
-      return false;
     }
+    setSyncStatus('offline', 'Not saved');
+    return false;
   }
 
   async function load() {
     if (savesInFlight) await saveChain;
+    const startEdits = editCounter;
     setSyncStatus('syncing', 'Loading');
-    let loadedFromCloud = false;
-    let freshStore = false;
-
-    // Edits made while the site couldn't be reached go up first, so they aren't lost.
-    if (lsGet(UNSAVED_KEY) === '1') {
-      try { bands = JSON.parse(lsGet(STORAGE_KEY) || '[]'); } catch (e) { bands = []; }
-      if (Array.isArray(bands) && bands.length) {
-        const ok = await save();
-        if (!ok && lsGet(UNSAVED_KEY) === '1') { loadedOnce = true; render(); return; }
-      } else {
-        lsDel(UNSAVED_KEY);
-      }
-    }
-
+    let cloud = null;
     try {
-      const res = await api('GET');
-      if (!res.ok) throw new Error('fetch failed: ' + res.status);
-      const data = await res.json();
-      const cloudBands = Array.isArray(data) ? data : (Array.isArray(data.bands) ? data.bands : []);
-      freshStore = !Array.isArray(data) && data.fresh === true;
-      bands = cloudBands.filter(b => b && typeof b === 'object');
-      lsSet(STORAGE_KEY, JSON.stringify(bands));
-      setSyncStatus('synced');
-      loadedFromCloud = true;
+      cloud = await fetchCloud();
     } catch (e) {
       console.error('Cloud load failed, using the copy on this device', e);
+    }
+
+    // A change was made while the list was loading: that reply is already out of date.
+    if (editCounter !== startEdits || savesInFlight) { await saveChain; return load(); }
+
+    if (cloud) {
+      baseRev = cloud.rev;
+      const ops = pendingOps();
+      bands = ops.length ? applyOps(cloud.list, ops) : cloud.list;
+      lsSet(STORAGE_KEY, JSON.stringify(bands));
+      setSyncStatus('synced');
+      loadedOnce = true;
+      if (ops.length) {
+        // Changes made while offline go up now, on top of the latest list.
+        render();
+        await save(null);
+        return;
+      }
+      // Starter list only on a brand-new, empty store. Never when the site can't be
+      // reached, so a hiccup can never overwrite your real list with the starter names.
+      if (bands.length === 0 && cloud.fresh) {
+        const now = Date.now();
+        bands = SEED_NAMES.map((name, i) => ({
+          id: uid(), name: name, handle: '', origin: '', genre: '', bio: '',
+          featured: false, featuredAt: null, addedAt: now - (SEED_NAMES.length - i)
+        }));
+        render();
+        await save(null);
+        return;
+      }
+    } else {
       try {
         const raw = lsGet(STORAGE_KEY);
         bands = raw ? JSON.parse(raw) : [];
@@ -644,21 +721,10 @@
       } catch (e2) {
         bands = [];
       }
+      // Saving from an offline copy waits until the site is back.
       setSyncStatus('offline');
+      loadedOnce = true;
     }
-
-    // Starter list only on a brand-new, empty store. Never when the site can't be
-    // reached, so a hiccup can never overwrite your real list with the starter names.
-    if (bands.length === 0 && loadedFromCloud && freshStore) {
-      const now = Date.now();
-      bands = SEED_NAMES.map((name, i) => ({
-        id: uid(), name: name, handle: '', origin: '', genre: '', bio: '',
-        featured: false, featuredAt: null, addedAt: now - (SEED_NAMES.length - i)
-      }));
-      await save();
-    }
-
-    loadedOnce = true;
     render();
   }
 
@@ -764,7 +830,11 @@
 
   function render() {
     updateCounts();
-    document.querySelectorAll('.tab').forEach(btn => btn.setAttribute('aria-selected', String(btn.dataset.tab === activeTab)));
+    document.querySelectorAll('.tab').forEach(btn => {
+      const on = btn.dataset.tab === activeTab;
+      btn.setAttribute('aria-selected', String(on));
+      btn.tabIndex = on ? 0 : -1;
+    });
     $('toolbar').hidden = activeTab === 'subs';
     filterGenreSelect.hidden = filterMode !== 'genre';
     const note = $('result-note');
@@ -940,6 +1010,7 @@
   async function addBand() {
     const name = txt(nameInput.value);
     const handle = normalizeHandle(handleInput.value);
+    if (!loadedOnce) { showToast('Still loading your list. Try again in a second.', { bad: true }); return; }
     if (!name && !handle) {
       showToast('Add a band name or an Instagram handle first.', { bad: true });
       nameInput.focus();
@@ -949,7 +1020,7 @@
       (handle && normalizeHandle(b.handle).toLowerCase() === handle.toLowerCase()));
     if (dupe && !confirm('"' + (txt(dupe.name) || dupe.handle) + '" is already in your log' + (dupe.featured ? ' (featured)' : '') + '. Add it again anyway?')) return;
 
-    bands.push({
+    const nb = {
       id: uid(),
       name: name || handle,
       handle: handle,
@@ -959,13 +1030,14 @@
       featured: false,
       featuredAt: null,
       addedAt: Date.now()
-    });
+    };
+    bands.push(nb);
     nameInput.value = ''; handleInput.value = ''; genreInput.value = ''; originInput.value = ''; bioInput.value = '';
     if (activeTab !== 'todo') { activeTab = 'todo'; lsSet(TAB_KEY, activeTab); }
     render();
     showToast((name || handle) + ' added to To Do.');
     nameInput.focus();
-    await save();
+    await save({ t: 'upsert', band: nb });
   }
 
   function setTab(tab) {
@@ -1064,9 +1136,15 @@
       band.featuredAt = band.featured ? Date.now() : null;
       render();
       showToast(txt(band.name) + (band.featured ? ' moved to Finished.' : ' moved back to To Do.'), {
-        action: async () => { band.featured = was.featured; band.featuredAt = was.featuredAt; render(); await save(); }
+        action: async () => {
+          const cur = bands.find(x => x.id === band.id);
+          if (!cur) return;
+          cur.featured = was.featured; cur.featuredAt = was.featuredAt;
+          render();
+          await save({ t: 'patch', id: cur.id, fields: { featured: cur.featured, featuredAt: cur.featuredAt } });
+        }
       });
-      await save();
+      await save({ t: 'patch', id: band.id, fields: { featured: band.featured, featuredAt: band.featuredAt } });
       return;
     }
 
@@ -1095,10 +1173,10 @@
         action: async () => {
           if (!bands.some(b => b.id === band.id)) bands.splice(Math.min(idx, bands.length), 0, band);
           render();
-          await save();
+          await save({ t: 'upsert', band: band });
         }
       });
-      await save();
+      await save({ t: 'delete', id: band.id });
     }
   });
 
@@ -1123,7 +1201,8 @@
     if ((band[field] || '') === value) return;
     band[field] = value;
     rerenderCard(card, band);
-    const ok = await save();
+    const fields = {}; fields[field] = value;
+    const ok = await save({ t: 'patch', id: band.id, fields: fields });
     const flash = card.querySelector('.saved-flash');
     if (flash && ok) { flash.classList.add('on'); clearTimeout(flash._t); flash._t = setTimeout(() => flash.classList.remove('on'), 1500); }
   });
@@ -1172,8 +1251,9 @@
     }
     if (!confirm('Replace your ' + bands.length + ' bands with the ' + imported.length + ' in this backup? Your site saves a snapshot of the current list first.')) return;
     bands = imported;
+    setPendingOps([]);
     render();
-    const ok = await save(true);
+    const ok = await save(null, true);
     showToast(ok ? 'Restored ' + imported.length + ' bands.' : 'Restored on this device, but it couldn\'t save to your site yet.', { bad: !ok });
   });
 

@@ -1,0 +1,65 @@
+{
+  "title": "The 15-minute money date",
+  "coverAt": 1.8,
+  "stills": [
+    1.8,
+    4.5,
+    9.4,
+    12.4,
+    15.5
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.8,
+      "size": 108,
+      "stagger": 0.06,
+      "lines": [
+        "Money talks don't",
+        "have to take",
+        "*all night.*",
+        "Try ~15 minutes.~"
+      ],
+      "sub": "Here's the order that keeps it calm."
+    },
+    {
+      "type": "steps",
+      "dur": 7.4,
+      "from": 900,
+      "stepStart": 0.7,
+      "stepGap": 1.9,
+      "title": "The 15-minute money date",
+      "steps": [
+        {
+          "text": "One win from this week.",
+          "small": "Each of you says one. Money or not."
+        },
+        {
+          "text": "Look at next week together.",
+          "small": "Bills, plans, anything coming up."
+        },
+        {
+          "text": "Pick one number to change.",
+          "small": "Just one. Then you're done."
+        }
+      ],
+      "note": "Then go have dessert."
+    },
+    {
+      "type": "text",
+      "dur": 2.6,
+      "size": 88,
+      "stagger": 0.07,
+      "lines": [
+        "Short and kind",
+        "beats ~long and tense.~"
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 3.6,
+      "line": "Try it this weekend.",
+      "what": "A simple plan you can open together and fill in."
+    }
+  ]
+}

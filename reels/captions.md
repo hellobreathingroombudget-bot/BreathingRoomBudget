@@ -31,3 +31,33 @@ What's your number this year, or are you still guessing?
 
 Free Your First $1,000 kit, link in bio.
 #holidaybudget #giftbudget #familybudget #budgetingtips #christmasonabudget
+
+## Wed Dec 9, 3:00 PM MT: Grocery cart lands on the number
+This cart was $30 over. Watch it land on the number.
+
+Example cart. The number came first: $175 for the week. Then the cart. When it ran over, nothing got guilt-tripped. A few things just got swapped: a cheaper cut of meat, store-brand pantry stuff, fewer snacks, a simpler holiday bake.
+
+What's the one swap that saves you the most at the store?
+
+The free Your First $1,000 kit is linked in our bio.
+
+Educational only, not financial advice.
+
+#grocerybudget #budgetingtips #familybudget #mealplanning
+
+## Fri Dec 11, 3:00 PM MT: The 15-minute money date
+Money talks don't have to take all night. Try 15 minutes.
+
+1. Each of you says one win from this week. Money or not.
+2. Look at next week together: bills, plans, anything coming up.
+3. Pick one number to change. Just one.
+
+Then close it and go have dessert. Short and kind tends to beat long and tense.
+
+Who usually brings it up first in your house?
+
+The free Your First $1,000 kit is linked in our bio.
+
+Educational only, not financial advice.
+
+#couplesmoney #moneydate #moneytalks #familybudget

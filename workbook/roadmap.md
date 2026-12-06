@@ -34,3 +34,4 @@ Month 1: build the habit of posting, get first kit signups. Month 2: steady kit 
 ## Change log
 - Nov 29: roadmap rewritten in repo.
 - Nov 30: added 3 Reels/week (Mon/Wed/Fri 3:00 PM MT).
+- Dec 6: Week 5 built (Dec 7 to 13). Captions now carry one comment question and 4 to 5 hashtags (from the Nov 30 Instagram audit). Next audit due Sun Dec 13.

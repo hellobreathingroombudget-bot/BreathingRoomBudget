@@ -1,0 +1,105 @@
+{
+  "title": "Grocery cart lands on the number",
+  "coverAt": 1.8,
+  "stills": [
+    1.8,
+    6.4,
+    8.6,
+    11.0,
+    13.6,
+    17.5
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.8,
+      "size": 108,
+      "stagger": 0.06,
+      "lines": [
+        "This cart was",
+        "*$30 over.*",
+        "Watch it land",
+        "on the number."
+      ],
+      "sub": "No coupons. Just a few swaps."
+    },
+    {
+      "type": "ledger",
+      "dur": 10.0,
+      "mode": "total",
+      "cap": 175,
+      "title": "Example week \u00b7 groceries: $175",
+      "counterLabel": "Cart total",
+      "rowStart": 0.7,
+      "rowGap": 0.62,
+      "adjustAt": 6.6,
+      "rows": [
+        {
+          "label": "Produce",
+          "amount": 38
+        },
+        {
+          "label": "Dairy + eggs",
+          "amount": 24
+        },
+        {
+          "label": "Meat",
+          "amount": 46,
+          "adjust": 38
+        },
+        {
+          "label": "Pantry",
+          "amount": 30,
+          "adjust": 23
+        },
+        {
+          "label": "Snacks",
+          "amount": 22,
+          "adjust": 14
+        },
+        {
+          "label": "Kid lunches",
+          "amount": 26
+        },
+        {
+          "label": "Holiday baking",
+          "amount": 19,
+          "adjust": 12
+        }
+      ],
+      "notes": [
+        {
+          "at": 5.2,
+          "label": "Over the number<br>by $30",
+          "html": ""
+        },
+        {
+          "at": 6.6,
+          "label": "Swapping a<br>few things\u2026",
+          "html": ""
+        },
+        {
+          "at": 8.2,
+          "label": "Right on<br>the number",
+          "html": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 2.8,
+      "size": 88,
+      "stagger": 0.07,
+      "lines": [
+        "Pick the *number* first.",
+        "Then fill the ~cart.~"
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 3.6,
+      "line": "Give the cart a ~number.~",
+      "what": "Start with one number written down before you shop."
+    }
+  ]
+}

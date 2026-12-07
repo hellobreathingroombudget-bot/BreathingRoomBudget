@@ -46,13 +46,14 @@ Photos: only Bob's own pictures or properly licensed ones go in `carousels/photo
 ```
 - `*word*` = highlighter / accent, `~word~` = sage underline, `\n` = line break.
 - Extras: `note` (sticky: handwriting under the note; texts: aside under the thread), `scribble` {text,x,y} (bold), `scrawl` {text,x,y} (planner), `tab` (planner label), `photo` per slide (photo style).
-- `rows` (receipt line items) must add up exactly to the TOTAL row. Label example amounts as examples.
+- `rows` (receipt line items) must add up exactly to the TOTAL row. Bob will not share real finances (Dec 7): every receipt and number is clearly hypothetical, e.g. kicker or note "a sample family of 4". Never present amounts as the brand's own.
 - Keep a slide to about 20 words. Big text reads in the feed; small text doesn't.
 
 ## Not robotic: rules for the copy
 - Mix layouts inside a post: not every slide is "headline + sentence". Use a chat, a list, a big number, a receipt where they fit the idea.
 - Write like a note to a partner, not a brand. Lowercase is fine in `texts` and `sticky`. Contractions, fragments, one dry joke.
 - Name real, specific things (the tape you buy every year, the Friday takeout) instead of abstractions ("expenses", "financial goals").
+- Traction first (Bob, Dec 7): most posts end on a save, share, send-to-your-partner or follow ask with a specific promise ("follow for one 10-minute money fix a week"). The free kit CTA goes on about 2 posts a week. No "Comment KIT" for now.
 - Change the CTA wording every day. The destination is always the free kit in bio, but say it differently ("the list we use is in the free kit", "grab the free kit, link in bio", "free kit in bio if you want the template").
 - Vary caption shape: some 2 lines, some a short story-style scenario, some a list. Not the same skeleton every day. Rotate hashtags (3 to 5, never the same set two days running).
-- Keep the brand rules: faceless, no invented personal stories or results, no stats without a source, no shame, ends with "Educational only, not financial advice."
+- The account is faceless and anonymous with no founder story. Keep the brand rules: faceless, no invented personal stories or results, no stats without a source, no shame, ends with "Educational only, not financial advice."

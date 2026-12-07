@@ -18,3 +18,5 @@
 - 2026-12-13: Cream carousel with terracotta and sage shapes. Cover reads: December is almost half over. Look at one number tonight. Slides compare planned holiday spending with what is spent so far and suggest one small adjustment.
 - 2026-12-09 Reel: Animated planner card titled Weekly groceries, our number $175. Items fill in to a $205 total, a few amounts drop, and the total lands on $175.
 - 2026-12-11 Reel: A 15-minute timer counts down while three steps check off: one win each, look at next week, change one number.
+
+## Week 5 redo (Dec 7, 2026): rendered in new looks; per-slide alt text is in each Buffer post (generated from week-2026-12-07-v2/day-NN/spec.json).

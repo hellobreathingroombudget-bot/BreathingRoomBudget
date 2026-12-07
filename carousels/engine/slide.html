@@ -126,6 +126,22 @@ em{font-style:normal}
 .s-photo .big{font:600 200px/200px Fraunces;color:#B8502F}
 .s-photo .handle,.s-photo .pageno{color:#fff}
 
+
+/* ---------- PLAIN: one-liner, big plain text, no decoration ---------- */
+#slide.s-plain{background:#FFFFFF;color:#111}
+#slide.s-plain.v2{background:#F4EFE6}
+#slide.s-plain.v3{background:#111;color:#F7F3EA}
+.s-plain .body{position:absolute;left:90px;right:90px;top:120px;bottom:200px;display:flex;flex-direction:column;justify-content:center}
+.s-plain h1{font:700 104px/118px DMSans;letter-spacing:-2px}
+.s-plain p{font:400 64px/84px DMSans;margin-top:36px}
+.s-plain .kicker{font:500 40px DMSans;opacity:.6;margin-bottom:30px}
+.s-plain .big{font:700 300px/300px DMSans;letter-spacing:-8px}
+.s-plain li{list-style:none;font:500 66px/96px DMSans}
+.s-plain li:before{content:"\2014  "}
+.s-plain .hl{background:none}
+.s-plain .ul{text-decoration-color:currentColor}
+.s-plain .handle,.s-plain .pageno{color:inherit;opacity:.5}
+
 /* CTA shared bits */
 .cta-kit{display:inline-block;margin-top:40px;padding:22px 34px;border:4px solid currentColor;border-radius:999px;font:600 40px DMSans}
 </style></head>
@@ -201,6 +217,11 @@ const R = {
     return `<div class="grid"></div>${grain('noise',.35)}<div class="wrap"><div class="card">${tab?`<div class="tab">${esc(tab)}</div>`:''}${inner}</div></div>
       ${s.scrawl?`<div class="scrawl" style="left:${s.scrawl.x||560}px;top:${s.scrawl.y||1180}px">${fmt(s.scrawl.text)}</div>`:''}`;
   },
+  plain(s){
+    let inner = content(s);
+    if (s.layout==='chat') inner = s.messages.map(m=>`<p>\u201C${fmt(m.text)}\u201D</p>`).join('');
+    return `<div class="body">${inner}</div>`;
+  },
   photo(s, i, spec){
     const ph = s.photo || spec.photo;
     let inner = content(s);
@@ -215,7 +236,7 @@ window.renderSlide = (spec, i) => {
   el.innerHTML = R[spec.style](s, i, spec)
     + `<div class="handle">@breathingroom.budget</div>`
     + (i>0 ? `<div class="pageno">${i+1}/${spec.slides.length}</div>` : '')
-    + (i===0 && spec.swipe!==false ? `<div class="swipe" style="right:auto;left:64px">swipe →</div>` : '');
+    + (i===0 && spec.swipe!==false && spec.slides.length>1 ? `<div class="swipe" style="right:auto;left:64px">swipe →</div>` : '');
   return document.fonts.ready.then(()=>true);
 };
 </script></body></html>

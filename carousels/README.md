@@ -15,12 +15,18 @@ From Week 6 (Mon Dec 14, 2026) carousels are rendered here instead of copied fro
 | `receipt` | paper receipt on deep sage, typewriter font, line items + TOTAL | costs that sneak up, totals, "the real bill" |
 | `texts` | a phone text thread between partners | couple moments, "can we get it?", decisions |
 | `sticky` | sticky notes pinned on kraft paper, handwriting | reminders, small challenges, to-dos |
-| `notebook` | lined notebook page, handwriting, highlighter | Sunday resets, "pick one number", journaling |
-| `planner` | planner card on grid paper with checkboxes | steps, checklists, routines |
-| `bold` | full-bleed color, big soft serif, a handwritten aside. `variant`: "" terracotta, `v2` deep green, `v3` sage, `v4` sand | one strong line, big numbers, myth-busting |
-| `photo` | a real photo with a paper card on top. Needs files in `carousels/photos/` | anything; most personal look |
+| `notebook` | lined notebook page, handwriting, highlighter | the main look for step-by-step how-tos (2 a week) |
+| `planner` | planner card on grid paper with checkboxes | save-this checklists only, at most once a week |
+| `plain` | plain big text, no decoration. `variant`: "" white, `v2` warm off-white, `v3` black. Usually a single slide | one-liners people share |
+| `bold` | full-bleed color, big soft serif. Not in the weekly rotation any more (research said it reads like a tip template) | only if a post clearly needs it |
+| `photo` | a real photo with a paper card on top. Needs files in `carousels/photos/` | top priority once photos exist; most personal look |
 
-Photos: only Bob's own pictures or properly licensed ones go in `carousels/photos/` (never scraped images, never faces of real people without consent). If the folder is empty, rotation uses a second `bold` day instead.
+Photos: only Bob's own pictures or properly licensed ones go in `carousels/photos/` (never scraped images, never faces of real people without consent). If the folder is empty, rotation uses a `plain` one-liner day instead.
+
+## Weekly mix (from the top-20 creator research, Dec 7, 2026)
+2 notebook, 1 receipt, 1 text thread, 1 sticky, 1 photo (plain one-liner until photos exist), at most 1 planner. `rotation.js` does this and never puts the same look on two days in a row.
+- Text thread: real-feeling couple or kid money moments. Sticky: one-liners and short lists (single image is fine).
+- Write a non-breaking hyphen-free line where you can: big text may break "no-spend" at the hyphen.
 
 ## spec.json
 ```json

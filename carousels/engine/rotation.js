@@ -16,22 +16,26 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.f
 const photoDir = path.join(__dirname, '..', 'photos');
 const photos = fs.existsSync(photoDir) ? fs.readdirSync(photoDir).filter(f => /\.(jpe?g|png|webp)$/i.test(f)).sort() : [];
 
-// 6 drawn looks, plus a photo day when Bob has added photos (otherwise a second bold day in another color)
-const styles = ['receipt', 'texts', 'sticky', 'notebook', 'planner', 'bold', photos.length ? 'photo' : 'bold'];
+// Week mix (creator research, Dec 7 2026): 2 notebook (main how-to look), 1 receipt, 1 text thread,
+// 1 sticky, 1 photo (plain one-liner until Bob adds photos), at most 1 planner (save-this checklist only).
+const styles = ['notebook', 'notebook', 'receipt', 'texts', 'sticky', photos.length ? 'photo' : 'plain', 'planner'];
 let days;
-for (let tries = 0; tries < 200; tries++) {
+for (let tries = 0; tries < 500; tries++) {
   days = shuffle(styles.slice());
   if (days.every((s, i) => i === 0 || s !== days[i - 1])) break;
 }
-const boldVariants = shuffle(['', 'v2', 'v3', 'v4']);
+const plainVariants = shuffle(['', 'v2', 'v3']);
 let b = 0;
 const weekNo = Math.round((new Date(monday) - new Date('2026-12-14')) / 6048e5);
 const out = { week: monday, carousels: days.map((style, i) => {
   const d = { day: i + 1, style };
-  if (style === 'bold') d.variant = boldVariants[b++] || '';
+  if (style === 'plain') d.variant = plainVariants[b++] || '';
   if (style === 'photo') d.photo = 'carousels/photos/' + photos[((weekNo % photos.length) + photos.length) % photos.length];
   return d;
 }) };
 const backdrops = ['blobs', 'notebook', 'kraft', 'grid', 'blush', 'sage'];
-out.reels = ['Mon', 'Wed', 'Fri'].map((day, i) => ({ day, backdrop: backdrops[(((weekNo * 3 + i) % backdrops.length) + backdrops.length) % backdrops.length] }));
+// About half the Reels are 5-8 s hook clips (one line of text, lesson in the caption); the rest are full 15-20 s demos.
+const shortPattern = weekNo % 2 === 0 ? [true, false, true] : [false, true, false];
+out.reels = ['Mon', 'Wed', 'Fri'].map((day, i) => ({ day, kind: shortPattern[i] ? 'hook-clip (5-8 s)' : 'demo (15-20 s)',
+  backdrop: backdrops[(((weekNo * 3 + i) % backdrops.length) + backdrops.length) % backdrops.length] }));
 console.log(JSON.stringify(out, null, 2));

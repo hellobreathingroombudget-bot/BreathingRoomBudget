@@ -1,0 +1,46 @@
+{
+ "style": "sticky",
+ "week": "week-2026-12-07",
+ "day": 2,
+ "post_date": "2026-12-08",
+ "topic": "Two no-spend days this week. That's the whole challenge.",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "note to self:",
+   "title": "Two no-spend days = $38 back.",
+   "note": "that's the whole challenge"
+  },
+  {
+   "layout": "list",
+   "title": "A normal Tuesday:",
+   "items": [
+    "coffee: $6",
+    "takeout lunch: $13",
+    "total: $19 by 1 pm"
+   ],
+   "note": "our example family of 4"
+  },
+  {
+   "layout": "list",
+   "title": "The night before:",
+   "items": [
+    "pack the lunch",
+    "fill the tank",
+    "plan leftovers"
+   ]
+  },
+  {
+   "layout": "text",
+   "title": "Spent $0?",
+   "text": "Move the $19 to savings. Twice = $38.",
+   "note": "$8 counts too"
+  },
+  {
+   "layout": "cta",
+   "title": "Save this",
+   "text": "and tell us your two days in the comments.",
+   "note": "follow for one small money fix a day"
+  }
+ ]
+}

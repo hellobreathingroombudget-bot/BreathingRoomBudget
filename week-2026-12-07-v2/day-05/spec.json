@@ -1,0 +1,51 @@
+{
+ "style": "planner",
+ "week": "week-2026-12-07",
+ "day": 5,
+ "post_date": "2026-12-11",
+ "topic": "It's Friday night. Plans made on the fly cost the most.",
+ "slides": [
+  {
+   "layout": "cover",
+   "tab": "friday night",
+   "title": "$60 for the whole weekend.",
+   "text": "Plans made on the fly blow it by Saturday.",
+   "scrawl": {
+    "text": "our example family",
+    "x": 470,
+    "y": 1150
+   }
+  },
+  {
+   "layout": "list",
+   "tab": "5-minute weekend plan",
+   "title": "Their $60:",
+   "items": [
+    "[x] pizza night: $28",
+    "park + thermos: $0",
+    "Sunday matinee: $32"
+   ]
+  },
+  {
+   "layout": "list",
+   "tab": "free plan ideas",
+   "title": "Steal one:",
+   "items": [
+    "a walk + a thermos",
+    "movie night at home",
+    "the park, then pancakes"
+   ]
+  },
+  {
+   "layout": "cta",
+   "tab": "save this",
+   "title": "Save it for next Friday.",
+   "text": "And drop your favorite free plan below. We all need ideas.",
+   "scrawl": {
+    "text": "then actually enjoy it",
+    "x": 420,
+    "y": 1160
+   }
+  }
+ ]
+}

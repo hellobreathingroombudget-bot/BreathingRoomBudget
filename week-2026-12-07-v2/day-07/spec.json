@@ -1,0 +1,34 @@
+{
+ "style": "notebook",
+ "week": "week-2026-12-07",
+ "day": 7,
+ "post_date": "2026-12-13",
+ "topic": "December is almost half over. Look at one number tonight.",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Sunday reset · Dec 13",
+   "title": "December is almost half over.",
+   "text": "Look at *one* number tonight."
+  },
+  {
+   "layout": "list",
+   "title": "Our example family:",
+   "items": [
+    "planned: $650",
+    "spent so far: $410",
+    "left: $240 for 12 days"
+   ]
+  },
+  {
+   "layout": "text",
+   "title": "Over? Trim one thing.",
+   "text": "Under? Leave it alone. Either way it's a ten-minute job, *not a verdict*."
+  },
+  {
+   "layout": "cta",
+   "title": "Save this for Sunday.",
+   "text": "Over, under, or not looking yet? No judgment. Tell us below."
+  }
+ ]
+}

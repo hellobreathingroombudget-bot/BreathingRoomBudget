@@ -1,0 +1,77 @@
+{
+ "style": "receipt",
+ "week": "week-2026-12-07",
+ "day": 1,
+ "post_date": "2026-12-07",
+ "topic": "Gifts aren't the budget buster. The stuff around them is.",
+ "shop": "EXAMPLE FAMILY MATH",
+ "dateLine": "FAMILY OF 4 · $5,200/MO",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "OUR EXAMPLE FAMILY",
+   "title": "$400 on gifts.",
+   "text": "$76 on the stuff *around* them."
+  },
+  {
+   "layout": "list",
+   "title": "The $76:",
+   "rows": [
+    [
+     "Wrapping paper",
+     "$14.00"
+    ],
+    [
+     "Tape (again)",
+     "$4.50"
+    ],
+    [
+     "Shipping x3",
+     "$27.80"
+    ],
+    [
+     "Batteries",
+     "$11.99"
+    ],
+    [
+     "Cookie swap",
+     "$18.00"
+    ],
+    [
+     "TOTAL",
+     "$76.29"
+    ]
+   ],
+   "text": "Example family. Made-up numbers."
+  },
+  {
+   "layout": "text",
+   "title": "Give it a line.",
+   "text": "Their fix: a $100 \"extras\" line, separate from gifts. Set yours *tonight*."
+  },
+  {
+   "layout": "list",
+   "title": "Before the store:",
+   "rows": [
+    [
+     "Closet check",
+     "$0.00"
+    ],
+    [
+     "Old ribbon",
+     "$0.00"
+    ],
+    [
+     "Gift bags, reused",
+     "$0.00"
+    ]
+   ],
+   "text": "Last year's ribbon still ties."
+  },
+  {
+   "layout": "cta",
+   "title": "Save this for your next store run.",
+   "text": "Want a simple place to start? Free \"Your First $1,000\" kit, link in bio."
+  }
+ ]
+}

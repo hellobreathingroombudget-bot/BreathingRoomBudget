@@ -1,0 +1,39 @@
+{
+ "style": "notebook",
+ "week": "week-2026-12-07",
+ "day": 4,
+ "post_date": "2026-12-10",
+ "topic": "$1,000 sounds huge. $20 a week sounds doable.",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "example family: $5,200/mo",
+   "title": "$1,000 sounds huge.",
+   "text": "$20 a week sounds *doable*."
+  },
+  {
+   "layout": "bignum",
+   "num": "$20",
+   "text": "x 50 weeks = $1,000. Same road, *smaller steps*."
+  },
+  {
+   "layout": "list",
+   "title": "How to start:",
+   "items": [
+    "[x] pick an amount you won't miss",
+    "set it to move on payday",
+    "track it where you'll see it"
+   ]
+  },
+  {
+   "layout": "text",
+   "title": "$10 is fine too.",
+   "text": "It takes longer. The habit matters more than the amount."
+  },
+  {
+   "layout": "cta",
+   "title": "Want a tracker?",
+   "text": "The free \"Your First $1,000\" kit has one. Link in bio."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+  "week": "week-2026-12-07-v2",
+  "day": 3,
+  "post_date": "2026-12-09",
+  "topic": "One of you checks the balance. One of you checks the cart.",
+  "style": "texts",
+  "variant": null,
+  "renderer": "carousels/engine",
+  "canva_design_id": null,
+  "slides": [
+    {
+      "file": "slide-01.png",
+      "post_position": 1,
+      "role": "cover",
+      "layout": "chat"
+    },
+    {
+      "file": "slide-02.png",
+      "post_position": 2,
+      "role": "body",
+      "layout": "chat"
+    },
+    {
+      "file": "slide-03.png",
+      "post_position": 3,
+      "role": "body",
+      "layout": "chat"
+    },
+    {
+      "file": "slide-04.png",
+      "post_position": 4,
+      "role": "cta",
+      "layout": "cta"
+    }
+  ]
+}

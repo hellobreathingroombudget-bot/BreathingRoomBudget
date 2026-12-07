@@ -1,0 +1,36 @@
+{
+  "week": "week-2026-12-07-v2",
+  "day": 7,
+  "post_date": "2026-12-13",
+  "topic": "December is almost half over. Look at one number tonight.",
+  "style": "notebook",
+  "variant": null,
+  "renderer": "carousels/engine",
+  "canva_design_id": null,
+  "slides": [
+    {
+      "file": "slide-01.png",
+      "post_position": 1,
+      "role": "cover",
+      "layout": "cover"
+    },
+    {
+      "file": "slide-02.png",
+      "post_position": 2,
+      "role": "body",
+      "layout": "list"
+    },
+    {
+      "file": "slide-03.png",
+      "post_position": 3,
+      "role": "body",
+      "layout": "text"
+    },
+    {
+      "file": "slide-04.png",
+      "post_position": 4,
+      "role": "cta",
+      "layout": "cta"
+    }
+  ]
+}

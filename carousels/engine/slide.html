@@ -187,7 +187,7 @@ const R = {
   receipt(s, i, spec){
     let inner;
     const head = `<div class="shop">${esc(spec.shop||'BREATHING ROOM')}</div><div class="meta">${esc(spec.dateLine||'')} &nbsp; #${String(i+1).padStart(3,'0')}</div><hr>`;
-    if (s.layout==='list' && s.rows) inner = (s.title?`<h1>${fmt(s.title)}</h1><hr>`:'') + s.rows.map(r=>`<div class="row ${r.total?'total':''}"><span>${esc(r[0]||r.label)}</span><span>${esc(r[1]||r.amount)}</span></div>`).join('') + (s.text?`<hr><p>${fmt(s.text)}</p>`:'');
+    if (s.layout==='list' && s.rows) inner = (s.title?`<h1>${fmt(s.title)}</h1><hr>`:'') + s.rows.map(r=>`<div class="row ${(r.total||/^total$/i.test(r[0]||''))?'total':''}"><span>${esc(r[0]||r.label)}</span><span>${esc(r[1]||r.amount)}</span></div>`).join('') + (s.text?`<hr><p>${fmt(s.text)}</p>`:'');
     else if (s.layout==='chat') inner = s.messages.map(m=>`<p>&gt; ${fmt(m.text)}</p>`).join('');
     else inner = content(s);
     const foot = (s.layout==='cta'||i===0) ? '<div class="barcode"></div>' : '';

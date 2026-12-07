@@ -1,0 +1,83 @@
+{
+ "style": "texts",
+ "week": "week-2026-12-07",
+ "day": 3,
+ "post_date": "2026-12-09",
+ "topic": "One of you checks the balance. One of you checks the cart.",
+ "slides": [
+  {
+   "layout": "chat",
+   "who": "Texts from budget night",
+   "time": "Wed 6:48 PM",
+   "messages": [
+    {
+     "from": "them",
+     "text": "did you check the balance before you ordered that"
+    },
+    {
+     "from": "me",
+     "text": "did YOU check the cart before you said no 🙃",
+     "big": true
+    }
+   ],
+   "typing": true
+  },
+  {
+   "layout": "chat",
+   "who": "Texts from budget night",
+   "time": "Wed 6:52 PM",
+   "messages": [
+    {
+     "from": "them",
+     "text": "ok so one of us is the saver"
+    },
+    {
+     "from": "me",
+     "text": "and one of us is the spender"
+    },
+    {
+     "from": "them",
+     "text": "that's... kind of a good team?"
+    }
+   ],
+   "note": "most couples are a bit of each"
+  },
+  {
+   "layout": "chat",
+   "who": "Texts from budget night",
+   "time": "Wed 7:05 PM",
+   "messages": [
+    {
+     "from": "me",
+     "text": "what if you get a cushion number to protect"
+    },
+    {
+     "from": "them",
+     "text": "and you get fun money, no questions asked"
+    },
+    {
+     "from": "me",
+     "text": "anything over $75 we talk first",
+     "big": true
+    }
+   ],
+   "note": "pick the number on a calm night. not at the register."
+  },
+  {
+   "layout": "cta",
+   "who": "Texts from budget night",
+   "time": "Wed 7:06 PM",
+   "messages": [
+    {
+     "from": "them",
+     "text": "send this to them 👀"
+    },
+    {
+     "from": "me",
+     "text": "which one are you? be honest, they're reading"
+    }
+   ],
+   "note": "follow for more money talks that don't end in a fight"
+  }
+ ]
+}

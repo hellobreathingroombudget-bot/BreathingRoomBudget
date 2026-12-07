@@ -1,0 +1,33 @@
+{
+ "style": "plain",
+ "variant": "v3",
+ "week": "week-2026-12-07",
+ "day": 6,
+ "post_date": "2026-12-12",
+ "topic": "\"Can we get it?\" \"Let's add it to the list.\"",
+ "slides": [
+  {
+   "layout": "cover",
+   "title": "Me after \"just one\" Target run:\n\"How is it $87.\""
+  },
+  {
+   "layout": "text",
+   "title": "The fix isn't a no.",
+   "text": "\"Let's add it to the list.\" Not a decision made in the checkout line with a tired kid and a full cart."
+  },
+  {
+   "layout": "list",
+   "title": "The list:",
+   "items": [
+    "lives on the fridge",
+    "kids add to it",
+    "once a month, pick from it"
+   ]
+  },
+  {
+   "layout": "cta",
+   "title": "Send this to the parent who needs it today.",
+   "text": "Follow for more small money moves for families."
+  }
+ ]
+}

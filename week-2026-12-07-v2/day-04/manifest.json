@@ -1,0 +1,42 @@
+{
+  "week": "week-2026-12-07-v2",
+  "day": 4,
+  "post_date": "2026-12-10",
+  "topic": "$1,000 sounds huge. $20 a week sounds doable.",
+  "style": "notebook",
+  "variant": null,
+  "renderer": "carousels/engine",
+  "canva_design_id": null,
+  "slides": [
+    {
+      "file": "slide-01.png",
+      "post_position": 1,
+      "role": "cover",
+      "layout": "cover"
+    },
+    {
+      "file": "slide-02.png",
+      "post_position": 2,
+      "role": "body",
+      "layout": "bignum"
+    },
+    {
+      "file": "slide-03.png",
+      "post_position": 3,
+      "role": "body",
+      "layout": "list"
+    },
+    {
+      "file": "slide-04.png",
+      "post_position": 4,
+      "role": "body",
+      "layout": "text"
+    },
+    {
+      "file": "slide-05.png",
+      "post_position": 5,
+      "role": "cta",
+      "layout": "cta"
+    }
+  ]
+}

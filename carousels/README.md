@@ -1,0 +1,52 @@
+# Carousels (free local renderer, rotating looks)
+
+From Week 6 (Mon Dec 14, 2026) carousels are rendered here instead of copied from one Canva template, so the feed stops looking samey. Free: Playwright Chromium only, no credits, no Canva export needed.
+
+## Make one post
+1. `node carousels/engine/rotation.js <Monday YYYY-MM-DD>` tells you the look for each day (and the backdrop for each Reel). Use it; don't pick the same look two days running.
+2. Write `week-YYYY-MM-DD/day-NN/spec.json` (format below).
+3. `node carousels/engine/render.js week-YYYY-MM-DD/day-NN/spec.json week-YYYY-MM-DD/day-NN` writes `slide-01.png ...` (1080x1440) and `manifest.json` (canva_design_id null, `renderer: carousels/engine`).
+4. Fix anything the renderer warns about ("text may overflow"), then make a contact sheet and look at every slide before marking the row Ready.
+5. CSV row: canva_link and canva_design_id empty, repo_folder filled. The scheduler sees the slides already in the repo and skips the Canva export.
+
+## The looks (`style`)
+| style | what it looks like | good for |
+|---|---|---|
+| `receipt` | paper receipt on deep sage, typewriter font, line items + TOTAL | costs that sneak up, totals, "the real bill" |
+| `texts` | a phone text thread between partners | couple moments, "can we get it?", decisions |
+| `sticky` | sticky notes pinned on kraft paper, handwriting | reminders, small challenges, to-dos |
+| `notebook` | lined notebook page, handwriting, highlighter | Sunday resets, "pick one number", journaling |
+| `planner` | planner card on grid paper with checkboxes | steps, checklists, routines |
+| `bold` | full-bleed color, big soft serif, a handwritten aside. `variant`: "" terracotta, `v2` deep green, `v3` sage, `v4` sand | one strong line, big numbers, myth-busting |
+| `photo` | a real photo with a paper card on top. Needs files in `carousels/photos/` | anything; most personal look |
+
+Photos: only Bob's own pictures or properly licensed ones go in `carousels/photos/` (never scraped images, never faces of real people without consent). If the folder is empty, rotation uses a second `bold` day instead.
+
+## spec.json
+```json
+{
+  "style": "receipt", "variant": "", "week": "week-2026-12-14", "day": 1, "post_date": "2026-12-14",
+  "topic": "...", "shop": "THE OTHER GIFT BILL", "dateLine": "12/14  7:00 PM",
+  "slides": [
+    {"layout": "cover", "kicker": "small line above", "title": "The hook", "text": "optional second line"},
+    {"layout": "text", "title": "optional", "text": "body"},
+    {"layout": "list", "title": "...", "items": ["[x] done item", "open item"]},
+    {"layout": "list", "title": "...", "rows": [["Wrapping", "$14.00"], ["TOTAL", "$67.29"]]},
+    {"layout": "bignum", "num": "$20", "text": "a week, for 50 weeks."},
+    {"layout": "chat", "who": "Sam", "time": "Sat 2:14 PM", "messages": [{"from": "them", "text": "can we get it?"}, {"from": "me", "text": "let's add it to the list", "big": true}], "typing": true, "note": "handwritten aside"},
+    {"layout": "cta", "title": "...", "text": "...free \"Your First $1,000\" kit... bio"}
+  ]
+}
+```
+- `*word*` = highlighter / accent, `~word~` = sage underline, `\n` = line break.
+- Extras: `note` (sticky: handwriting under the note; texts: aside under the thread), `scribble` {text,x,y} (bold), `scrawl` {text,x,y} (planner), `tab` (planner label), `photo` per slide (photo style).
+- `rows` (receipt line items) must add up exactly to the TOTAL row. Label example amounts as examples.
+- Keep a slide to about 20 words. Big text reads in the feed; small text doesn't.
+
+## Not robotic: rules for the copy
+- Mix layouts inside a post: not every slide is "headline + sentence". Use a chat, a list, a big number, a receipt where they fit the idea.
+- Write like a note to a partner, not a brand. Lowercase is fine in `texts` and `sticky`. Contractions, fragments, one dry joke.
+- Name real, specific things (the tape you buy every year, the Friday takeout) instead of abstractions ("expenses", "financial goals").
+- Change the CTA wording every day. The destination is always the free kit in bio, but say it differently ("the list we use is in the free kit", "grab the free kit, link in bio", "free kit in bio if you want the template").
+- Vary caption shape: some 2 lines, some a short story-style scenario, some a list. Not the same skeleton every day. Rotate hashtags (3 to 5, never the same set two days running).
+- Keep the brand rules: faceless, no invented personal stories or results, no stats without a source, no shame, ends with "Educational only, not financial advice."

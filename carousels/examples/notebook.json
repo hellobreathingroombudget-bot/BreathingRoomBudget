@@ -1,0 +1,6 @@
+{"style":"notebook","topic":"Look at one number tonight","slides":[
+ {"layout":"cover","kicker":"Dec 13, tonight","title":"December is almost half over.","text":"Look at *one* number. Just one."},
+ {"layout":"list","title":"Pick one:","items":["[x] what's left for gifts","what's left for groceries","what's in checking right now"]},
+ {"layout":"bignum","num":"$84","text":"left for gifts. Fine. Now you *know*."},
+ {"layout":"cta"}
+]}

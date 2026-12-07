@@ -64,6 +64,16 @@ body { font-family: "Sans", sans-serif; color: var(--ink); position: relative; }
 .cta-kit .name { font-family: "Serif"; font-size: 84px; line-height: 1.02; margin-top: 10px; }
 .cta-kit .what { font-size: 38px; color: var(--muted); margin-top: 16px; line-height: 1.3; }
 .pill { display: inline-block; margin-top: 44px; background: var(--ink); color: var(--cream); font-weight: 700; font-size: 44px; padding: 26px 50px; border-radius: 999px; align-self: flex-start; }
+
+/* backdrops (spec.backdrop): blobs (default), notebook, kraft, grid, blush, sage */
+body.bd-notebook { background: #FBFAF4 repeating-linear-gradient(#FBFAF4 0 70px, #C3D3DF 70px 73px); }
+body.bd-notebook::before { content: ""; position: absolute; top: 0; bottom: 0; left: 60px; width: 4px; background: #E3A0A0; z-index: 2; }
+body.bd-kraft { background: #D8BC97; }
+body.bd-grid { background: #F6F1E6; background-image: linear-gradient(#e4dccb 2px, transparent 2px), linear-gradient(90deg, #e4dccb 2px, transparent 2px); background-size: 60px 60px; }
+body.bd-blush { background: #F6DED2; }
+body.bd-sage { background: #DDE3D0; }
+body[class*="bd-"] .blob { display: none; }
+body.bd-kraft #grain { opacity: .14; }
 </style>
 </head>
 <body>
@@ -201,6 +211,7 @@ const builders = {
 
 let scenes = [], TOTAL = 0;
 window.setup = (spec) => {
+  if (spec.backdrop && spec.backdrop !== 'blobs') document.body.classList.add('bd-' + spec.backdrop);
   const stage = document.getElementById('stage'); let at = 0;
   scenes = spec.scenes.map(sc => { const s = builders[sc.type](sc); s.start = at; s.dur = sc.dur; at += sc.dur; stage.appendChild(s.el); return s; });
   TOTAL = at; return TOTAL;

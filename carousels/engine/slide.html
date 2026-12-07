@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Caveat;src:url(fonts/Caveat.ttf)}
+@font-face{font-family:Kalam;src:url(fonts/Kalam-Regular.ttf)}
+@font-face{font-family:Kalam;font-weight:700;src:url(fonts/Kalam-Bold.ttf)}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces.ttf)}
+@font-face{font-family:PatrickHand;src:url(fonts/PatrickHand.ttf)}
+@font-face{font-family:Courier;src:url(fonts/CourierPrime.ttf)}
+@font-face{font-family:Courier;font-weight:700;src:url(fonts/CourierPrime-Bold.ttf)}
+@font-face{font-family:Elite;src:url(fonts/SpecialElite.ttf)}
+@font-face{font-family:DMSans;src:url(fonts/DMSans.ttf)}
+@font-face{font-family:DMSerif;src:url(fonts/DMSerifDisplay-Regular.ttf)}
+:root{--cream:#FAF6EE;--terra:#E0815F;--sage:#8A9A6E;--ink:#2A3232;--deep:#3F5641}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1440px;overflow:hidden;background:#fff}
+#slide{position:relative;width:1080px;height:1440px;overflow:hidden;font-family:DMSans;color:var(--ink)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply}
+.handle{position:absolute;bottom:48px;right:64px;font:500 30px DMSans;letter-spacing:.5px;opacity:.75}
+.pageno{position:absolute;bottom:48px;left:64px;font:500 30px DMSans;opacity:.55}
+.swipe{position:absolute;bottom:40px;right:64px;font:44px Caveat;opacity:.8}
+em{font-style:normal}
+.hl{background:linear-gradient(transparent 55%,rgba(224,129,95,.45) 55%,rgba(224,129,95,.45) 92%,transparent 92%);padding:0 4px}
+.ul{text-decoration:underline;text-decoration-color:var(--sage);text-decoration-thickness:6px;text-underline-offset:8px}
+
+/* ---------- NOTEBOOK: lined paper, handwriting ---------- */
+.s-notebook{background:#FBFAF4}
+.s-notebook .lines{position:absolute;inset:0;background:repeating-linear-gradient(#FBFAF4 0 58px,#B9CBD9 58px 60px);background-position:0 0}
+.s-notebook .margin{position:absolute;top:0;bottom:0;left:150px;width:3px;background:#E3A0A0}
+.s-notebook .holes i{position:absolute;left:50px;width:40px;height:40px;border-radius:50%;background:#e9e5da;box-shadow:inset 2px 3px 4px rgba(0,0,0,.25)}
+.s-notebook .body{position:absolute;left:190px;right:70px;top:218px;font-family:Kalam;color:#26343F;line-height:122px}
+.s-notebook .tape{position:absolute;width:230px;height:70px;background:rgba(232,216,170,.75);top:40px;right:120px;transform:rotate(4deg);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.s-notebook h1{font:700 92px/120px Kalam}
+.s-notebook p{font:400 72px/120px Kalam}
+.s-notebook .kicker{font:64px/120px Caveat;color:#C25B3A}
+.s-notebook li{list-style:none;font:400 70px/120px Kalam}
+.s-notebook li:before{content:"\2610  ";color:#8A9A6E}
+.s-notebook li.done:before{content:"\2611  ";color:#C25B3A}
+.s-notebook .big{font:700 260px/240px Kalam;color:#C25B3A}
+
+/* ---------- STICKY: note on kraft ---------- */
+.s-sticky{background:#C9A47A}
+.s-sticky .note{position:absolute;left:110px;right:110px;top:200px;height:900px;background:#F7E58A;padding:90px 80px;box-shadow:0 30px 40px -20px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.15);transform:rotate(-2.2deg)}
+.s-sticky .note.alt{background:#CFE0B4;transform:rotate(1.8deg)}
+.s-sticky .note.pink{background:#F6C9B5;transform:rotate(-1deg)}
+.s-sticky .pin{position:absolute;top:-28px;left:50%;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f19a7b,#B8502F);box-shadow:3px 6px 6px rgba(0,0,0,.35)}
+.s-sticky h1{font:700 108px/124px Kalam;color:#2A3232}
+.s-sticky p{font:400 80px/100px Kalam;color:#2A3232}
+.s-sticky .kicker{font:68px Caveat;color:#9A3E22;margin-bottom:20px}
+.s-sticky li{list-style:none;font:400 74px/104px Kalam}
+.s-sticky li:before{content:"- "}
+.s-sticky .big{font:700 250px/250px Kalam;color:#B8502F}
+.s-sticky .under{position:absolute;left:100px;right:100px;top:1160px;font:84px/90px Caveat;color:#2A2016;text-align:center;transform:rotate(-1deg)}
+.s-sticky .handle,.s-sticky .pageno{color:#2A2016}
+
+/* ---------- RECEIPT: paper strip on deep sage ---------- */
+.s-receipt{background:#3F5641}
+.s-receipt .paper{position:absolute;left:130px;right:130px;top:150px;max-height:1140px;background:#FFFDF7;padding:80px 64px 60px;font-family:Courier;color:#222;transform:rotate(1.2deg);box-shadow:0 30px 50px rgba(0,0,0,.35);
+  -webkit-mask:linear-gradient(#000,#000) center/100% calc(100% - 36px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/36px 18px repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/36px 18px repeat-x}
+.s-receipt .shop{text-align:center;font:700 40px Courier;letter-spacing:4px}
+.s-receipt .meta{text-align:center;font:30px Courier;color:#666;margin:8px 0 30px}
+.s-receipt hr{border:0;border-top:3px dashed #999;margin:28px 0}
+.s-receipt h1{font:700 80px/92px Courier}
+.s-receipt p{font:400 56px/72px Courier}
+.s-receipt .row{display:flex;justify-content:space-between;font:400 50px/76px Courier}
+.s-receipt .row.total{font-weight:700;font-size:56px;border-top:3px solid #222;margin-top:10px}
+.s-receipt .big{font:700 190px/200px Courier;text-align:center;color:#B8502F}
+.s-receipt .kicker{font:40px Courier;color:#B8502F;margin-bottom:20px;letter-spacing:2px}
+.s-receipt .barcode{height:90px;margin-top:40px;background:repeating-linear-gradient(90deg,#222 0 4px,#fff 4px 9px,#222 9px 11px,#fff 11px 17px)}
+.s-receipt .handle,.s-receipt .pageno{color:#F1EDE2}
+.s-receipt .hl{background:linear-gradient(transparent 55%,rgba(224,129,95,.5) 55%)}
+
+/* ---------- TEXTS: a phone chat ---------- */
+.s-texts{background:#F2EEE6}
+.s-texts .top{position:absolute;left:0;right:0;top:0;height:230px;background:#FBF9F5;border-bottom:2px solid #e2ddd3;text-align:center;padding-top:60px}
+.s-texts .avatar{width:96px;height:96px;border-radius:50%;background:var(--sage);margin:0 auto;color:#fff;font:600 46px/96px DMSans}
+.s-texts .who{font:500 34px DMSans;color:#555;margin-top:10px}
+.s-texts .thread{position:absolute;left:56px;right:56px;top:270px;bottom:150px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.s-texts .time{text-align:center;font:500 32px DMSans;color:#8c877d}
+.s-texts .b{max-width:82%;padding:32px 44px;border-radius:52px;font:400 64px/80px DMSans}
+.s-texts .b.them{align-self:flex-start;background:#E4E0D8;color:#1f2424;border-bottom-left-radius:12px}
+.s-texts .b.me{align-self:flex-end;background:#D9734F;color:#fff;border-bottom-right-radius:12px}
+.s-texts .b.big{font-size:80px;line-height:94px}
+.s-texts .typing{align-self:flex-start;background:#E4E0D8;border-radius:40px;padding:26px 36px;font:60px/30px DMSans;color:#888;letter-spacing:6px}
+.s-texts .note{font:62px/70px Caveat;color:#555;text-align:center;margin-top:10px}
+
+/* ---------- BOLD: full-bleed color block, big serif ---------- */
+#slide.s-bold{background:#D9734F;color:#FFF8EF}
+#slide.s-bold.v2{background:#2F3B33;color:#F5EEDF}
+#slide.s-bold.v3{background:#8A9A6E;color:#1E2721}
+#slide.s-bold.v4{background:#F1E3C8;color:#2A3232}
+.s-bold .body{position:absolute;left:96px;right:96px;top:170px;bottom:300px;display:flex;flex-direction:column;justify-content:center}
+.s-bold h1{font:600 138px/138px Fraunces;letter-spacing:-2px;font-variation-settings:"SOFT" 100,"WONK" 1}
+.s-bold p{font:400 74px/92px Fraunces;margin-top:30px}
+.s-bold .kicker{font:600 30px DMSans;letter-spacing:6px;text-transform:uppercase;opacity:.85;margin-bottom:40px}
+.s-bold .big{font:600 360px/330px Fraunces;letter-spacing:-10px}
+.s-bold li{list-style:none;font:400 60px/80px Fraunces;padding:18px 0;border-bottom:2px solid currentColor}
+.s-bold .scribble{position:absolute;font:84px Caveat;transform:rotate(-6deg)}
+.s-bold .hl{background:none;font-style:italic;text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:12px}
+.s-bold .handle,.s-bold .pageno{color:inherit}
+
+/* ---------- PLANNER: grid paper + planner card ---------- */
+.s-planner{background:#F6F1E6}
+.s-planner .grid{position:absolute;inset:0;background-image:linear-gradient(#e4dccb 2px,transparent 2px),linear-gradient(90deg,#e4dccb 2px,transparent 2px);background-size:54px 54px}
+.s-planner .wrap{position:absolute;left:90px;right:90px;top:120px;bottom:300px;display:flex;flex-direction:column;justify-content:center}
+.s-planner .card{position:relative;background:#fff;border-radius:22px;padding:70px 70px;box-shadow:0 18px 40px rgba(60,50,30,.18)}
+.s-planner .tab{display:inline-block;background:var(--sage);color:#fff;font:600 34px DMSans;letter-spacing:3px;text-transform:uppercase;padding:12px 26px;border-radius:10px;margin-bottom:36px}
+.s-planner h1{font:400 108px/118px DMSerif}
+.s-planner p{font:400 62px/84px DMSans;color:#3a4444}
+.s-planner li{list-style:none;font:400 62px/80px DMSans;padding:22px 0 22px 80px;border-bottom:2px solid #eee6d8;position:relative}
+.s-planner li:before{content:"";position:absolute;left:0;top:28px;width:48px;height:48px;border:4px solid var(--sage);border-radius:10px}
+.s-planner li.done:after{content:"\2713";position:absolute;left:8px;top:8px;font:700 56px DMSans;color:#C25B3A}
+.s-planner .big{font:400 240px/240px DMSerif;color:#C25B3A}
+.s-planner .scrawl{position:absolute;font:84px/90px Caveat;color:#C25B3A;transform:rotate(-4deg)}
+
+/* ---------- PHOTO: real photo + text card ---------- */
+.s-photo{background:#333}
+.s-photo .ph{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.85)}
+.s-photo .shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.15) 50%,rgba(0,0,0,.55))}
+.s-photo .card{position:absolute;left:80px;right:80px;bottom:170px;background:rgba(250,246,238,.94);padding:60px 64px;border-radius:6px;transform:rotate(-1deg)}
+.s-photo h1{font:600 96px/104px Fraunces}
+.s-photo p{font:400 62px/78px Fraunces}
+.s-photo .kicker{font:48px Caveat;color:#B8502F;margin-bottom:10px}
+.s-photo li{list-style:none;font:400 60px/80px Fraunces}
+.s-photo li:before{content:"\2022  ";color:#B8502F}
+.s-photo .big{font:600 200px/200px Fraunces;color:#B8502F}
+.s-photo .handle,.s-photo .pageno{color:#fff}
+
+/* CTA shared bits */
+.cta-kit{display:inline-block;margin-top:40px;padding:22px 34px;border:4px solid currentColor;border-radius:999px;font:600 40px DMSans}
+</style></head>
+<body><div id="slide"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .55 0"/></filter>
+<filter id="fibers"><feTurbulence type="fractalNoise" baseFrequency=".012 .25" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .5 0"/></filter></svg>
+<script>
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// *word* = highlighter / italic accent, ~word~ = sage underline
+const fmt = s => esc(s).replace(/\*([^*]+)\*/g,'<em class="hl">$1</em>').replace(/~([^~]+)~/g,'<em class="ul">$1</em>').replace(/\n/g,'<br>');
+const grain = (f='noise',op=.5) => `<svg class="grain" style="opacity:${op}" width="1080" height="1440"><rect width="100%" height="100%" filter="url(#${f})"/></svg>`;
+const list = items => '<ul>' + items.map(i => { const d = i.startsWith('[x]'); return `<li class="${d?'done':''}">${fmt(d?i.slice(3).trim():i)}</li>`; }).join('') + '</ul>';
+const CTA_LINE = 'Free kit: "Your First $1,000"';
+
+function content(s, style) {
+  // generic inner content for a slide, by layout
+  const k = s.kicker ? `<div class="kicker">${fmt(s.kicker)}</div>` : '';
+  switch (s.layout) {
+    case 'cover': return k + `<h1>${fmt(s.title)}</h1>` + (s.text ? `<p style="margin-top:30px">${fmt(s.text)}</p>` : '');
+    case 'text': return k + (s.title ? `<h1>${fmt(s.title)}</h1>` : '') + `<p${s.title?' style="margin-top:24px"':''}>${fmt(s.text)}</p>`;
+    case 'list': return k + (s.title ? `<h1 style="margin-bottom:24px">${fmt(s.title)}</h1>` : '') + list(s.items);
+    case 'bignum': return k + `<div class="big">${fmt(s.num)}</div><p>${fmt(s.text||'')}</p>`;
+    case 'cta': return k + `<h1>${fmt(s.title || 'Want the simple version?')}</h1><p style="margin-top:24px">${fmt(s.text || 'The free "Your First $1,000" kit is in our bio.')}</p>`;
+  }
+  return '';
+}
+
+const R = {
+  notebook(s, i){
+    const holes = [180,700,1220].map(y=>`<i style="top:${y}px"></i>`).join('');
+    let inner = content(s);
+    if (s.layout==='chat') inner = s.messages.map(m=>`<p>${m.from==='me'?'<b>us:</b>':'<b>them:</b>'} ${fmt(m.text)}</p>`).join('');
+    return `<div class="lines"></div><div class="margin"></div><div class="holes">${holes}</div>${i===0?'<div class="tape"></div>':''}
+      <div class="body">${inner}</div>${grain('noise',.35)}`;
+  },
+  sticky(s, i){
+    const tint = ['','alt','pink'][i % 3];
+    let inner = content(s);
+    if (s.layout==='chat') inner = s.messages.map(m=>`<p>${fmt(m.text)}</p>`).join('<br>');
+    return `${grain('fibers',.9)}${grain('noise',.6)}<div class="note ${tint}"><div class="pin"></div>${inner}</div>
+      ${s.note?`<div class="under">${fmt(s.note)}</div>`:''}`;
+  },
+  receipt(s, i, spec){
+    let inner;
+    const head = `<div class="shop">${esc(spec.shop||'BREATHING ROOM')}</div><div class="meta">${esc(spec.dateLine||'')} &nbsp; #${String(i+1).padStart(3,'0')}</div><hr>`;
+    if (s.layout==='list' && s.rows) inner = (s.title?`<h1>${fmt(s.title)}</h1><hr>`:'') + s.rows.map(r=>`<div class="row ${r.total?'total':''}"><span>${esc(r[0]||r.label)}</span><span>${esc(r[1]||r.amount)}</span></div>`).join('') + (s.text?`<hr><p>${fmt(s.text)}</p>`:'');
+    else if (s.layout==='chat') inner = s.messages.map(m=>`<p>&gt; ${fmt(m.text)}</p>`).join('');
+    else inner = content(s);
+    const foot = (s.layout==='cta'||i===0) ? '<div class="barcode"></div>' : '';
+    return `${grain('noise',.5)}<div class="paper">${head}${inner}${foot}</div>`;
+  },
+  texts(s, i){
+    let msgs = s.messages;
+    if (!msgs) {
+      const t = s.layout==='list' ? [s.title, ...s.items.map(x=>x.replace('[x]','✓'))] : s.layout==='bignum' ? [s.num, s.text] : [s.title || s.kicker, s.text];
+      msgs = t.filter(Boolean).map((x,j)=>({from: j%2? 'me':'them', text:x}));
+    }
+    const name = s.who || 'Budget night';
+    return `<div class="top"><div class="avatar">${esc(name[0])}</div><div class="who">${esc(name)}</div></div>
+      <div class="thread">${s.time?`<div class="time">${esc(s.time)}</div>`:''}
+      ${msgs.map(m=>`<div class="b ${m.from==='me'?'me':'them'} ${m.big?'big':''}">${fmt(m.text)}</div>`).join('')}
+      ${s.typing?'<div class="typing">•••</div>':''}${s.note?`<div class="note">${fmt(s.note)}</div>`:''}</div>`;
+  },
+  bold(s, i, spec){
+    let inner = content(s);
+    if (s.layout==='chat') inner = s.messages.map(m=>`<p style="margin-bottom:30px">“${fmt(m.text)}”</p>`).join('');
+    return `${grain('noise',.35)}<div class="body">${inner}</div>${s.scribble?`<div class="scribble" style="left:${s.scribble.x||560}px;top:${s.scribble.y||1100}px">${fmt(s.scribble.text)}</div>`:''}`;
+  },
+  planner(s, i){
+    const tab = s.tab || (s.layout==='cover' ? 'this week' : '');
+    let inner = content(s);
+    if (s.layout==='chat') inner = s.messages.map(m=>`<p>${fmt(m.text)}</p>`).join('');
+    return `<div class="grid"></div>${grain('noise',.35)}<div class="wrap"><div class="card">${tab?`<div class="tab">${esc(tab)}</div>`:''}${inner}</div></div>
+      ${s.scrawl?`<div class="scrawl" style="left:${s.scrawl.x||560}px;top:${s.scrawl.y||1180}px">${fmt(s.scrawl.text)}</div>`:''}`;
+  },
+  photo(s, i, spec){
+    const ph = s.photo || spec.photo;
+    let inner = content(s);
+    if (s.layout==='chat') inner = s.messages.map(m=>`<p>${fmt(m.text)}</p>`).join('');
+    return `<div class="ph" style="background-image:url('${ph}')"></div><div class="shade"></div><div class="card">${inner}</div>`;
+  },
+};
+
+window.renderSlide = (spec, i) => {
+  const s = spec.slides[i], el = document.getElementById('slide');
+  el.className = 's-' + spec.style + (spec.variant ? ' ' + spec.variant : '');
+  el.innerHTML = R[spec.style](s, i, spec)
+    + `<div class="handle">@breathingroom.budget</div>`
+    + (i>0 ? `<div class="pageno">${i+1}/${spec.slides.length}</div>` : '')
+    + (i===0 && spec.swipe!==false ? `<div class="swipe" style="right:auto;left:64px">swipe →</div>` : '');
+  return document.fonts.ready.then(()=>true);
+};
+</script></body></html>

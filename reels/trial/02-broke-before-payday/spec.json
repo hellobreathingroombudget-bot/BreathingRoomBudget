@@ -1,0 +1,29 @@
+{
+  "title": "Broke 4 days before payday",
+  "backdrop": "photo",
+  "photo": "reels/photos/trial-02.jpg",
+  "scrim": 0.55,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.5,
+    5,
+    6.4
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 7.0,
+      "size": 116,
+      "stagger": 0.06,
+      "lines": [
+        "Broke *4 days*",
+        "before payday.",
+        "~Every month.~"
+      ],
+      "kicker": "Sound familiar?",
+      "sub": "It might not be your spending.<br>Check your due dates. (Caption)",
+      "subAt": 1.4
+    }
+  ]
+}

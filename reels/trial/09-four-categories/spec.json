@@ -1,0 +1,71 @@
+{
+  "title": "40 categories vs 4",
+  "backdrop": "photo",
+  "photo": "reels/photos/trial-09.jpg",
+  "scrim": 0.55,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.5,
+    5,
+    12.200000000000001
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.8,
+      "size": 104,
+      "stagger": 0.06,
+      "lines": [
+        "Most budgets have",
+        "*40 categories.*",
+        "This one has ~4.~"
+      ],
+      "kicker": "Example family \u00b7 $5,200 a month",
+      "sub": "Every dollar still gets a job.",
+      "subAt": 1.0
+    },
+    {
+      "type": "ledger",
+      "dur": 6.8,
+      "mode": "remaining",
+      "title": "Example family \u00b7 4 boxes",
+      "top": {
+        "label": "Take-home pay",
+        "amount": 5200
+      },
+      "counterLabel": "Left to give a job",
+      "rowStart": 0.6,
+      "rowGap": 0.8,
+      "rows": [
+        {
+          "label": "Bills (rent, car, phone...)",
+          "amount": 3240
+        },
+        {
+          "label": "Groceries + household",
+          "amount": 760
+        },
+        {
+          "label": "Savings + yearly bills",
+          "amount": 600
+        },
+        {
+          "label": "Fun + everything else",
+          "amount": 600
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 3.2,
+      "size": 104,
+      "stagger": 0.06,
+      "lines": [
+        "Fewer boxes.",
+        "*More breathing room.*"
+      ],
+      "sub": "Save this for your next budget night."
+    }
+  ]
+}

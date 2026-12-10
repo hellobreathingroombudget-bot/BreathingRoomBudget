@@ -1,0 +1,85 @@
+{
+  "title": "$84 a month nobody watches",
+  "backdrop": "photo",
+  "photo": "reels/photos/trial-05.jpg",
+  "scrim": 0.55,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.5,
+    5,
+    14.0
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.8,
+      "size": 112,
+      "stagger": 0.06,
+      "lines": [
+        "*$84 a month*",
+        "for stuff",
+        "nobody's watching."
+      ],
+      "kicker": "Example family \u00b7 subscription check",
+      "sub": "Watch what happens in 3 clicks.",
+      "subAt": 1.0
+    },
+    {
+      "type": "ledger",
+      "dur": 8.4,
+      "mode": "total",
+      "cap": 40,
+      "adjustAt": 5.4,
+      "title": "Example family \u00b7 subscriptions",
+      "counterLabel": "Per month",
+      "rowStart": 0.6,
+      "rowGap": 0.55,
+      "rows": [
+        {
+          "label": "Streaming #1",
+          "amount": 18
+        },
+        {
+          "label": "Streaming #2 (unused)",
+          "amount": 16,
+          "adjust": 0
+        },
+        {
+          "label": "Music",
+          "amount": 11
+        },
+        {
+          "label": "Kids' game app",
+          "amount": 8
+        },
+        {
+          "label": "Fitness app (unused)",
+          "amount": 15,
+          "adjust": 0
+        },
+        {
+          "label": "Cloud storage",
+          "amount": 3
+        },
+        {
+          "label": "Free trial that wasn't",
+          "amount": 13,
+          "adjust": 0
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 3.4,
+      "size": 108,
+      "stagger": 0.06,
+      "lines": [
+        "Cancelled 3.",
+        "*$528 a year* back.",
+        "~Nobody noticed.~"
+      ],
+      "sub": "Comment the one you forgot you pay for."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "title": "$212 in the cart",
+  "backdrop": "photo",
+  "photo": "reels/photos/trial-10.jpg",
+  "scrim": 0.62,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.5,
+    5,
+    12.6
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.8,
+      "size": 112,
+      "stagger": 0.06,
+      "lines": [
+        "*$212* in the cart.",
+        "Wait *48 hours.*"
+      ],
+      "kicker": "Example family \u00b7 the 48-hour rule",
+      "sub": "Then see what's still wanted.",
+      "subAt": 1.0
+    },
+    {
+      "type": "ledger",
+      "dur": 7.0,
+      "mode": "remaining",
+      "title": "48 hours later...",
+      "top": {
+        "label": "In the cart",
+        "amount": 212
+      },
+      "counterLabel": "Still wanted",
+      "rowStart": 0.7,
+      "rowGap": 0.8,
+      "rows": [
+        {
+          "label": "Hoodie (forgot about it)",
+          "amount": 48
+        },
+        {
+          "label": "Kitchen gadget",
+          "amount": 39
+        },
+        {
+          "label": "Candles",
+          "amount": 32
+        },
+        {
+          "label": "Shoes (had 2 pairs)",
+          "amount": 66
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 3.4,
+      "size": 108,
+      "stagger": 0.06,
+      "lines": [
+        "Spent *$27*",
+        "instead of $212.",
+        "~Same happiness.~"
+      ],
+      "sub": "Send this to your online-shopping twin."
+    }
+  ]
+}

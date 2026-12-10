@@ -1,0 +1,75 @@
+{
+  "title": "$19 a day doesn't count",
+  "backdrop": "photo",
+  "photo": "reels/photos/trial-03.jpg",
+  "scrim": 0.55,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.5,
+    5,
+    12.2
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.8,
+      "size": 116,
+      "stagger": 0.06,
+      "lines": [
+        "*$19 a day*",
+        "doesn't count,",
+        "right?"
+      ],
+      "kicker": "Example family \u00b7 weekdays",
+      "sub": "Coffee $6 + takeout lunch $13.",
+      "subAt": 0.9
+    },
+    {
+      "type": "ledger",
+      "dur": 6.6,
+      "mode": "total",
+      "title": "Example family \u00b7 weekday extras",
+      "counterLabel": "This month",
+      "rowStart": 0.6,
+      "rowGap": 0.7,
+      "rows": [
+        {
+          "label": "Week 1",
+          "amount": 95
+        },
+        {
+          "label": "Week 2",
+          "amount": 95
+        },
+        {
+          "label": "Week 3",
+          "amount": 95
+        },
+        {
+          "label": "Week 4",
+          "amount": 95
+        }
+      ],
+      "notes": [
+        {
+          "at": 4.6,
+          "label": "$4,560<br>a year",
+          "html": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 3.4,
+      "size": 100,
+      "stagger": 0.06,
+      "lines": [
+        "Not wrong to buy.",
+        "Just *decide it*",
+        "*on purpose.*"
+      ],
+      "sub": "Send this to your coffee buddy."
+    }
+  ]
+}

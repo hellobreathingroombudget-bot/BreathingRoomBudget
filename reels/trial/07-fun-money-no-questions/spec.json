@@ -1,0 +1,52 @@
+{
+  "title": "$50, no questions",
+  "backdrop": "photo",
+  "photo": "reels/photos/trial-07.jpg",
+  "scrim": 0.62,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.5,
+    5,
+    9.4
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 3.0,
+      "size": 116,
+      "stagger": 0.06,
+      "lines": [
+        "*$50 a month.*",
+        "No receipts.",
+        "~No questions.~"
+      ],
+      "kicker": "Example family \u00b7 fun money",
+      "sub": "The line most budgets forget.",
+      "subAt": 1.0
+    },
+    {
+      "type": "text",
+      "dur": 3.4,
+      "size": 100,
+      "stagger": 0.06,
+      "lines": [
+        "Budgets don't fail",
+        "from *one coffee.*",
+        "They fail from ~guilt.~"
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 3.6,
+      "size": 100,
+      "stagger": 0.06,
+      "lines": [
+        "Each adult gets $50.",
+        "Spend it on anything.",
+        "*Nobody explains.*"
+      ],
+      "sub": "Tag the person who needs this."
+    }
+  ]
+}

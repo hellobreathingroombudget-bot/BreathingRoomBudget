@@ -1,0 +1,74 @@
+{
+  "title": "$1,000 in 90 days",
+  "backdrop": "photo",
+  "photo": "reels/photos/trial-08.jpg",
+  "scrim": 0.62,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.5,
+    5,
+    13.799999999999999
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.8,
+      "size": 120,
+      "stagger": 0.06,
+      "lines": [
+        "*$1,000*",
+        "in 90 days.",
+        "~No side hustle.~"
+      ],
+      "kicker": "Example family \u00b7 90-day plan",
+      "sub": "Watch where it comes from.",
+      "subAt": 1.0
+    },
+    {
+      "type": "ledger",
+      "dur": 7.8,
+      "mode": "total",
+      "cap": 1000,
+      "title": "Example family \u00b7 found money",
+      "counterLabel": "Found so far",
+      "rowStart": 0.6,
+      "rowGap": 0.75,
+      "rows": [
+        {
+          "label": "Cancel 3 subscriptions",
+          "amount": 132
+        },
+        {
+          "label": "Sell 4 things from the garage",
+          "amount": 180
+        },
+        {
+          "label": "Grocery list rule ($25/wk)",
+          "amount": 325
+        },
+        {
+          "label": "Pack lunch 2 days a week",
+          "amount": 338
+        },
+        {
+          "label": "Returns + refunds",
+          "amount": 25
+        }
+      ],
+      "notes": [
+        {
+          "at": 5.6,
+          "label": "A real<br>cushion",
+          "html": ""
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 3.8,
+      "line": "Want the 90-day plan?",
+      "what": "The plan and tracker behind this, ready for your numbers."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "title": "$1,560 of surprise bills",
+  "backdrop": "photo",
+  "photo": "reels/photos/trial-04.jpg",
+  "scrim": 0.62,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.5,
+    5,
+    13.0
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.8,
+      "size": 104,
+      "stagger": 0.06,
+      "lines": [
+        "*$1,560*",
+        "of \"surprise\" bills.",
+        "~Every single year.~"
+      ],
+      "kicker": "Example family \u00b7 one year",
+      "sub": "Watch it turn into one boring number.",
+      "subAt": 1.0
+    },
+    {
+      "type": "ledger",
+      "dur": 7.2,
+      "mode": "total",
+      "title": "Bills that aren't really surprises",
+      "counterLabel": "Per year",
+      "rowStart": 0.6,
+      "rowGap": 0.6,
+      "rows": [
+        {
+          "label": "Car registration",
+          "amount": 180
+        },
+        {
+          "label": "School fees",
+          "amount": 150
+        },
+        {
+          "label": "Birthdays",
+          "amount": 300
+        },
+        {
+          "label": "Car repairs",
+          "amount": 400
+        },
+        {
+          "label": "Yearly subscriptions",
+          "amount": 130
+        },
+        {
+          "label": "Back-to-school",
+          "amount": 250
+        },
+        {
+          "label": "Doctor copays",
+          "amount": 150
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 3.6,
+      "size": 104,
+      "stagger": 0.06,
+      "lines": [
+        "$1,560 \u00f7 12 =",
+        "*$130 a month.*",
+        "~No more ambushes.~"
+      ],
+      "sub": "Set it aside monthly. Save this for later."
+    }
+  ]
+}

@@ -16,9 +16,11 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.f
 const photoDir = path.join(__dirname, '..', 'photos');
 const photos = fs.existsSync(photoDir) ? fs.readdirSync(photoDir).filter(f => /\.(jpe?g|png|webp)$/i.test(f)).sort() : [];
 
-// Week mix (creator research, Dec 7 2026): 2 notebook (main how-to look), 1 receipt, 1 text thread,
-// 1 sticky, 1 photo (plain one-liner until Bob adds photos), at most 1 planner (save-this checklist only).
-const styles = ['notebook', 'notebook', 'receipt', 'texts', 'sticky', photos.length ? 'photo' : 'plain', 'planner'];
+// Week mix (creator research, Dec 7 2026; cozy photo day added Dec 10 2026, Bob approved):
+// 2 notebook (main how-to look), 1 receipt, 1 text thread, 1 sticky, 1 plain one-liner (photo once Bob adds
+// his own photos), 1 cozy photo day (built in Canva with AI photos, see carousels/cozy-photo.md).
+// Planner is no longer a weekly slot: use it only by swapping one notebook day for a save-this checklist.
+const styles = ['notebook', 'notebook', 'receipt', 'texts', 'sticky', photos.length ? 'photo' : 'plain', 'cozy'];
 let days;
 for (let tries = 0; tries < 500; tries++) {
   days = shuffle(styles.slice());
@@ -30,6 +32,7 @@ const weekNo = Math.round((new Date(monday) - new Date('2026-12-14')) / 6048e5);
 const out = { week: monday, carousels: days.map((style, i) => {
   const d = { day: i + 1, style };
   if (style === 'plain') d.variant = plainVariants[b++] || '';
+  if (style === 'cozy') d.build = 'Canva (AI photos), see carousels/cozy-photo.md';
   if (style === 'photo') d.photo = 'carousels/photos/' + photos[((weekNo % photos.length) + photos.length) % photos.length];
   return d;
 }) };

@@ -13,3 +13,11 @@ Five Reels a week (Mon to Fri, 12:00 PM Mountain, from Dec 14, 2026; before that
 - Music bed is a generated soft pad (no licensing). If posting natively, Bob can swap in a trending sound in the Instagram app.
 - Buffer: give it the raw GitHub URL of `reel.mp4`, `metadata.instagram.type = reel`, `shouldShareToFeed = true`.
 - Fonts: DM Serif Display and DM Sans (SIL Open Font License, from Google Fonts).
+
+## Hands-doing-budget backgrounds (Bob, Dec 10)
+
+Reels now sit on real-looking footage or photos of hands doing budget tasks (planner, receipts, calculator, grocery cart) for social proof. Rules: hands and forearms only, no faces, no readable brand names or logos, and every number on screen stays hypothetical (the example family).
+
+- Photo: `"backdrop": "photo", "photo": "reels/photos/<file>.jpg", "scrim": 0.55`. Make it with Canva generate-image (9:16, faceless prompt), then create-design with the media id and export-design as JPG: export downloads come from export-download.canva.com, which this environment allows.
+- Video: `"backdrop": "video", "video": "reels/footage/<file>.mp4"` (optional `videoStart`, `scrim`, default 0.5). Frames are pulled with ffmpeg and ping-pong looped behind the text. Canva create-video works, but its download host (media.canva.com) is blocked in the cloud environment, so video b-roll needs that host allowed or the clip added to reels/footage/ by hand.
+- Keep the first scene text so the hook is on frame 0.

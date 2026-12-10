@@ -28,7 +28,14 @@ function musicBed(seconds, file) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto('file://' + path.join(__dirname, 'reel.html'));
   await page.evaluate(() => document.fonts.ready);
+  if (spec.backdrop === 'photo') {
+    if (!spec.photo) throw new Error('backdrop "photo" needs "photo": a repo-relative image path');
+    const abs = path.resolve(__dirname, '..', '..', spec.photo);
+    if (!fs.existsSync(abs)) throw new Error('photo not found: ' + abs);
+    spec.photoUrl = 'file://' + abs;
+  }
   const total = await page.evaluate((s) => window.setup(s), spec);
+  if (spec.backdrop === 'photo') await page.waitForFunction(() => document.querySelector('#photo img').complete);
   await page.evaluate(() => document.fonts.ready);
   const frames = Math.round(total * FPS);
 

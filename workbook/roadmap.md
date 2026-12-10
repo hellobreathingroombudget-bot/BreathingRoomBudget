@@ -15,9 +15,16 @@ Month 1 (Nov): foundation and audience building. The free "Your First $1,000" ki
 4. Planner demos and the free kit (conversion): all point to the free kit until Bob changes the CTA rule.
 Rough mix: 70% value and relatable, 30% direct kit push.
 
-## Cadence and format
-One Instagram carousel per day at 7:00 PM Mountain, 1080x1440, 7 slides (cover, intro, 3 steps, save/share line, CTA). Batches run Monday to Sunday, built each Sunday.
-Plus 3 Reels a week, Mon/Wed/Fri at 3:00 PM Mountain (Bob, Nov 29): 15 to 20 s, 1080x1920, made free with reels/engine (see reels/README.md). Each shows the system working (planner page, timer, totals) with a hook in the first second and the free kit as the CTA.
+## Cadence and format (from Dec 14, 2026; Bob approved Dec 10 after the funnel audit)
+Reels first. The Dec 10 audit found carousels reach only existing followers (0 to 2 people each at 7 followers), while the one number-first Reel reached 72 strangers. Weekly mix: 5 Reels + 2 carousels = 7 posts.
+- Reels: Monday to Friday at 12:00 PM Mountain, 1080x1920, made free with reels/engine. 3 demos (13 to 18 s, a number visibly moving: paycheck getting jobs, a cart landing on its number, a counter hitting $0) + 2 hook clips (5 to 8 s). The hook is on screen from frame 0 (the engine does this for the first text scene), starts with a number or a "stop/don't/skip" word, 5 to 8 words. Every Reel caption opens with a plain search phrase and ends with one send trigger ("send this to whoever pays the bills").
+- Carousels: Saturday 11:00 AM (cozy photo day, Canva) and Sunday 11:00 AM ("Sunday reset", renderer look), 1080x1440, 4 to 6 slides.
+- Captions never repeat a closing block. "Link in bio" / kit CTA on at most 2 of the 7 posts; the rest ask for a save, a send or a follow. 3 to 5 hashtags.
+- Bob: 15 minutes a day replying and commenting as the brand (see the audit doc).
+Before Dec 14: 7 carousels a day at 7:00 PM + 3 Reels Mon/Wed/Fri at 3:00 PM.
+
+## Funnel
+See funnel.md: profile, Linktree order, kit thank-you page with the $9 offer, 5-email welcome sequence, Comment KIT DM script. Bob pastes those in himself.
 
 ## Look
 Cream #FAF6EE, terracotta #E0815F, sage #8A9A6E, charcoal-green #2A3232 text, bold serif headlines, handle @breathingroom.budget.
@@ -34,4 +41,5 @@ Month 1: build the habit of posting, get first kit signups. Month 2: steady kit 
 ## Change log
 - Nov 29: roadmap rewritten in repo.
 - Nov 30: added 3 Reels/week (Mon/Wed/Fri 3:00 PM MT).
+- Dec 10: Funnel audit (https://claude.ai/artifact/SFBDLwEZcbirZ2aLmmGmAR). Bob approved 5 Reels + 2 carousels a week at midday from Dec 14, plus the profile and funnel fixes in funnel.md. Revenue is now the goal again: paid products may appear in emails and the thank-you page; captions still point to the free kit.
 - Dec 6: Week 5 built (Dec 7 to 13). Captions now carry one comment question and 4 to 5 hashtags (from the Nov 30 Instagram audit). Next audit due Sun Dec 13.

@@ -1,0 +1,99 @@
+{
+  "title": "Savings goes first",
+  "backdrop": "photo",
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.2,
+    5.5,
+    9.8,
+    11.6,
+    13.2
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.6,
+      "size": 112,
+      "kicker": "Example family \u00b7 one paycheck",
+      "lines": [
+        "Stop budgeting",
+        "with *whatever's*",
+        "*left over.*"
+      ],
+      "sub": "Watch $2,600 get a job. Savings goes first.",
+      "subAt": 0.9
+    },
+    {
+      "type": "ledger",
+      "dur": 7.6,
+      "mode": "remaining",
+      "title": "Example paycheck \u00b7 $2,600",
+      "top": {
+        "label": "Paycheck",
+        "amount": 2600
+      },
+      "counterLabel": "Left to give a job",
+      "rowStart": 0.6,
+      "rowGap": 0.6,
+      "rows": [
+        {
+          "label": "Savings (first!)",
+          "amount": 40
+        },
+        {
+          "label": "Rent",
+          "amount": 1150
+        },
+        {
+          "label": "Groceries (2 wks)",
+          "amount": 350
+        },
+        {
+          "label": "Car + gas",
+          "amount": 260
+        },
+        {
+          "label": "Utilities + phone",
+          "amount": 180
+        },
+        {
+          "label": "Kid stuff",
+          "amount": 120
+        },
+        {
+          "label": "Holiday plan",
+          "amount": 200
+        },
+        {
+          "label": "Cushion",
+          "amount": 250
+        },
+        {
+          "label": "Fun money",
+          "amount": 50
+        }
+      ],
+      "notes": [
+        {
+          "at": 6.4,
+          "label": "Every dollar<br>has a job",
+          "html": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 3.4,
+      "size": 100,
+      "lines": [
+        "Savings didn't get",
+        "*the leftovers.*",
+        "It went ~first.~"
+      ],
+      "sub": "Send this to whoever pays the bills."
+    }
+  ],
+  "photo": "reels/photos/hands-kitchen-planner.jpg",
+  "scrim": 0.55
+}

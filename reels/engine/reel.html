@@ -74,10 +74,16 @@ body.bd-blush { background: #F6DED2; }
 body.bd-sage { background: #DDE3D0; }
 body[class*="bd-"] .blob { display: none; }
 body.bd-kraft #grain { opacity: .14; }
+/* photo backdrop (spec.backdrop "photo" + spec.photo): full-bleed faceless photo, slow zoom, cream scrim so dark text stays readable */
+#photo { position: absolute; inset: 0; z-index: 0; display: none; overflow: hidden; }
+#photo img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 45%; }
+#scrim { position: absolute; inset: 0; z-index: 2; display: none; background: rgba(250,246,238,.62); }
+body.bd-photo #photo, body.bd-photo #scrim { display: block; }
 </style>
 </head>
 <body>
 <canvas id="grain" width="540" height="960"></canvas>
+<div id="photo"><img alt=""></div><div id="scrim"></div>
 <div class="blob" id="b1"></div>
 <div class="blob" id="b2"></div>
 <div class="blob" id="b3"></div>
@@ -113,13 +119,14 @@ const builders = {
       ${sc.lines.map(l => `<div class="line" style="font-size:${sc.size || 112}px">${words(l)}</div>`).join('')}
       ${sc.sub ? `<div class="sub">${sc.sub}</div>` : ''}</div><div class="handle">@breathingroom.budget</div></div>`);
     const ws = [...el.querySelectorAll('.w')], kick = el.querySelector('.kicker'), sub = el.querySelector('.sub');
-    const gap = sc.stagger ?? 0.07, after = sc.lineDelay || 0;
+    const gap = sc.stagger ?? 0.07, after = sc.lineDelay || 0, instant = !!sc.instant;
     // delay per word, with an extra pause between lines
     let k = 0; const delays = [];
     el.querySelectorAll('.line').forEach((ln, li) => ln.querySelectorAll('.w').forEach(() => delays.push(0.15 + k++ * gap + li * after)));
     return { el, update(t) {
-      ws.forEach((w, i) => { const p = eo((t - delays[i]) / 0.35); w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 34}px)`; });
-      if (kick) kick.style.opacity = eo(t / 0.3);
+      // instant: the hook is fully on screen from frame 0 (no blank first frame in the feed)
+      ws.forEach((w, i) => { const p = instant ? 1 : eo((t - delays[i]) / 0.35); w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 34}px)`; });
+      if (kick) kick.style.opacity = instant ? 1 : eo(t / 0.3);
       if (sub) { const p = eo((t - (sc.subAt ?? (delays.at(-1) + 0.4))) / 0.4); sub.style.opacity = p; sub.style.transform = `translateY(${(1 - p) * 20}px)`; }
     } };
   },
@@ -212,6 +219,10 @@ const builders = {
 let scenes = [], TOTAL = 0;
 window.setup = (spec) => {
   if (spec.backdrop && spec.backdrop !== 'blobs') document.body.classList.add('bd-' + spec.backdrop);
+  if (spec.backdrop === 'photo') { document.querySelector('#photo img').src = spec.photoUrl;
+    if (spec.scrim != null) document.getElementById('scrim').style.background = `rgba(250,246,238,${spec.scrim})`; }
+  // The first text scene shows its hook from frame 0 unless the spec says "instant": false
+  if (spec.scenes[0] && spec.scenes[0].type === 'text' && spec.scenes[0].instant == null) spec.scenes[0].instant = true;
   const stage = document.getElementById('stage'); let at = 0;
   scenes = spec.scenes.map(sc => { const s = builders[sc.type](sc); s.start = at; s.dur = sc.dur; at += sc.dur; stage.appendChild(s.el); return s; });
   TOTAL = at; return TOTAL;
@@ -226,6 +237,7 @@ window.renderAt = (t) => {
     if (o > 0) s.update(lt);
   });
   const k = t / Math.max(TOTAL, 1);
+  const img = document.querySelector('#photo img'); if (img.src) img.style.transform = `scale(${1.0 + 0.08 * k})`;
   document.getElementById('b1').style.transform = `translate(${Math.sin(k * 3) * 30}px, ${k * 40}px)`;
   document.getElementById('b2').style.transform = `translate(${-k * 50}px, ${Math.cos(k * 3) * 30}px)`;
   document.getElementById('b3').style.transform = `translateY(${Math.sin(k * 5) * 40}px)`;

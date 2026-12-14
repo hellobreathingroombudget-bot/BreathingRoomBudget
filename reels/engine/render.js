@@ -28,7 +28,30 @@ function musicBed(seconds, file) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto('file://' + path.join(__dirname, 'reel.html'));
   await page.evaluate(() => document.fonts.ready);
+  // Video backdrop: spec.backdrop "video" + spec.video (repo-relative MP4, e.g. hands-only b-roll).
+  // Frames are pulled with ffmpeg and swapped into the photo layer each frame (looped if the clip is short).
+  let videoFrames = null;
+  if (spec.backdrop === 'video') {
+    if (!spec.video) throw new Error('backdrop "video" needs "video": a repo-relative MP4 path');
+    const vabs = path.resolve(__dirname, '..', '..', spec.video);
+    if (!fs.existsSync(vabs)) throw new Error('video not found: ' + vabs);
+    const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'reelbg-'));
+    const ss = spec.videoStart || 0;
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(ss), '-i', vabs, '-an', '-vf',
+      `fps=${FPS},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920`, '-q:v', '3', path.join(dir, 'f%05d.jpg')]);
+    videoFrames = fs.readdirSync(dir).filter(f => f.endsWith('.jpg')).sort().map(f => 'file://' + path.join(dir, f));
+    if (!videoFrames.length) throw new Error('no frames pulled from ' + vabs);
+    spec.backdrop = 'photo'; spec.photoUrl = videoFrames[0]; spec._videoDir = dir;
+    if (spec.scrim == null) spec.scrim = 0.5;
+  }
+  if (spec.backdrop === 'photo' && !spec.photoUrl) {
+    if (!spec.photo) throw new Error('backdrop "photo" needs "photo": a repo-relative image path');
+    const abs = path.resolve(__dirname, '..', '..', spec.photo);
+    if (!fs.existsSync(abs)) throw new Error('photo not found: ' + abs);
+    spec.photoUrl = 'file://' + abs;
+  }
   const total = await page.evaluate((s) => window.setup(s), spec);
+  if (spec.backdrop === 'photo') await page.waitForFunction(() => document.querySelector('#photo img').complete);
   await page.evaluate(() => document.fonts.ready);
   const frames = Math.round(total * FPS);
 
@@ -41,7 +64,14 @@ function musicBed(seconds, file) {
 
   if (stillsDir) fs.mkdirSync(stillsDir, { recursive: true });
   const stillAt = new Set((spec.stills || []).map(s => Math.round(s * FPS)));
+  const setBg = async (f) => {
+    if (!videoFrames) return;
+    const n = videoFrames.length, cyc = 2 * n - 2;           // ping-pong loop so there is no jump cut
+    const i = n < 2 ? 0 : (f % cyc < n ? f % cyc : cyc - (f % cyc));
+    await page.evaluate(async (u) => { const im = document.querySelector('#photo img'); im.src = u; await im.decode(); }, videoFrames[i]);
+  };
   for (let f = 0; f < frames; f++) {
+    await setBg(f);
     await page.evaluate((t) => window.renderAt(t), f / FPS);
     const buf = await page.screenshot({ type: 'jpeg', quality: 93 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
@@ -49,12 +79,14 @@ function musicBed(seconds, file) {
   }
   // cover image for Buffer/IG thumbnail
   if (spec.coverAt != null) {
+    await setBg(Math.round(spec.coverAt * FPS));
     await page.evaluate((t) => window.renderAt(t), spec.coverAt);
     await page.screenshot({ path: outPath.replace(/\.mp4$/, '-cover.jpg'), type: 'jpeg', quality: 92 });
   }
   ff.stdin.end();
   await new Promise(r => ff.on('close', r));
   fs.unlinkSync(audio);
+  if (spec._videoDir) fs.rmSync(spec._videoDir, { recursive: true, force: true });
   await browser.close();
   console.log(`${outPath}: ${total.toFixed(1)}s, ${frames} frames`);
 })();

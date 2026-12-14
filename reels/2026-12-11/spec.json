@@ -61,5 +61,8 @@
       "line": "Try it this weekend.",
       "what": "A simple plan you can open together and fill in."
     }
-  ]
+  ],
+  "backdrop": "photo",
+  "photo": "reels/photos/hands-money-date.jpg",
+  "scrim": 0.55
 }

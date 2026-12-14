@@ -11,6 +11,10 @@ Always label them as an example ("our example family", "sample family of 4"). Ne
 - December holiday plan: $650 total = gifts $400 + extras (wrapping, shipping, batteries, swaps) $100 + food and travel $150.
 - Subscriptions nobody opened (Dec 9 cozy test post): second streaming service $15.99 + kids game app $7.99 + cloud storage upgrade $9.99 + fitness app opened twice $12.99 = $46.96 a month, $564 a year (rounded).
 - Typical weekday extras they skip on a no-spend day: coffee $6 + takeout lunch $13 = $19.
+- Weekly spending money (Dec 16 Reel, cash envelopes): $300 a week = groceries $175 + weekend fun $60 + gas $45 + little stuff (school, pharmacy) $20.
+- Holiday plan by Dec 13: $410 spent, $240 left = Christmas dinner $85 + stocking stuffers $45 + gas to Grandma's $40 + cookie baking $25 + work gift swap $25 + batteries $20 (Dec 14 Reel). By Dec 20: $125 left (dinner + gas).
+- Weekend fun $60 example (Dec 11 carousel, Dec 18 Reel): pizza night $28 + craft kit $10 + lights drive and cocoa $12 + movie night snacks $10 + library and sledding $0.
+- $20 a week for 52 weeks = $1,040 (Dec 19 carousel).
 
 ## Series (recurring labels people can follow)
 - "Sunday reset" (Sunday posts): one number to check, ten minutes.

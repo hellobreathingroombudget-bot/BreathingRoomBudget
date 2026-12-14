@@ -1,0 +1,70 @@
+{
+ "style": "receipt",
+ "variant": "",
+ "week": "week-2026-12-14",
+ "day": 7,
+ "post_date": "2026-12-20",
+ "topic": "Sunday reset: Christmas week. Check the holiday plan, then write January's first bills.",
+ "shop": "SUNDAY RESET",
+ "dateLine": "EXAMPLE FAMILY · DEC 20",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "CHRISTMAS WEEK CHECK",
+   "title": "Christmas week.",
+   "text": "Ten minutes. *Two* numbers."
+  },
+  {
+   "layout": "list",
+   "title": "Number 1: the plan",
+   "rows": [
+    [
+     "Gifts (done)",
+     "$400.00"
+    ],
+    [
+     "Extras",
+     "$100.00"
+    ],
+    [
+     "Food + travel",
+     "$150.00"
+    ],
+    [
+     "TOTAL PLAN",
+     "$650.00"
+    ]
+   ],
+   "text": "Example family. Made-up numbers."
+  },
+  {
+   "layout": "list",
+   "title": "Still to spend:",
+   "rows": [
+    [
+     "Christmas dinner",
+     "$85.00"
+    ],
+    [
+     "Gas to Grandma's",
+     "$40.00"
+    ],
+    [
+     "TOTAL",
+     "$125.00"
+    ]
+   ],
+   "text": "Everything else on the list is bought."
+  },
+  {
+   "layout": "text",
+   "title": "Number 2: January.",
+   "text": "Write the first three January bills on a sticky note. Rent, phone, car. *Now, not on the 2nd.*"
+  },
+  {
+   "layout": "cta",
+   "title": "Follow for next Sunday.",
+   "text": "One ten-minute money check, every week. Which number are you checking tonight?"
+  }
+ ]
+}

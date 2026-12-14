@@ -1,0 +1,29 @@
+{
+  "title": "Don't let January pay for December",
+  "backdrop": "photo",
+  "photo": "reels/photos/hands-sticky-note.jpg",
+  "scrim": 0.58,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    2.5,
+    5.5
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 6.5,
+      "size": 118,
+      "stagger": 0,
+      "kicker": "Small fix · 5 minutes",
+      "lines": [
+        "Don't let",
+        "*January*",
+        "pay for",
+        "~December.~"
+      ],
+      "sub": "Send this to whoever opens the bank app first.",
+      "subAt": 2.2
+    }
+  ]
+}

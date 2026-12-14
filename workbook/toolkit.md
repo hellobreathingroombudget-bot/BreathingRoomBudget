@@ -38,3 +38,23 @@
 
 ### Suggestions for Bob
 - Same as last week: rough weekly numbers in metrics.csv make the Dec 13 audit useful. Instagram Insights (free, in the app) has everything needed.
+
+## Run: Mon Dec 14, 2026 (catch-up for the failed Sun Dec 13 run; Week 6 build: Mon Dec 14 to Sun Dec 20)
+
+### Available (reviewed)
+- Connectors: Canva, Buffer, Figma, Google Drive/Sheets (not used, workbook lives in repo), Higgsfield (credits), manifold (credits), TinyFish (wallet), vidIQ (credits), Parallel Search, Claude Docs, memory. No new ones since last week.
+- Skills: social-media-skills (hook-writer, reels-script, caption-writer, instagram-seo, analytics-and-reporting and more), manifold find-instagram-hooks / find-reels-trends, marketing:*, anthropic-skills content-humanizer.
+
+### Used and why
+- Buffer list_posts with metrics: the audit (see audit-log.md).
+- Canva generate-image + create-design + export-design: 5 new hands backgrounds (two retried: Canva painted its own text on one, and two first tries had garbled writing). Cozy Saturday carousel built by a Designer agent in Canva.
+- Free renderers: 5 Reels and the Sunday receipt carousel. No credits used.
+- Reviewer agent: caught garbled fake writing in two background photos, a repeated hook from Dec 11, a repeated CTA line from Dec 10, a pizza price that didn't match Dec 11, a second question in one caption, and awkward wraps on the kit card. All fixed before Ready.
+- Hook, caption and instagram-seo rules (search-phrase first lines) applied from the routine's rules rather than loading the skills again; they say the same thing.
+
+### Skipped and why
+- manifold find-reels-trends: 3 credits left until Dec 19, not worth it for one lookup.
+- vidIQ, Higgsfield, TinyFish: credit or wallet based; not needed.
+
+### Suggestions for Bob
+- Instagram Insights numbers (followers, profile visits, link clicks) aren't in Buffer. Pasting them weekly into metrics.csv takes 2 minutes and makes the audit useful.

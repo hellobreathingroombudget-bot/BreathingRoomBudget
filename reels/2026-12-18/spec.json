@@ -1,0 +1,84 @@
+{
+  "title": "$60 for the whole weekend",
+  "backdrop": "photo",
+  "photo": "reels/photos/hands-cookie-decorating.jpg",
+  "scrim": 0.6,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.5,
+    4.5,
+    7.5,
+    10.5,
+    12.6
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.6,
+      "size": 112,
+      "stagger": 0,
+      "kicker": "Example family · weekend fun",
+      "lines": [
+        "*$60*, two kids,",
+        "one whole",
+        "~weekend.~"
+      ],
+      "sub": "Made-up family of 4, two kids.",
+      "subAt": 0.9
+    },
+    {
+      "type": "ledger",
+      "dur": 7.0,
+      "mode": "remaining",
+      "title": "Weekend fun · $60",
+      "top": {
+        "label": "Weekend number",
+        "amount": 60
+      },
+      "counterLabel": "Left to spend",
+      "rowStart": 0.6,
+      "rowGap": 0.75,
+      "rows": [
+        {
+          "label": "Pizza night",
+          "amount": 28
+        },
+        {
+          "label": "Craft kit",
+          "amount": 10
+        },
+        {
+          "label": "Lights drive + cocoa",
+          "amount": 12
+        },
+        {
+          "label": "Movie night snacks",
+          "amount": 10
+        },
+        {
+          "label": "Library + sledding",
+          "amount": 0
+        }
+      ],
+      "notes": [
+        {
+          "at": 5.4,
+          "label": "The free stuff<br>still counts",
+          "html": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 3.4,
+      "size": 100,
+      "lines": [
+        "*$0* left.",
+        "Still a",
+        "~good weekend.~"
+      ],
+      "sub": "Send this to the one who plans Saturdays."
+    }
+  ]
+}

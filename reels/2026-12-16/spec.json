@@ -1,0 +1,87 @@
+{
+  "title": "Four envelopes, $300 a week",
+  "backdrop": "photo",
+  "photo": "reels/photos/hands-cash-envelopes.jpg",
+  "scrim": 0.58,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.5,
+    4,
+    7,
+    10,
+    12.5,
+    15
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.6,
+      "size": 112,
+      "stagger": 0,
+      "kicker": "Example family · one week",
+      "lines": [
+        "*$300* a week.",
+        "Four envelopes.",
+        "~Done.~"
+      ],
+      "sub": "Made-up family of 4. Watch it split.",
+      "subAt": 0.9
+    },
+    {
+      "type": "ledger",
+      "dur": 6.0,
+      "mode": "remaining",
+      "title": "Weekly spending · $300",
+      "top": {
+        "label": "This week",
+        "amount": 300
+      },
+      "counterLabel": "Left to split",
+      "rowStart": 0.6,
+      "rowGap": 0.8,
+      "rows": [
+        {
+          "label": "Groceries",
+          "amount": 175
+        },
+        {
+          "label": "Weekend fun",
+          "amount": 60
+        },
+        {
+          "label": "Gas",
+          "amount": 45
+        },
+        {
+          "label": "Little stuff",
+          "amount": 20
+        }
+      ],
+      "notes": [
+        {
+          "at": 4.6,
+          "label": "Empty envelope<br>= done for the week",
+          "html": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 3.2,
+      "size": 100,
+      "lines": [
+        "When one runs out,",
+        "you ~borrow~ from another.",
+        "*Out loud.*"
+      ],
+      "sub": ""
+    },
+    {
+      "type": "cta",
+      "dur": 3.6,
+      "line": "Want the full plan?",
+      "what": "A free starter plan, step by step."
+    }
+  ]
+}

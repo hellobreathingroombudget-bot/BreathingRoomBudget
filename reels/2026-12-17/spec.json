@@ -1,0 +1,28 @@
+{
+  "title": "Never start your budget on the 1st",
+  "backdrop": "photo",
+  "photo": "reels/photos/hands-table-two.jpg",
+  "scrim": 0.6,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    2.5,
+    5.5
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 6.5,
+      "size": 118,
+      "stagger": 0,
+      "kicker": "Small fix · free",
+      "lines": [
+        "Never start",
+        "your budget",
+        "on the *1st.*"
+      ],
+      "sub": "Start it on payday. Tell your person.",
+      "subAt": 2.2
+    }
+  ]
+}

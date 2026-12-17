@@ -44,6 +44,14 @@ function musicBed(seconds, file) {
     spec.backdrop = 'photo'; spec.photoUrl = videoFrames[0]; spec._videoDir = dir;
     if (spec.scrim == null) spec.scrim = 0.5;
   }
+  // Brand background (Dec 17 2026): "backdrop": "brand", "bg": "<style>-<a|b>" -> backgrounds/reel/<bg>.jpg,
+  // drawn full-bleed with no scrim and no zoom (the designs sit at the edges and must not drift off-frame).
+  if (spec.backdrop === 'brand') {
+    if (!spec.bg) throw new Error('backdrop "brand" needs "bg", e.g. "arches-a" (see backgrounds/README.md)');
+    const babs = path.resolve(__dirname, '..', '..', 'backgrounds', 'reel', spec.bg + '.jpg');
+    if (!fs.existsSync(babs)) throw new Error('brand background not found: ' + babs + ' (run node backgrounds/engine/make.js)');
+    spec.backdrop = 'photo'; spec.photoUrl = 'file://' + babs; spec.scrim = 0; spec.zoom = 0;
+  }
   if (spec.backdrop === 'photo' && !spec.photoUrl) {
     if (!spec.photo) throw new Error('backdrop "photo" needs "photo": a repo-relative image path');
     const abs = path.resolve(__dirname, '..', '..', spec.photo);

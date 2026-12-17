@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#FAF6EE}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+// Brand background generator. window.draw(style, variant, W, H) paints one background.
+// Every style keeps the middle calm and light so the dark brand text (ink #2A3232) stays readable
+// in the Reel safe zone (y 250-1500) and in the carousel body.
+const C = {
+  cream: '#FAF6EE', card: '#FFFDF8', terra: '#E0815F', terraDk: '#C9643F', sage: '#8A9A6E', sageDk: '#4F6248',
+  green: '#3F5641', ink: '#2A3232', blush: '#F6DED2', sageLt: '#DDE3D0', kraft: '#D8BC97', sand: '#EFE4D2',
+};
+let seed = 1;
+const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+const R = (a, b) => a + (b - a) * rnd();
+
+function grain(ctx, W, H, amt) {
+  const img = ctx.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (rnd() - .5) * amt; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  ctx.putImageData(img, 0, 0);
+}
+function fill(ctx, W, H, col) { ctx.fillStyle = col; ctx.fillRect(0, 0, W, H); }
+function shadow(ctx, blur, y, a) { ctx.shadowColor = `rgba(42,50,50,${a})`; ctx.shadowBlur = blur; ctx.shadowOffsetY = y; ctx.shadowOffsetX = 0; }
+function noShadow(ctx) { ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; }
+
+const styles = {
+  // 1. Nested rainbow arches rising from the corners (mid-century, warm)
+  arches(ctx, W, H, v) {
+    const ground = v === 'b' ? C.blush : C.cream;
+    const rings = v === 'b' ? [C.green, C.sage, C.sageLt, C.card] : [C.terra, C.blush, C.sage, C.cream];
+    fill(ctx, W, H, ground);
+    const arch = (cx, cy, r0, band, cols) => {
+      cols.forEach((c, i) => { ctx.beginPath(); ctx.arc(cx, cy, r0 - i * band, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill(); });
+      ctx.beginPath(); ctx.arc(cx, cy, r0 - cols.length * band, 0, Math.PI * 2); ctx.fillStyle = ground; ctx.fill();
+    };
+    const s = W / 1080;
+    arch(W + 40 * s, H + 60 * s, 560 * s, 70 * s, rings);
+    arch(-90 * s, -70 * s, 470 * s, 60 * s, rings.slice().reverse().slice(1).concat([rings[0]]));
+    // tiny sun dot
+    ctx.beginPath(); ctx.arc(W - 170 * s, 190 * s, 34 * s, 0, Math.PI * 2); ctx.fillStyle = v === 'b' ? C.terra : C.sageDk; ctx.fill();
+    grain(ctx, W, H, 14);
+  },
+  // 2. Soft gingham tablecloth (cozy kitchen-table)
+  gingham(ctx, W, H, v) {
+    const base = C.cream, col = v === 'b' ? 'rgba(224,129,95,.16)' : 'rgba(138,154,110,.20)';
+    fill(ctx, W, H, base);
+    const sq = 90 * W / 1080;
+    ctx.fillStyle = col;
+    for (let x = 0; x < W; x += sq * 2) ctx.fillRect(x, 0, sq, H);
+    for (let y = 0; y < H; y += sq * 2) ctx.fillRect(0, y, W, sq);
+    // fine weave lines
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 6) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    // soft cream glow in the middle so text reads
+    const g = ctx.createRadialGradient(W / 2, H * .47, 0, W / 2, H * .47, Math.max(W, H) * .62);
+    g.addColorStop(0, 'rgba(250,246,238,.78)'); g.addColorStop(.6, 'rgba(250,246,238,.35)'); g.addColorStop(1, 'rgba(250,246,238,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    grain(ctx, W, H, 10);
+  },
+  // 3. Torn paper strips top and bottom (scrapbook)
+  torn(ctx, W, H, v) {
+    fill(ctx, W, H, v === 'b' ? C.sand : C.cream);
+    const s = W / 1080;
+    const strip = (yEdge, fromTop, col, depth, tilt) => {
+      ctx.beginPath();
+      const pts = []; for (let x = -20; x <= W + 20; x += R(10, 26) * s) pts.push([x, yEdge + (x / W) * tilt + R(-depth, depth) * s]);
+      if (fromTop) { ctx.moveTo(-20, -20); pts.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(W + 20, -20); }
+      else { ctx.moveTo(-20, H + 20); pts.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(W + 20, H + 20); }
+      ctx.closePath(); shadow(ctx, 18 * s, (fromTop ? 6 : -6) * s, .22); ctx.fillStyle = col; ctx.fill(); noShadow(ctx);
+      // white torn fibre edge
+      ctx.strokeStyle = 'rgba(255,253,248,.85)'; ctx.lineWidth = 5 * s; ctx.beginPath();
+      pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1] + (fromTop ? 2 : -2) * s) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+    };
+    const top = v === 'b' ? [C.green, C.sage] : [C.terra, C.blush];
+    const bot = v === 'b' ? [C.terra, C.blush] : [C.sageDk, C.sageLt];
+    strip(H * .135, true, top[1], 9, 40 * s);
+    strip(H * .105, true, top[0], 12, -30 * s);
+    strip(H * .87, false, bot[1], 9, -40 * s);
+    strip(H * .9, false, bot[0], 12, 30 * s);
+    // a bit of washi tape
+    ctx.save(); ctx.translate(W * .78, H * .135); ctx.rotate(.12); ctx.fillStyle = 'rgba(216,188,151,.75)'; ctx.fillRect(-90 * s, -26 * s, 180 * s, 52 * s); ctx.restore();
+    grain(ctx, W, H, 14);
+  },
+  // 4. Deep green (or terracotta) frame around a cream card, little sparkles
+  framed(ctx, W, H, v) {
+    const s = W / 1080, frame = v === 'b' ? C.terraDk : C.green, spark = v === 'b' ? C.green : C.terra;
+    fill(ctx, W, H, frame);
+    const m = 56 * s, r = 48 * s;
+    shadow(ctx, 40 * s, 14 * s, .35); ctx.fillStyle = C.cream;
+    ctx.beginPath(); ctx.roundRect(m, m, W - 2 * m, H - 2 * m, r); ctx.fill(); noShadow(ctx);
+    // thin inner line
+    ctx.strokeStyle = v === 'b' ? 'rgba(201,100,63,.35)' : 'rgba(63,86,65,.3)'; ctx.lineWidth = 3 * s;
+    ctx.beginPath(); ctx.roundRect(m + 26 * s, m + 26 * s, W - 2 * m - 52 * s, H - 2 * m - 52 * s, r - 18 * s); ctx.stroke();
+    const star = (x, y, k, col) => { ctx.fillStyle = col; ctx.beginPath();
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? k * .28 : k; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+      ctx.closePath(); ctx.fill(); };
+    star(m + 120 * s, m + 130 * s, 30 * s, spark); star(m + 185 * s, m + 95 * s, 14 * s, C.sage);
+    star(W - m - 120 * s, H - m - 140 * s, 34 * s, spark); star(W - m - 196 * s, H - m - 100 * s, 15 * s, C.sage);
+    grain(ctx, W, H, 12);
+  },
+  // 5. Scattered flat coins and dots around the edges (playful money)
+  coins(ctx, W, H, v) {
+    const s = W / 1080;
+    fill(ctx, W, H, v === 'b' ? C.sageLt : C.cream);
+    const cols = v === 'b' ? [C.green, C.terra, C.card, C.sageDk] : [C.terra, C.sage, C.kraft, C.sageDk];
+    const placed = [];
+    for (let tries = 0; placed.length < 34 && tries < 4000; tries++) {
+      const r = R(18, 62) * s, x = R(-20, W + 20), y = R(-20, H + 20);
+      // keep the text zone clear: the whole middle band (text runs from the left margin), coins only top, bottom and the far right
+      if (y + r > H * .17 && y - r < H * .8 && x - r < W * .92) continue;
+      if (placed.some(p => Math.hypot(p[0] - x, p[1] - y) < p[2] + r + 16 * s)) continue;
+      placed.push([x, y, r]);
+    }
+    placed.forEach(([x, y, r], i) => {
+      const col = cols[i % cols.length];
+      shadow(ctx, 10 * s, 5 * s, .14);
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); noShadow(ctx);
+      if (r > 34 * s) { // coin rim
+        ctx.beginPath(); ctx.arc(x, y, r * .72, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(255,253,248,.45)'; ctx.lineWidth = 4 * s; ctx.stroke();
+      }
+    });
+    grain(ctx, W, H, 12);
+  },
+  // 6. Watercolour blots in the corners on warm paper (layered, deformed polygons)
+  watercolor(ctx, W, H, v) {
+    fill(ctx, W, H, C.card);
+    const s = W / 1080;
+    const blots = v === 'b'
+      ? [[W * .02, H * .05, 360, C.sage], [W * 1.0, H * .96, 420, C.terra], [W * .95, H * .1, 200, C.sageLt], [W * .04, H * .93, 230, C.blush]]
+      : [[W * .03, H * .04, 380, C.terra], [W * .98, H * .95, 420, C.sage], [W * .97, H * .12, 190, C.blush], [W * .05, H * .9, 220, C.sageLt]];
+    const deform = (pts, depth, vari) => {
+      for (let d = 0; d < depth; d++) {
+        const out = [];
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i], b = pts[(i + 1) % pts.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          out.push(a, [(a[0] + b[0]) / 2 + (rnd() + rnd() - 1) * len * vari, (a[1] + b[1]) / 2 + (rnd() + rnd() - 1) * len * vari]);
+        }
+        pts = out;
+      }
+      return pts;
+    };
+    blots.forEach(([cx, cy, rad, col]) => {
+      rad *= s;
+      let base = []; for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; base.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad * 1.1]); }
+      base = deform(base, 2, .45);
+      ctx.fillStyle = col; ctx.globalAlpha = .045;
+      for (let k = 0; k < 34; k++) {
+        const pts = deform(base, 3, .35);
+        ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    });
+    for (let i = 0; i < 160; i++) {
+      const w = blots[i % 4], x = w[0] + R(-1.3, 1.3) * w[2] * s, y = w[1] + R(-1.3, 1.3) * w[2] * s;
+      ctx.fillStyle = w[3] + '66'; ctx.beginPath(); ctx.arc(x, y, R(1.5, 5) * s, 0, Math.PI * 2); ctx.fill();
+    }
+    grain(ctx, W, H, 16);
+  },
+};
+
+window.STYLES = Object.keys(styles);
+window.draw = (style, variant, W, H) => {
+  const c = document.getElementById('c'); c.width = W; c.height = H;
+  seed = [...(style + variant + W + 'x' + H)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 11);
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  styles[style](ctx, W, H, variant);
+  return c.toDataURL('image/jpeg', 0.92);
+};
+</script></body></html>

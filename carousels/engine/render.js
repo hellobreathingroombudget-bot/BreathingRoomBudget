@@ -20,6 +20,10 @@ if (!specPath || !outDir) { console.error('usage: render.js <spec.json> <out dir
     return 'file://' + a;
   };
   if (spec.photo) spec.photo = abs(spec.photo);
+  // Brand background (Dec 17 2026): "bg": "<style>-<a|b>" -> backgrounds/post/<bg>.jpg behind a plain slide
+  const bgFile = b => abs(path.join('backgrounds', 'post', b + '.jpg'));
+  if (spec.bg) spec.bgUrl = bgFile(spec.bg);
+  for (const s of spec.slides) if (s.bg) s.bgUrl = bgFile(s.bg);
   for (const s of spec.slides) if (s.photo) s.photo = abs(s.photo);
 
   fs.mkdirSync(outDir, { recursive: true });

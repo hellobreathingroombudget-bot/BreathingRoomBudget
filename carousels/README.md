@@ -18,6 +18,7 @@ From Week 6 (Mon Dec 14, 2026) carousels are rendered here instead of copied fro
 | `notebook` | lined notebook page, handwriting, highlighter | the main look for step-by-step how-tos (2 a week) |
 | `planner` | planner card on grid paper with checkboxes | save-this checklists only, at most once a week |
 | `plain` | plain big text, no decoration. `variant`: "" white, `v2` warm off-white, `v3` black. Usually a single slide | one-liners people share |
+| `plain` + `bg` | plain one-liner on a brand background (`"bg": "arches-a"` etc., see `backgrounds/README.md`). rotation.js gives the plain day one, and prints `postBg` for the week | one-liners, big numbers, short lists |
 | `bold` | full-bleed color, big soft serif. Not in the weekly rotation any more (research said it reads like a tip template) | only if a post clearly needs it |
 | `cozy` | cozy faceless lifestyle photos (hands, mugs, sweaters, wood table) with cream text cards. Built in Canva with AI photos, not the renderer. Recipe and rules: `carousels/cozy-photo.md` | once a week, homey money moments with a number hook |
 | `photo` | a real photo with a paper card on top. Needs files in `carousels/photos/` | top priority once photos exist; most personal look |

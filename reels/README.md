@@ -21,3 +21,7 @@ Reels now sit on real-looking footage or photos of hands doing budget tasks (pla
 - Photo: `"backdrop": "photo", "photo": "reels/photos/<file>.jpg", "scrim": 0.55`. Make it with Canva generate-image (9:16, faceless prompt), then create-design with the media id and export-design as JPG: export downloads come from export-download.canva.com, which this environment allows.
 - Video: `"backdrop": "video", "video": "reels/footage/<file>.mp4"` (optional `videoStart`, `scrim`, default 0.5). Frames are pulled with ffmpeg and ping-pong looped behind the text. Canva create-video works, but its download host (media.canva.com) is blocked in the cloud environment, so video b-roll needs that host allowed or the clip added to reels/footage/ by hand.
 - Keep the first scene text so the hook is on frame 0.
+
+## Brand backgrounds (Bob, Dec 17)
+
+`"backdrop": "brand", "bg": "<style>-<a|b>"` puts one of the 6 brand background styles (arches, gingham, torn, framed, coins, watercolor) behind the Reel. `rotation.js` alternates these with the hands photos. See `backgrounds/README.md`.

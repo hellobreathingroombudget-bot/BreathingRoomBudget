@@ -45,12 +45,18 @@ const brandBgs = ['a', 'b'].flatMap(v => BG_STYLES.map(st => `${st}-${v}`));
 const mod = (n, m) => ((n % m) + m) % m;
 const reelPhotoDir = path.join(__dirname, '..', '..', 'reels', 'photos');
 const reelPhotos = fs.existsSync(reelPhotoDir) ? fs.readdirSync(reelPhotoDir).filter(f => /\.(jpe?g|png|webp)$/i.test(f)).sort() : [];
-let bi = weekNo * 4, pi = weekNo * 2;
+// Hands-on-paper AI b-roll clips (Bob, Dec 17 2026): moving footage beats a still, so the hands slots use these first.
+const footageDir = path.join(__dirname, '..', '..', 'reels', 'footage');
+const footage = fs.existsSync(footageDir) ? fs.readdirSync(footageDir).filter(f => /\.mp4$/i.test(f)).sort() : [];
+let bi = weekNo * 4, pi = weekNo * 3;
 // About half the Reels are 5-8 s hook clips (one line of text, lesson in the caption); the rest are full 15-20 s demos.
 out.reels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day, i) => {
-  const brand = !reelPhotos.length || (i + weekNo) % 2 === 0;
+  const brand = !(footage.length || reelPhotos.length) || (i + weekNo) % 2 === 0;
   const r = { day, kind: (i + weekNo) % 2 === 0 ? 'hook-clip (5-8 s)' : 'demo (15-20 s)' };
   if (brand) Object.assign(r, { backdrop: 'brand', bg: brandBgs[mod(bi++, brandBgs.length)] });
+  else if (footage.length) Object.assign(r, { backdrop: 'video', video: 'reels/footage/' + footage[mod(pi, footage.length)],
+    // busier clips get a little more cream scrim so the text stays readable
+    scrim: /calculator|envelopes|clipboard/.test(footage[mod(pi++, footage.length)]) ? 0.6 : 0.5 });
   else Object.assign(r, { backdrop: 'photo', photo: 'reels/photos/' + reelPhotos[mod(pi++, reelPhotos.length)], scrim: 0.55 });
   return r;
 });

@@ -25,3 +25,7 @@ Reels now sit on real-looking footage or photos of hands doing budget tasks (pla
 ## Brand backgrounds (Bob, Dec 17)
 
 `"backdrop": "brand", "bg": "<style>-<a|b>"` puts one of the 6 brand background styles (arches, gingham, torn, framed, coins, watercolor) behind the Reel. `rotation.js` alternates these with the hands photos. See `backgrounds/README.md`.
+
+## Hands-on-paper b-roll clips (Bob, Dec 17)
+
+Six 8 s moving AI clips in `reels/footage/` (notebook pencil, calculator, highlighter, envelopes, grid planner, clipboard), made with Canva create-video (H3 Max engine, 768p, 9:16) from faceless Canva AI photos. Hands only, no faces, logos or writing. Use `"backdrop": "video", "video": "reels/footage/hands-<x>.mp4"`; `rotation.js` uses them for the hands slots (with photos as a fallback). Downloads come from media.canva.com, allowed in this environment since Dec 17. Canva paces AI video: if a create-video call says usage is paused, wait for the time it gives.

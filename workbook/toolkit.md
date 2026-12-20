@@ -58,3 +58,21 @@
 
 ### Suggestions for Bob
 - Instagram Insights numbers (followers, profile visits, link clicks) aren't in Buffer. Pasting them weekly into metrics.csv takes 2 minutes and makes the audit useful.
+
+## Run: Sun Dec 20, 2026 (Week 7 build: Mon Dec 21 to Sun Dec 27)
+
+### Available (reviewed)
+- Connectors: Canva, Buffer, Figma, Google Drive/Sheets (not used), Higgsfield (credits), manifold (credits), TinyFish (wallet), vidIQ (credits), Parallel Search, Claude Docs, memory. No new ones.
+- Skills: social-media-skills (hook-writer, reels-script, caption-writer, instagram-seo, carousel-writer), manifold find-reels-trends, marketing:*. No new ones.
+
+### Used and why
+- Canva generate-image: 1 new hands photo (grocery basket). Then Canva said AI credits were used up ("quota_cooldown", then "Not enough AI credits" on create-design). Worked around it with no AI credits: copied an old photo-only Story design and swapped the photo in (edit-design set_background) for the Reel background; built the cozy Saturday post by copying last week's cozy design and rewriting it, with 2 Reel photos uploaded from the repo (upload-asset-from-url, raw GitHub URL) so the covers differ from Dec 19.
+- Free renderers: 5 Reels and the Sunday notebook carousel.
+- Reviewer agent: caught Dec 21 landing on $75 instead of $85 (fixed before review), missing send triggers on the two hook clips, a 9-word hook, two captions with two questions, "Promise." in a sub line, a repeated follow line from Dec 20, and the cozy post reusing 4 of Dec 19's photos. All fixed before Ready.
+- Hook/caption/SEO rules applied directly from the routine (same content as the skills).
+
+### Skipped and why
+- manifold, vidIQ, Higgsfield, TinyFish: credit or wallet based; not needed.
+
+### Suggestions for Bob
+- Canva's AI image allowance ran out this week. It resets on Canva's schedule; until then Reels reuse the photos in reels/photos/. A few of your own faceless hands photos (phone, top-down, no faces) dropped into reels/photos/ would add variety for free.

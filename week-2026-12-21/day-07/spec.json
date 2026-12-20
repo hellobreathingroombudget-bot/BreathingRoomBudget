@@ -1,0 +1,45 @@
+{
+ "style": "notebook",
+ "week": "week-2026-12-21",
+ "day": 7,
+ "post_date": "2026-12-27",
+ "topic": "Sunday reset: last one of the year. Write January's first-week number.",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Sunday reset · Dec 27",
+   "title": "Last Sunday reset of the year.",
+   "text": "Write *one* number: January's first week."
+  },
+  {
+   "layout": "list",
+   "title": "Example family,\nJan 4 to 10:",
+   "items": [
+    "groceries $175",
+    "weekend fun $60",
+    "gas $45",
+    "little stuff $20",
+    "total: *$300*"
+   ]
+  },
+  {
+   "layout": "list",
+   "title": "Carry over from December:",
+   "items": [
+    "[x] holiday plan: $650, done",
+    "[x] $65 to groceries",
+    "gift cards listed: $100"
+   ]
+  },
+  {
+   "layout": "text",
+   "title": "Then close the notebook.",
+   "text": "Ten minutes. The rest of January can wait *until next Sunday*."
+  },
+  {
+   "layout": "cta",
+   "title": "Save this for next Sunday.",
+   "text": "New resets every Sunday in January. What's your first-week number?"
+  }
+ ]
+}

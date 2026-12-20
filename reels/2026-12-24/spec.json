@@ -1,0 +1,28 @@
+{
+  "title": "No budget talk tomorrow",
+  "backdrop": "photo",
+  "photo": "reels/photos/hands-sticky-note.jpg",
+  "scrim": 0.65,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    2.5,
+    6
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 6.5,
+      "size": 116,
+      "stagger": 0,
+      "kicker": "Christmas Eve",
+      "lines": [
+        "No budget",
+        "talk tomorrow.",
+        "*Sunday's* fine."
+      ],
+      "sub": "The numbers keep. Send this to whoever's carrying them.",
+      "subAt": 2.2
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "title": "Christmas dinner lands on $85",
+  "backdrop": "photo",
+  "photo": "reels/photos/hands-grocery-basket.jpg",
+  "scrim": 0.58,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.5,
+    4.5,
+    7.5,
+    9.6,
+    12,
+    14.5
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.6,
+      "size": 112,
+      "stagger": 0,
+      "kicker": "Example family · Christmas dinner",
+      "lines": [
+        "*$85* for",
+        "Christmas dinner",
+        "for ~six.~"
+      ],
+      "sub": "Made-up family of 4. Watch the cart land.",
+      "subAt": 0.9
+    },
+    {
+      "type": "ledger",
+      "dur": 8.4,
+      "mode": "total",
+      "cap": 85,
+      "title": "Christmas dinner · $85",
+      "counterLabel": "Cart total",
+      "rowStart": 0.6,
+      "rowGap": 0.55,
+      "adjustAt": 6.0,
+      "rows": [
+        {
+          "label": "Ham",
+          "amount": 32
+        },
+        {
+          "label": "Potatoes",
+          "amount": 6
+        },
+        {
+          "label": "Green beans",
+          "amount": 5
+        },
+        {
+          "label": "Rolls",
+          "amount": 6
+        },
+        {
+          "label": "Pie stuff",
+          "amount": 14
+        },
+        {
+          "label": "Sparkling cider",
+          "amount": 8
+        },
+        {
+          "label": "Cheese board",
+          "amount": 16,
+          "adjust": 4
+        },
+        {
+          "label": "Candles",
+          "amount": 10
+        }
+      ],
+      "notes": [
+        {
+          "at": 5.0,
+          "label": "$12 over<br>the number",
+          "html": ""
+        },
+        {
+          "at": 6.0,
+          "label": "Swap the cheese board<br>for a block of cheddar.",
+          "html": ""
+        },
+        {
+          "at": 7.2,
+          "label": "Right on<br>the number",
+          "html": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 3.4,
+      "size": 96,
+      "lines": [
+        "Nobody misses",
+        "the *fancy cheese.*",
+        "They miss ~you.~"
+      ],
+      "sub": "Tag the one making the ham."
+    }
+  ]
+}

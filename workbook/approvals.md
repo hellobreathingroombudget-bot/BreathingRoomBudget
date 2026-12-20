@@ -17,3 +17,8 @@ None. No post needed a real story.
 - Bob approved merging PR 2 (cozy day) and PR 3 (Reels first, funnel copy) to main on Dec 14. Done (8da153a).
 - Still open from funnel.md: paste the new bio, reorder Linktree, set up the 5-email MailerLite sequence. Mark each step done in funnel.md.
 - Comment and DM replies: none logged by Bob.
+
+## Dec 20, 2026 (Week 7 build)
+- Comment and DM replies: none logged by Bob.
+- Still open from funnel.md: bio, Linktree order, 5-email MailerLite sequence (mark each done in funnel.md).
+- Canva AI image credits ran out this run; see toolkit.md Suggestions.

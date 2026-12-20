@@ -1,0 +1,90 @@
+{
+  "title": "Leftovers cut the grocery week to $110",
+  "backdrop": "photo",
+  "photo": "reels/photos/hands-kitchen-planner.jpg",
+  "scrim": 0.66,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.5,
+    4,
+    6.5,
+    8.6,
+    11,
+    14
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.6,
+      "size": 112,
+      "stagger": 0,
+      "kicker": "Example family · the week after",
+      "lines": [
+        "*$175* groceries.",
+        "Leftovers make",
+        "it ~$110.~"
+      ],
+      "sub": "Made-up family of 4. Watch it drop.",
+      "subAt": 0.9
+    },
+    {
+      "type": "ledger",
+      "dur": 7.6,
+      "mode": "total",
+      "cap": 175,
+      "title": "Groceries · Dec 26 to Jan 1",
+      "counterLabel": "Cart total",
+      "rowStart": 0.6,
+      "rowGap": 0.6,
+      "adjustAt": 4.6,
+      "rows": [
+        {
+          "label": "Breakfasts",
+          "amount": 25
+        },
+        {
+          "label": "Lunches",
+          "amount": 30,
+          "adjust": 15
+        },
+        {
+          "label": "Dinners",
+          "amount": 70,
+          "adjust": 20
+        },
+        {
+          "label": "Fruit + snacks",
+          "amount": 30
+        },
+        {
+          "label": "Milk, eggs, bread",
+          "amount": 20
+        }
+      ],
+      "notes": [
+        {
+          "at": 4.6,
+          "label": "Ham sandwiches.<br>3 leftover dinners.",
+          "html": ""
+        },
+        {
+          "at": 6.0,
+          "label": "$65 under<br>the usual week",
+          "html": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 3.6,
+      "size": 96,
+      "lines": [
+        "Shop the *fridge*",
+        "before the store.",
+        "The $65 goes to ~January.~"
+      ],
+      "sub": "Send this to whoever's clearing the fridge."
+    }
+  ]
+}

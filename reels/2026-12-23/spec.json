@@ -1,0 +1,83 @@
+{
+  "title": "$100 in gift cards gets a job",
+  "backdrop": "photo",
+  "photo": "reels/photos/hands-cash-envelopes.jpg",
+  "scrim": 0.58,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    1.5,
+    4,
+    6.5,
+    9,
+    11.5,
+    14
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 2.6,
+      "size": 112,
+      "stagger": 0,
+      "kicker": "Example family · gift cards",
+      "lines": [
+        "*$100* in",
+        "gift cards.",
+        "Don't lose ~one.~"
+      ],
+      "sub": "Made-up family of 4. Watch each one get a job.",
+      "subAt": 0.9
+    },
+    {
+      "type": "ledger",
+      "dur": 6.0,
+      "mode": "remaining",
+      "title": "Gift cards · $100",
+      "top": {
+        "label": "From Grandma",
+        "amount": 100
+      },
+      "counterLabel": "Still in a drawer",
+      "rowStart": 0.6,
+      "rowGap": 0.9,
+      "rows": [
+        {
+          "label": "Grocery card → Jan groceries",
+          "amount": 50
+        },
+        {
+          "label": "Coffee card → 2 coffee dates",
+          "amount": 25
+        },
+        {
+          "label": "Book card → Feb birthday gift",
+          "amount": 25
+        }
+      ],
+      "notes": [
+        {
+          "at": 4.2,
+          "label": "Every card<br>has a job",
+          "html": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "dur": 2.8,
+      "size": 100,
+      "lines": [
+        "A gift card",
+        "is *money.*",
+        "Write it ~down.~"
+      ],
+      "sub": ""
+    },
+    {
+      "type": "cta",
+      "dur": 3.6,
+      "line": "Want a plan for the *rest*, too?",
+      "what": "A free starter plan for your first $1,000."
+    }
+  ]
+}

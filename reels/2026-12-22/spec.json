@@ -1,0 +1,28 @@
+{
+  "title": "Skip the just-in-case gifts",
+  "backdrop": "photo",
+  "photo": "reels/photos/hands-money-date.jpg",
+  "scrim": 0.62,
+  "coverAt": 0.5,
+  "stills": [
+    0,
+    2.5,
+    6
+  ],
+  "scenes": [
+    {
+      "type": "text",
+      "dur": 6.5,
+      "size": 112,
+      "stagger": 0,
+      "kicker": "Last-minute shopping",
+      "lines": [
+        "Skip the",
+        "*\"just in case\"*",
+        "gifts this year."
+      ],
+      "sub": "One spare is plenty. Send this to whoever's still shopping.",
+      "subAt": 2.2
+    }
+  ]
+}

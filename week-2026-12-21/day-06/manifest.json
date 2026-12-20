@@ -1,0 +1,42 @@
+{
+  "week": "week-2026-12-21",
+  "day": 6,
+  "post_date": "2026-12-26",
+  "topic": "Christmas wrap-up: the example family's $650 holiday plan, where it went, and $54.17 a month for next December.",
+  "style": "cozy",
+  "variant": null,
+  "renderer": "canva",
+  "canva_design_id": "DAHeSgweRR4",
+  "slides": [
+    {
+      "file": "slide-01.png",
+      "post_position": 1,
+      "canva_page": 1,
+      "role": "cover"
+    },
+    {
+      "file": "slide-02.png",
+      "post_position": 2,
+      "canva_page": 2,
+      "role": "body"
+    },
+    {
+      "file": "slide-03.png",
+      "post_position": 3,
+      "canva_page": 3,
+      "role": "body"
+    },
+    {
+      "file": "slide-04.png",
+      "post_position": 4,
+      "canva_page": 4,
+      "role": "body"
+    },
+    {
+      "file": "slide-05.png",
+      "post_position": 5,
+      "canva_page": 5,
+      "role": "cta"
+    }
+  ]
+}

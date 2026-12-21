@@ -1,16 +1,25 @@
-# Trial Reels (Bob posts 1 a week in the Instagram app)
+# Trial Reels (1 a week, scheduled by the Sunday scheduler)
 
-A Trial Reel is shown only to people who don't follow you yet, so it never doubles up on your feed. It's the fastest way to test hooks on strangers. Buffer can schedule Trial Reels too, but only after Instagram is reconnected through Facebook Login; until then, post them from the app.
+A Trial Reel is shown only to people who don't follow you yet, so it never doubles up on your feed. It's the fastest way to test hooks on strangers. Buffer schedules them (metadata.instagram.trialReelGraduationStrategy "automatic": Instagram shares it with followers if it does well). Bob can still post one from the app instead, with a trending sound.
+
+**Scheduler rule:** each Sunday, schedule the next row below whose status is "Ready" for **Tuesday 2:00 PM Mountain** of the new batch, then mark it "Scheduled <Buffer id>". Video: `https://raw.githubusercontent.com/hellobreathingroombudget-bot/breathingroombudget/9fa546a44daa1297ab38f8fd13e6e6e865cc7531/reels/trial/<folder>/reel.mp4` (pinned commit on branch claude/project-thread-n2i3n4; don't delete that branch). Caption: from project files reels/trial/captions.md, with "Educational only, not financial advice." before the hashtags. AI label on (Canva AI backgrounds). When the list runs out, say so in the summary and suggest re-using the best-performing Reel as a trial.
+
+| Order | Folder | Status |
+| --- | --- | --- |
+| 1 | 02-broke-before-payday | Scheduled 6b28ebf57a0966409e0856be (Tue Dec 22, 2 PM) |
+| 2 | 06-75-dollar-rule | Ready |
+| 3 | 04-surprise-bills | Ready |
+| 4 | 01-bank-app-one-eye | Ready |
+| 5 | 07-fun-money-no-questions | Ready |
+| 6 | 08-1000-in-90-days | Ready |
+| 7 | 10-48-hour-cart | Ready |
+| 8 | 09-four-categories | Ready |
+| 9 | 03-19-dollars-a-day | Ready |
+| Skip | 05-subscriptions-84 | $84 doesn't match household.md |
 
 **Where the videos are:** project files `reels/trial/` (10 Reels, captions in `reels/trial/captions.md`). Download one to your phone.
 
-**Order (best first):**
-1. Week of Dec 21: **02 Broke 4 days before payday** (7 s). Relatable, no number to check, strong save reason.
-2. Week of Dec 28: **06 The $75 rule** (8 s). Couples angle, built to be sent.
-3. Week of Jan 4: **04 $1,560 of "surprise" bills** (14 s). Sinking funds, fits January.
-4. Then 01, 07, 08 (kit CTA), 10, 09, 03. Skip **05** (its $84 subscription total doesn't match the example family's $46.96 in household.md).
-
-**How to post (about 3 minutes):**
+**Posting one by hand instead (about 3 minutes):**
 1. Instagram app > + > Reel > pick the video.
 2. Tap the music note > **Trending** tab. Pick an instrumental track with the ↗ arrow (rising) that fits a calm vibe. Turn the original audio down to 0 so only the sound plays.
 3. Next > paste the caption from captions.md.

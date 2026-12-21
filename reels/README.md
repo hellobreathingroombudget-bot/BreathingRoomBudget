@@ -36,3 +36,7 @@ Reels now sit on real-looking footage or photos of hands doing budget tasks (pla
 ## Hands-on-paper b-roll clips (Bob, Dec 17)
 
 Six 8 s moving AI clips in `reels/footage/` (notebook pencil, calculator, highlighter, envelopes, grid planner, clipboard), made with Canva create-video (H3 Max engine, 768p, 9:16) from faceless Canva AI photos. Hands only, no faces, logos or writing. Use `"backdrop": "video", "video": "reels/footage/hands-<x>.mp4"`; `rotation.js` uses them for the hands slots (with photos as a fallback). Downloads come from media.canva.com, allowed in this environment since Dec 17. Canva paces AI video: if a create-video call says usage is paused, wait for the time it gives.
+
+## Clip bank (no repeats)
+
+Every .mp4 in `reels/footage/` is in the bank (45 clips on Dec 21, 2026: 39 free Pexels + 6 Canva AI). `carousels/engine/rotation.js` fills each week's video-backdrop Reels from `reels/footage/bank.js`, which hands out the least recently used clips first and avoids two of the same kind (calculator, cash, planner, wallet, jar, phone) in one week. Picks are saved in `reels/footage/used.json`; commit it with the week. `node reels/footage/bank.js status` shows how many clips are unused and how many weeks until one comes back. Grow the bank with `tools/stock/pixabay.js` (see above) and keep it faceless, US dollars only, no logos, charts or crypto.

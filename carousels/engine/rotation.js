@@ -49,14 +49,20 @@ const reelPhotos = fs.existsSync(reelPhotoDir) ? fs.readdirSync(reelPhotoDir).fi
 const footageDir = path.join(__dirname, '..', '..', 'reels', 'footage');
 const footage = fs.existsSync(footageDir) ? fs.readdirSync(footageDir).filter(f => /\.mp4$/i.test(f)).sort() : [];
 let bi = weekNo * 4, pi = weekNo * 3;
+// Clip bank (Bob, Dec 21 2026): footage slots take the least recently used clips from reels/footage/bank.js,
+// so no clip repeats until the whole bank has had a turn. The picks are recorded in reels/footage/used.json.
+const isBrand = i => !(footage.length || reelPhotos.length) || (i + weekNo) % 2 === 0;
+const clipSlots = footage.length ? [0, 1, 2, 3, 4].filter(i => !isBrand(i)).length : 0;
+const bankPicks = clipSlots ? require('../../reels/footage/bank.js').pick(monday, clipSlots) : [];
+let ci = 0;
 // About half the Reels are 5-8 s hook clips (one line of text, lesson in the caption); the rest are full 15-20 s demos.
 out.reels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day, i) => {
-  const brand = !(footage.length || reelPhotos.length) || (i + weekNo) % 2 === 0;
+  const brand = isBrand(i);
   const r = { day, kind: (i + weekNo) % 2 === 0 ? 'hook-clip (5-8 s)' : 'demo (15-20 s)' };
   if (brand) Object.assign(r, { backdrop: 'brand', bg: brandBgs[mod(bi++, brandBgs.length)] });
-  else if (footage.length) Object.assign(r, { backdrop: 'video', video: 'reels/footage/' + footage[mod(pi, footage.length)],
+  else if (footage.length) { const clip = bankPicks[ci++];
     // busier clips get a little more cream scrim so the text stays readable
-    scrim: /calculator|envelopes|clipboard/.test(footage[mod(pi++, footage.length)]) ? 0.6 : 0.5 });
+    Object.assign(r, { backdrop: 'video', video: 'reels/footage/' + clip, scrim: /calculator|envelopes|clipboard|cash|sticky/.test(clip) ? 0.6 : 0.5 }); }
   else Object.assign(r, { backdrop: 'photo', photo: 'reels/photos/' + reelPhotos[mod(pi++, reelPhotos.length)], scrim: 0.55 });
   return r;
 });

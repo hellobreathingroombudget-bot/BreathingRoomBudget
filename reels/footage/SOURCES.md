@@ -9,5 +9,4 @@
 - hands-cash-calculator.mp4: Pexels video 6698945 by Tima Miroshnichenko, https://www.pexels.com/video/a-person-counting-money-and-using-calculator-6698945/
 - hands-counting-bills-desk.mp4: Pexels video 6700011 by Tima Miroshnichenko, https://www.pexels.com/video/a-person-counting-money-6700011/
 - hands-jar-pink-wall.mp4: Pexels video 7010551, https://www.pexels.com/video/person-holding-a-coin-bank-7010551/
-- hands-coin-bank.mp4: Pexels video 8369976, https://www.pexels.com/video/putting-gold-coins-inside-a-rat-figurine-8369976/
 - hands-sticky-note-calculator.mp4: Pexels video 7413772, https://www.pexels.com/video/person-writing-on-a-sticky-note-7413772/

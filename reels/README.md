@@ -18,6 +18,13 @@ Five Reels a week (Mon to Fri, 12:00 PM Mountain, from Dec 14, 2026; before that
 
 Reels now sit on real-looking footage or photos of hands doing budget tasks (planner, receipts, calculator, grocery cart) for social proof. Rules: hands and forearms only, no faces, no readable brand names or logos, and every number on screen stays hypothetical (the example family).
 
-- Photo: `"backdrop": "photo", "photo": "reels/photos/<file>.jpg", "scrim": 0.55`. Make it with Canva generate-image (9:16, faceless prompt), then create-design with the media id and export-design as JPG: export downloads come from export-download.canva.com, which this environment allows.
+**Where the photos and clips come from (Dec 21, 2026): free stock first, Canva AI only as a fallback.** Canva AI credits run out mid-month, so new backgrounds come from Pixabay (free for commercial use) with `tools/stock/pixabay.js`, or from free Pexels clips Bob downloads and uploads himself:
+
+- `node tools/stock/pixabay.js search video "hands calculator"` (or `photo`) writes a numbered contact sheet; look at it, then `node tools/stock/pixabay.js get video <id> reels/footage/hands-<what>.mp4` (8 s, 1080x1920, muted) or `get photo <id> reels/photos/hands-<what>.jpg`. Needs `PIXABAY_API_KEY` set in the cloud environment.
+- A file Bob supplies (e.g. from pexels.com, in /mnt/project-files/uploads/): `node tools/stock/pixabay.js prep video <file> reels/footage/hands-<what>.mp4 --credit "Pexels, <page url>"`.
+- Same rules as before: hands only, no faces, no readable brands or logos, no real-looking numbers that clash with the example family. Stock is real footage, so it does not need the AI label in Buffer. Credits are logged in SOURCES.md next to the file.
+- Good searches: "hands calculator", "budget planner", "writing notebook", "counting money", "receipt", "laptop typing hands", "coffee notebook desk".
+
+- Photo: `"backdrop": "photo", "photo": "reels/photos/<file>.jpg", "scrim": 0.55`. Fallback: make it with Canva generate-image (9:16, faceless prompt), then create-design with the media id and export-design as JPG: export downloads come from export-download.canva.com, which this environment allows.
 - Video: `"backdrop": "video", "video": "reels/footage/<file>.mp4"` (optional `videoStart`, `scrim`, default 0.5). Frames are pulled with ffmpeg and ping-pong looped behind the text. Canva create-video works, but its download host (media.canva.com) is blocked in the cloud environment, so video b-roll needs that host allowed or the clip added to reels/footage/ by hand.
 - Keep the first scene text so the hook is on frame 0.

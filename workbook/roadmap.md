@@ -28,7 +28,7 @@ Bob (Dec 21): do these every week. The Sunday content task and scheduler task pr
 - **January push:** for the batches starting Dec 28, Jan 4 and Jan 11, use the topics, hooks and clip themes in january-push.md (Bob approved the plan Dec 21, including the kit CTA on up to 3 of 7 posts those weeks).
 - **Pinterest:** add 3 rows a week to pinterest/pins.csv (rules in pinterest/README.md). The scheduler pins them once Pinterest is connected in Buffer.
 - **Weekly email:** draft the Wednesday email into emails/weekly-YYYY-MM-DD.md (rules in emails/README.md). Bob sends it.
-- **Trial Reel every day** (2 PM MT): the daily Trial Reel task schedules tomorrow's each evening from trial-reels.md, and makes a hook-test variant of an older Reel when the list is empty.
+- **Trial Reels Mon, Wed, Fri** (2 PM MT): the Sunday scheduler schedules 3 a week from trial-reels.md, and makes hook-test variants of older Reels when the list is empty.
 - **Sounds:** the scheduler adds a trending sound to each Reel once Instagram is reconnected in Buffer through Facebook Login.
 - Bob's open setup steps: Etsy shop (etsy/listings.md), Pinterest in Buffer, Instagram reconnected in Buffer through Facebook Login (unlocks sounds and Trial Reels in Buffer), ManyChat (emails/comment-kit-dm.md).
 

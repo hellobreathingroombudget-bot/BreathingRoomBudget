@@ -4,6 +4,8 @@ Everything the weekly tasks need is here, so nothing has to be found elsewhere.
 
 - `weekly-content.csv` — one row per post. Columns: date, platform, format, pillar, hook, caption, cta, product, canva_link, canva_design_id, repo_folder, status, buffer_post_id, sources.
 - `roadmap.md`, `lessons.md`, `audit-log.md`, `approvals.md`, `toolkit.md`, `metrics.csv` — the other tabs from the old sheet.
+- `funnel.md` — profile, Linktree, thank-you page and welcome emails. `january-push.md` — Dec 28 to Jan 17 topics. `trial-reels.md` — which trial Reel Bob posts each week.
+- `etsy/` — Etsy listing copy + images. `pinterest/` — pin queue (`pins.csv`) and rules. `emails/` — weekly emails, New Year email, Comment KIT DM script.
 
 ## Status values
 `Planned` (date reserved, no content yet) -> `Draft` -> `Ready to post` (Reviewer agent passed it) -> `Scheduled` (in Buffer, buffer_post_id filled) -> `Posted`.

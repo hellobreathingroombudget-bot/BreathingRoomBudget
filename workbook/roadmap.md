@@ -23,6 +23,14 @@ Reels first. The Dec 10 audit found carousels reach only existing followers (0 t
 - Bob: 15 minutes a day replying and commenting as the brand (see the audit doc).
 Before Dec 14: 7 carousels a day at 7:00 PM + 3 Reels Mon/Wed/Fri at 3:00 PM.
 
+## Weekly extras (from the Dec 21 audit, https://claude.ai/artifact/QBkw5XsihHMRhqbpnyb3re)
+The weekly content task does these every Sunday on top of the 7 posts:
+- **January push:** for the batches starting Dec 28, Jan 4 and Jan 11, use the topics, hooks and clip themes in january-push.md (Bob approved the plan Dec 21, including the kit CTA on up to 3 of 7 posts those weeks).
+- **Pinterest:** add 3 rows a week to pinterest/pins.csv (rules in pinterest/README.md). The scheduler pins them once Pinterest is connected in Buffer.
+- **Weekly email:** draft the Wednesday email into emails/weekly-YYYY-MM-DD.md (rules in emails/README.md). Bob sends it.
+- **Trial Reel:** name the week's trial Reel from trial-reels.md in the summary.
+- Bob's open setup steps: Etsy shop (etsy/listings.md), Pinterest in Buffer, Instagram reconnected in Buffer through Facebook Login (unlocks sounds and Trial Reels in Buffer), ManyChat (emails/comment-kit-dm.md).
+
 ## Funnel
 See funnel.md: profile, Linktree order, kit thank-you page with the $9 offer, 5-email welcome sequence, Comment KIT DM script. Bob pastes those in himself.
 
@@ -39,6 +47,7 @@ Cream #FAF6EE, terracotta #E0815F, sage #8A9A6E, charcoal-green #2A3232 text, bo
 Month 1: build the habit of posting, get first kit signups. Month 2: steady kit signups, test first paid mention if Bob approves. Month 3: first sales. Targets for followers/clicks to be set after the first audit with real numbers.
 
 ## Change log
+- Dec 21: Full funnel audit (https://claude.ai/artifact/QBkw5XsihHMRhqbpnyb3re): reach is the bottleneck (~18 people/week). Added Etsy listings, Pinterest pin queue, January push plan, weekly emails, Comment KIT DM script and Trial Reel order (PR from claude/project-thread-e5isar).
 - Nov 29: roadmap rewritten in repo.
 - Nov 30: added 3 Reels/week (Mon/Wed/Fri 3:00 PM MT).
 - Dec 10: Funnel audit (https://claude.ai/artifact/SFBDLwEZcbirZ2aLmmGmAR). Bob approved 5 Reels + 2 carousels a week at midday from Dec 14, plus the profile and funnel fixes in funnel.md. Revenue is now the goal again: paid products may appear in emails and the thank-you page; captions still point to the free kit.

@@ -141,6 +141,12 @@ em{font-style:normal}
 .s-plain .hl{background:none}
 .s-plain .ul{text-decoration-color:currentColor}
 .s-plain .handle,.s-plain .pageno{color:inherit;opacity:.5}
+/* plain + brand background (spec.bg / slide.bg, backgrounds/post/*.jpg): ink text, serif headline, room for the frame */
+#slide.s-plain.has-bg{background-size:cover;background-position:center;color:#2A3232}
+.s-plain.has-bg .body{left:130px;right:130px;top:200px;bottom:330px}
+.s-plain.has-bg h1{font:400 108px/118px "DM Serif Display",DMSerif,Fraunces;letter-spacing:-1px}
+.s-plain.has-bg .hl{color:#C9643F}
+.s-plain.has-bg .handle{left:130px;right:auto;bottom:290px;opacity:.6}.s-plain.has-bg .pageno{right:130px;left:auto;bottom:290px}
 
 /* CTA shared bits */
 .cta-kit{display:inline-block;margin-top:40px;padding:22px 34px;border:4px solid currentColor;border-radius:999px;font:600 40px DMSans}
@@ -233,6 +239,8 @@ const R = {
 window.renderSlide = (spec, i) => {
   const s = spec.slides[i], el = document.getElementById('slide');
   el.className = 's-' + spec.style + (spec.variant ? ' ' + spec.variant : '');
+  const bg = s.bgUrl || spec.bgUrl;
+  if (bg && spec.style === 'plain') { el.classList.add('has-bg'); el.style.backgroundImage = `url('${bg}')`; } else el.style.backgroundImage = '';
   el.innerHTML = R[spec.style](s, i, spec)
     + `<div class="handle">@breathingroom.budget</div>`
     + (i>0 ? `<div class="pageno">${i+1}/${spec.slides.length}</div>` : '')

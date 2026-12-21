@@ -1,6 +1,6 @@
 // Pick the look for each day of a week so the feed never repeats itself.
 // Usage: node carousels/engine/rotation.js <Monday YYYY-MM-DD>
-// Prints JSON: carousel style + variant for day 1..7, and a backdrop for the Mon/Wed/Fri Reels.
+// Prints JSON: carousel style + variant for day 1..7, and the background for each Mon-Fri Reel.
 // Deterministic per week, so re-running gives the same answer.
 const fs = require('fs');
 const path = require('path');
@@ -36,9 +36,33 @@ const out = { week: monday, carousels: days.map((style, i) => {
   if (style === 'photo') d.photo = 'carousels/photos/' + photos[((weekNo % photos.length) + photos.length) % photos.length];
   return d;
 }) };
-const backdrops = ['blobs', 'notebook', 'kraft', 'grid', 'blush', 'sage'];
+// Reels: 5 a week, Mon-Fri (Dec 10 2026). Backgrounds switch between hands-doing-budget photos (reels/photos/,
+// best watch time so far) and the 6 brand background styles (backgrounds/, Dec 17 2026), alternating day to day
+// and flipping each week. Brand backgrounds walk through all 12 (6 styles x 2 colourways) across the weeks,
+// so a style never shows twice in a week and the same image only comes back every few weeks.
+const BG_STYLES = ['arches', 'gingham', 'torn', 'framed', 'coins', 'watercolor'];
+const brandBgs = ['a', 'b'].flatMap(v => BG_STYLES.map(st => `${st}-${v}`));
+const mod = (n, m) => ((n % m) + m) % m;
+const reelPhotoDir = path.join(__dirname, '..', '..', 'reels', 'photos');
+const reelPhotos = fs.existsSync(reelPhotoDir) ? fs.readdirSync(reelPhotoDir).filter(f => /\.(jpe?g|png|webp)$/i.test(f)).sort() : [];
+// Hands-on-paper AI b-roll clips (Bob, Dec 17 2026): moving footage beats a still, so the hands slots use these first.
+const footageDir = path.join(__dirname, '..', '..', 'reels', 'footage');
+const footage = fs.existsSync(footageDir) ? fs.readdirSync(footageDir).filter(f => /\.mp4$/i.test(f)).sort() : [];
+let bi = weekNo * 4, pi = weekNo * 3;
 // About half the Reels are 5-8 s hook clips (one line of text, lesson in the caption); the rest are full 15-20 s demos.
-const shortPattern = weekNo % 2 === 0 ? [true, false, true] : [false, true, false];
-out.reels = ['Mon', 'Wed', 'Fri'].map((day, i) => ({ day, kind: shortPattern[i] ? 'hook-clip (5-8 s)' : 'demo (15-20 s)',
-  backdrop: backdrops[(((weekNo * 3 + i) % backdrops.length) + backdrops.length) % backdrops.length] }));
+out.reels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day, i) => {
+  const brand = !(footage.length || reelPhotos.length) || (i + weekNo) % 2 === 0;
+  const r = { day, kind: (i + weekNo) % 2 === 0 ? 'hook-clip (5-8 s)' : 'demo (15-20 s)' };
+  if (brand) Object.assign(r, { backdrop: 'brand', bg: brandBgs[mod(bi++, brandBgs.length)] });
+  else if (footage.length) Object.assign(r, { backdrop: 'video', video: 'reels/footage/' + footage[mod(pi, footage.length)],
+    // busier clips get a little more cream scrim so the text stays readable
+    scrim: /calculator|envelopes|clipboard/.test(footage[mod(pi++, footage.length)]) ? 0.6 : 0.5 });
+  else Object.assign(r, { backdrop: 'photo', photo: 'reels/photos/' + reelPhotos[mod(pi++, reelPhotos.length)], scrim: 0.55 });
+  return r;
+});
+// The plain one-liner carousel day sits on a brand background too (posts size), never the same style as a Reel that week.
+const usedStyles = out.reels.filter(r => r.bg).map(r => r.bg.split('-')[0]);
+const freeStyles = BG_STYLES.filter(st => !usedStyles.includes(st));
+out.postBg = `${freeStyles[mod(weekNo, freeStyles.length)]}-${weekNo % 2 ? 'a' : 'b'}`;
+out.carousels.forEach(d => { if (d.style === 'plain') d.bg = out.postBg; });
 console.log(JSON.stringify(out, null, 2));

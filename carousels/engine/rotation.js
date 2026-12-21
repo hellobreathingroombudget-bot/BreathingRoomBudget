@@ -6,7 +6,8 @@ const fs = require('fs');
 const path = require('path');
 
 const monday = process.argv[2];
-if (!/^\d{4}-\d{2}-\d{2}$/.test(monday)) { console.error('usage: rotation.js <Monday YYYY-MM-DD>'); process.exit(1); }
+const weekTheme = process.argv[3]; // optional clip theme for the week (cash, saving, numbers, cozy, planning)
+if (!/^\d{4}-\d{2}-\d{2}$/.test(monday)) { console.error('usage: rotation.js <Monday YYYY-MM-DD> [clip theme]'); process.exit(1); }
 
 // seeded RNG from the date
 let seed = [...monday].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -53,7 +54,9 @@ let bi = weekNo * 4, pi = weekNo * 3;
 // so no clip repeats until the whole bank has had a turn. The picks are recorded in reels/footage/used.json.
 const isBrand = i => !(footage.length || reelPhotos.length) || (i + weekNo) % 2 === 0;
 const clipSlots = footage.length ? [0, 1, 2, 3, 4].filter(i => !isBrand(i)).length : 0;
-const bankPicks = clipSlots ? require('../../reels/footage/bank.js').pick(monday, clipSlots) : [];
+const bank = clipSlots ? require('../../reels/footage/bank.js').pick(monday, clipSlots, { theme: weekTheme }) : null;
+const bankPicks = bank ? bank.clips : [];
+if (bank) out.clipTheme = `${bank.theme} (${bank.label})`;
 let ci = 0;
 // About half the Reels are 5-8 s hook clips (one line of text, lesson in the caption); the rest are full 15-20 s demos.
 out.reels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day, i) => {

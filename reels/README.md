@@ -37,6 +37,10 @@ Reels now sit on real-looking footage or photos of hands doing budget tasks (pla
 
 Six 8 s moving AI clips in `reels/footage/` (notebook pencil, calculator, highlighter, envelopes, grid planner, clipboard), made with Canva create-video (H3 Max engine, 768p, 9:16) from faceless Canva AI photos. Hands only, no faces, logos or writing. Use `"backdrop": "video", "video": "reels/footage/hands-<x>.mp4"`; `rotation.js` uses them for the hands slots (with photos as a fallback). Downloads come from media.canva.com, allowed in this environment since Dec 17. Canva paces AI video: if a create-video call says usage is paused, wait for the time it gives.
 
-## Clip bank (no repeats)
+## Clip bank (no repeats, weekly themes)
 
-Every .mp4 in `reels/footage/` is in the bank (45 clips on Dec 21, 2026: 39 free Pexels + 6 Canva AI). `carousels/engine/rotation.js` fills each week's video-backdrop Reels from `reels/footage/bank.js`, which hands out the least recently used clips first and avoids two of the same kind (calculator, cash, planner, wallet, jar, phone) in one week. Picks are saved in `reels/footage/used.json`; commit it with the week. `node reels/footage/bank.js status` shows how many clips are unused and how many weeks until one comes back. Grow the bank with `tools/stock/pixabay.js` (see above) and keep it faceless, US dollars only, no logos, charts or crypto.
+Every .mp4 in `reels/footage/` is in the bank (45 clips on Dec 21, 2026: 39 free Pexels + 6 Canva AI), grouped in `reels/footage/themes.json` into 5 themes: **cash** (Cash on the table), **saving** (jars, wallets, phones), **numbers** (calculators, receipts), **cozy** (coffee, notebooks) and **planning** (planners, calendars). Bob (Dec 21): each week sticks to one theme so the Reels share a look and the clips stretch further.
+
+- `node carousels/engine/rotation.js <Monday> [theme]` fills the week's video-backdrop Reels from `reels/footage/bank.js`: one theme per week (themes take turns, oldest first), least recently used clips inside it. Pass a theme when the week's topics clearly fit one (themes.json says what each fits, e.g. planning for New Year week).
+- Picks are saved in `reels/footage/used.json`; commit it with the week. `node reels/footage/bank.js status` shows the bank.
+- New clips: `tools/stock/pixabay.js get|prep`, then add the name to a theme in themes.json. Faceless, US dollars only, no logos, charts or crypto.

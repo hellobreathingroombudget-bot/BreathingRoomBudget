@@ -18,6 +18,29 @@ Five Reels a week (Mon to Fri, 12:00 PM Mountain, from Dec 14, 2026; before that
 
 Reels now sit on real-looking footage or photos of hands doing budget tasks (planner, receipts, calculator, grocery cart) for social proof. Rules: hands and forearms only, no faces, no readable brand names or logos, and every number on screen stays hypothetical (the example family).
 
-- Photo: `"backdrop": "photo", "photo": "reels/photos/<file>.jpg", "scrim": 0.55`. Make it with Canva generate-image (9:16, faceless prompt), then create-design with the media id and export-design as JPG: export downloads come from export-download.canva.com, which this environment allows.
+**Where the photos and clips come from (Dec 21, 2026): free stock first, Canva AI only as a fallback.** Canva AI credits run out mid-month, so new backgrounds come from Pixabay (free for commercial use) with `tools/stock/pixabay.js`, or from free Pexels clips Bob downloads and uploads himself:
+
+- `node tools/stock/pixabay.js search video "hands calculator"` (or `photo`) writes a numbered contact sheet; look at it, then `node tools/stock/pixabay.js get video <id> reels/footage/hands-<what>.mp4` (8 s, 1080x1920, muted) or `get photo <id> reels/photos/hands-<what>.jpg`. Needs `PIXABAY_API_KEY` set in the cloud environment.
+- A file Bob supplies (e.g. from pexels.com, in /mnt/project-files/uploads/): `node tools/stock/pixabay.js prep video <file> reels/footage/hands-<what>.mp4 --credit "Pexels, <page url>"`.
+- Same rules as before: hands only, no faces, no readable brands or logos, no real-looking numbers that clash with the example family. Stock is real footage, so it does not need the AI label in Buffer. Credits are logged in SOURCES.md next to the file.
+- Good searches: "hands calculator", "budget planner", "writing notebook", "counting money", "receipt", "laptop typing hands", "coffee notebook desk".
+
+- Photo: `"backdrop": "photo", "photo": "reels/photos/<file>.jpg", "scrim": 0.55`. Fallback: make it with Canva generate-image (9:16, faceless prompt), then create-design with the media id and export-design as JPG: export downloads come from export-download.canva.com, which this environment allows.
 - Video: `"backdrop": "video", "video": "reels/footage/<file>.mp4"` (optional `videoStart`, `scrim`, default 0.5). Frames are pulled with ffmpeg and ping-pong looped behind the text. Canva create-video works, but its download host (media.canva.com) is blocked in the cloud environment, so video b-roll needs that host allowed or the clip added to reels/footage/ by hand.
 - Keep the first scene text so the hook is on frame 0.
+
+## Brand backgrounds (Bob, Dec 17)
+
+`"backdrop": "brand", "bg": "<style>-<a|b>"` puts one of the 6 brand background styles (arches, gingham, torn, framed, coins, watercolor) behind the Reel. `rotation.js` alternates these with the hands photos. See `backgrounds/README.md`.
+
+## Hands-on-paper b-roll clips (Bob, Dec 17)
+
+Six 8 s moving AI clips in `reels/footage/` (notebook pencil, calculator, highlighter, envelopes, grid planner, clipboard), made with Canva create-video (H3 Max engine, 768p, 9:16) from faceless Canva AI photos. Hands only, no faces, logos or writing. Use `"backdrop": "video", "video": "reels/footage/hands-<x>.mp4"`; `rotation.js` uses them for the hands slots (with photos as a fallback). Downloads come from media.canva.com, allowed in this environment since Dec 17. Canva paces AI video: if a create-video call says usage is paused, wait for the time it gives.
+
+## Clip bank (no repeats, weekly themes)
+
+Every .mp4 in `reels/footage/` is in the bank (45 clips on Dec 21, 2026: 39 free Pexels + 6 Canva AI), grouped in `reels/footage/themes.json` into 5 themes: **cash** (Cash on the table), **saving** (jars, wallets, phones), **numbers** (calculators, receipts), **cozy** (coffee, notebooks) and **planning** (planners, calendars). Bob (Dec 21): each week sticks to one theme so the Reels share a look and the clips stretch further.
+
+- `node carousels/engine/rotation.js <Monday> [theme]` fills the week's video-backdrop Reels from `reels/footage/bank.js`: one theme per week (themes take turns, oldest first), least recently used clips inside it. Pass a theme when the week's topics clearly fit one (themes.json says what each fits, e.g. planning for New Year week).
+- Picks are saved in `reels/footage/used.json`; commit it with the week. `node reels/footage/bank.js status` shows the bank.
+- New clips: `tools/stock/pixabay.js get|prep`, then add the name to a theme in themes.json. Faceless, US dollars only, no logos, charts or crypto.

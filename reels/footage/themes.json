@@ -1,0 +1,27 @@
+{
+  "cash": {
+    "label": "Cash on the table",
+    "fits": "cash stuffing, counting what's left, paydays, envelopes of cash, 'where did $X go'",
+    "clips": ["dollar-bills-lined-up", "hand-cash-blue-light", "hand-holding-ten-dollars", "hands-counting-bills-desk", "hands-counting-cash", "hands-counting-twenties", "hands-tossing-cash-roll", "hands-cash-couch", "hands-cash-calculator", "hands-calculator-cash-desk"]
+  },
+  "saving": {
+    "label": "Saving and spending",
+    "fits": "savings goals, emergency fund jar, empty wallet before payday, subscriptions, grocery spending, budget apps",
+    "clips": ["hands-savings-jar", "hands-jar-pink-wall", "hands-empty-wallet", "hands-empty-wallet-denim", "hands-envelopes", "hands-budget-phone", "groceries-phone-list", "hands-phone-calculator-close", "hands-phone-calculator-coffee"]
+  },
+  "numbers": {
+    "label": "Crunching the numbers",
+    "fits": "bills, receipts, totals, 'the math', debt payoff, surprise expenses, demo Reels with ledgers",
+    "clips": ["hands-pink-calculator", "hands-receipt-notes-pink", "hands-desk-calculator", "hands-calculator", "hands-phone-calculator-notes", "hands-calculator-sticky-tabs", "hands-sticky-notes-papers", "hands-sticky-note-calculator", "hands-writing-notes-glasses"]
+  },
+  "cozy": {
+    "label": "Cozy kitchen table",
+    "fits": "money dates, Sunday reset, calm money habits, mindset, gentle one-liners",
+    "clips": ["hands-fountain-pen-coffee", "hands-coffee-notepad-flatlay", "hands-opening-planner-coffee", "blank-notebook-flatlay", "hands-writing-notepad-flowers", "hands-notebook-pencil", "hands-highlighter", "hands-writing-journal", "hands-notes-by-laptop"]
+  },
+  "planning": {
+    "label": "Planning the week",
+    "fits": "weekly plans, due dates, monthly budget setup, checklists, 'start of the month' and New Year planning",
+    "clips": ["hands-pencil-calendar", "hands-pencil-planner-green", "planner-close-up-green", "hands-weekly-planner", "hands-flipping-planner", "hands-blank-notebooks-flatlay", "hands-grid-planner", "hands-clipboard"]
+  }
+}

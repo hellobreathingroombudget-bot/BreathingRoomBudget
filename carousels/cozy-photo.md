@@ -6,7 +6,7 @@ One carousel a week is a "cozy photo" post: warm, faceless lifestyle photos (han
 
 ## Rules (no exceptions)
 - Faceless and anonymous: hands, arms in sweaters, objects. No faces, no reflections of faces, no people who could be identified.
-- Photos are made by Canva's AI (the Canva connector can't search the stock library). That's fine, but they must look like ordinary home photos, not glossy ads.
+- Photos: first choice is free Pixabay stock (`node tools/stock/pixabay.js search photo "cozy notebook coffee"`, then `get photo <id> <path> --size 1080x1440`), upload them into Canva with upload-asset-from-url (raw GitHub URL) and use them as page backgrounds. Canva AI photos are the fallback when Canva credits are available. Either way they must look like ordinary home photos, not glossy ads.
 - **No real brand or app logos anywhere**: phone screens, mugs, books, packaging. Phone screens show generic made-up app tiles or blank/blurred screens. If a slide shows a real logo (Netflix, Spotify, Disney+, Prime, Apple, Starbucks...), replace that image before it ships. The test post had this problem on slides 1 and 2; don't repeat it.
 - No legible fake words on props that read oddly ("A CALMER BRIGHTER YOU" mugs are OK; garbled AI text is not). If AI text on a prop is garbled, regenerate or crop it out.
 - Numbers come from the example family in `carousels/household.md`, labelled as an example ("Example family math · a sample family of 4"). Line items must add up exactly to the total shown.

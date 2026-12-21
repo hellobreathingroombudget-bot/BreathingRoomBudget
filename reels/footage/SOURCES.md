@@ -1,0 +1,41 @@
+# Sources
+
+- hands-pink-calculator.mp4: Pexels video 7710753 by kaboompics, https://www.pexels.com/video/a-person-using-a-calculator-7710753/
+- hands-phone-calculator-notes.mp4: Pexels video 7247861 by Leeloo The First, https://www.pexels.com/video/calculating-and-taking-notes-7247861/
+- hands-desk-calculator.mp4: Pexels video 6964001 by Mikhail Nilov, https://www.pexels.com/video/a-person-computing-using-a-calculator-6964001/
+- hands-counting-cash.mp4: Pexels video 6693624 by Tima Miroshnichenko, https://www.pexels.com/video/man-calculating-his-money-6693624/
+- hands-savings-jar.mp4: Pexels video 7710770 by kaboompics, https://www.pexels.com/video/money-in-a-jar-7710770/
+- hands-cash-couch.mp4: Pexels video 6326861 by Tima Miroshnichenko, https://www.pexels.com/video/man-counting-banknotes-6326861/
+- hands-cash-calculator.mp4: Pexels video 6698945 by Tima Miroshnichenko, https://www.pexels.com/video/a-person-counting-money-and-using-calculator-6698945/
+- hands-counting-bills-desk.mp4: Pexels video 6700011 by Tima Miroshnichenko, https://www.pexels.com/video/a-person-counting-money-6700011/
+- hands-jar-pink-wall.mp4: Pexels video 7010551, https://www.pexels.com/video/person-holding-a-coin-bank-7010551/
+- hands-sticky-note-calculator.mp4: Pexels video 7413772, https://www.pexels.com/video/person-writing-on-a-sticky-note-7413772/
+- hands-fountain-pen-coffee.mp4: Pexels video 12614912, https://www.pexels.com/video/12614912/
+- hands-blank-notebooks-flatlay.mp4: Pexels video 5191393, https://www.pexels.com/video/5191393/
+- hands-tossing-cash-roll.mp4: Pexels video 5909914, https://www.pexels.com/video/5909914/
+- hands-coffee-notepad-flatlay.mp4: Pexels video 6176560, https://www.pexels.com/video/6176560/
+- hands-notes-by-laptop.mp4: Pexels video 6177731, https://www.pexels.com/video/6177731/
+- hands-flipping-planner.mp4: Pexels video 6185247, https://www.pexels.com/video/6185247/
+- hands-empty-wallet-denim.mp4: Pexels video 6353331, https://www.pexels.com/video/6353331/
+- dollar-bills-lined-up.mp4: Pexels video 6590510, https://www.pexels.com/video/6590510/
+- hand-cash-blue-light.mp4: Pexels video 6624829, https://www.pexels.com/video/6624829/
+- hands-calculator-cash-desk.mp4: Pexels video 6700250, https://www.pexels.com/video/6700250/
+- hand-holding-ten-dollars.mp4: Pexels video 6700654, https://www.pexels.com/video/6700654/
+- hands-budget-phone.mp4: Pexels video 6700657, https://www.pexels.com/video/6700657/
+- hands-writing-notepad-flowers.mp4: Pexels video 6781988, https://www.pexels.com/video/6781988/
+- hands-phone-calculator-coffee.mp4: Pexels video 6927297, https://www.pexels.com/video/6927297/
+- hands-phone-calculator-close.mp4: Pexels video 6927325, https://www.pexels.com/video/6927325/
+- hands-opening-planner-coffee.mp4: Pexels video 6931515, https://www.pexels.com/video/6931515/
+- hands-writing-notes-glasses.mp4: Pexels video 7247862, https://www.pexels.com/video/7247862/
+- hands-pencil-calendar.mp4: Pexels video 7356018, https://www.pexels.com/video/7356018/
+- blank-notebook-flatlay.mp4: Pexels video 7657364, https://www.pexels.com/video/7657364/
+- hands-receipt-notes-pink.mp4: Pexels video 7710751, https://www.pexels.com/video/7710751/
+- hands-counting-twenties.mp4: Pexels video 7710775, https://www.pexels.com/video/7710775/
+- hands-pencil-planner-green.mp4: Pexels video 7744411, https://www.pexels.com/video/7744411/
+- planner-close-up-green.mp4: Pexels video 7756992, https://www.pexels.com/video/7756992/
+- hands-empty-wallet.mp4: Pexels video 7924953, https://www.pexels.com/video/7924953/
+- hands-writing-journal.mp4: Pexels video 8519540, https://www.pexels.com/video/8519540/
+- hands-sticky-notes-papers.mp4: Pexels video 8926978, https://www.pexels.com/video/8926978/
+- groceries-phone-list.mp4: Pexels video 8938169, https://www.pexels.com/video/8938169/
+- hands-calculator-sticky-tabs.mp4: Pexels video 8970367, https://www.pexels.com/video/8970367/
+- hands-weekly-planner.mp4: Pexels video 9903485, https://www.pexels.com/video/9903485/

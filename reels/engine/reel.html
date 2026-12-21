@@ -74,6 +74,8 @@ body.bd-blush { background: #F6DED2; }
 body.bd-sage { background: #DDE3D0; }
 body[class*="bd-"] .blob { display: none; }
 body.bd-kraft #grain { opacity: .14; }
+/* brand backgrounds with a border (backgrounds/reel/framed-*.jpg): pull the text in off the frame */
+body.bg-framed #stage { position: absolute; left: 50px; right: 50px; top: 0; bottom: 0; }
 /* photo backdrop (spec.backdrop "photo" + spec.photo): full-bleed faceless photo, slow zoom, cream scrim so dark text stays readable */
 #photo { position: absolute; inset: 0; z-index: 0; display: none; overflow: hidden; }
 #photo img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 45%; }
@@ -216,8 +218,10 @@ const builders = {
   },
 };
 
-let scenes = [], TOTAL = 0;
+let scenes = [], TOTAL = 0, ZOOM = 0.08;
 window.setup = (spec) => {
+  if (spec.zoom != null) ZOOM = spec.zoom;
+  if (spec.bg) document.body.classList.add('bg-' + spec.bg.replace(/-[ab]$/, ''));
   if (spec.backdrop && spec.backdrop !== 'blobs') document.body.classList.add('bd-' + spec.backdrop);
   if (spec.backdrop === 'photo') { document.querySelector('#photo img').src = spec.photoUrl;
     if (spec.scrim != null) document.getElementById('scrim').style.background = `rgba(250,246,238,${spec.scrim})`; }
@@ -237,7 +241,7 @@ window.renderAt = (t) => {
     if (o > 0) s.update(lt);
   });
   const k = t / Math.max(TOTAL, 1);
-  const img = document.querySelector('#photo img'); if (img.src) img.style.transform = `scale(${1.0 + 0.08 * k})`;
+  const img = document.querySelector('#photo img'); if (img.src) img.style.transform = `scale(${1.0 + ZOOM * k})`;
   document.getElementById('b1').style.transform = `translate(${Math.sin(k * 3) * 30}px, ${k * 40}px)`;
   document.getElementById('b2').style.transform = `translate(${-k * 50}px, ${Math.cos(k * 3) * 30}px)`;
   document.getElementById('b3').style.transform = `translateY(${Math.sin(k * 5) * 40}px)`;
